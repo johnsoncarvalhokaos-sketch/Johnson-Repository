@@ -11,7 +11,7 @@ Protótipo navegável em HTML de arquivo único da plataforma Pixel AI Hub. Esta
 - `fontes/imersiva.py` — embute a entrevista imersiva (`exploracoes/entrevista-imersiva`, `npm run build` gera `embed.html`) no produto, como versão em teste; rodar antes do `embed.py` quando a exploração mudar.
 - `fontes/*.js|css` — cópias dos blocos acrescentados (referência). `fontes/ui-revisada.css` é o `<style id="ui-rev">` inteiro (Sistema visual: Revisado | Anterior); `fontes/entrevista-bloco.js` dá o formato do bloco de pergunta da entrevista. `fontes/plano-equipe.js` (Plano › Equipe, c41), `fontes/plano-reais.js` (R$ com o custo da hora, c43), `fontes/a11y.js` (foco e selo). `fontes/plano-v2.js` (Plano versão 2 com "Por onde começar", c44; "Anterior" nos Ajustes). `fontes/plano-icones.js` (logos e ícones nas listas do Plano), `fontes/plano-abas.js` (Individual | Equipe no topo do Plano), `fontes/plano-avatares.js` (avatar dos responsáveis na Equipe), `fontes/plano-equipe-topo.js` (cards do topo da Equipe), `fontes/marcas-entrevista.js` (`PX_MARCAS` e `pxMarca()`, logos das ferramentas).
 - `fontes/icones/` — biblioteca Pixel Icons: `icons.py` (geometria), `v2.py` (estilo atual, gera `icons2.json`), `mascaras.py` (recortes por máscara; `python3 mascaras.py` roda o autoteste), `build.py` (gera `pixel-icons.html`).
-- `agentes-chat/` — outro produto da Pixel, o Agentes chat (pessoas e agentes em canais). `fonte.html` é a fonte; `python3 agentes-chat/build.py` gera `index.html` com os Pixel Icons. Regra do Johnson (26/12): a estrutura do original não muda, só o visual.
+- `agentes-chat/` — Agentes chat, outro produto. Ler `agentes-chat/README.md` antes de mexer. `fonte.html` é a fonte; `python3 agentes-chat/build.py` gera `index.html`.
 - `artifacts/*-your-edit`, `legado/`, `pixel-hub-prototipo*.html` — histórico; não usar como guia.
 
 ## Como trabalhar
@@ -27,8 +27,11 @@ Protótipo navegável em HTML de arquivo único da plataforma Pixel AI Hub. Esta
 - Pesquisar referências (Mobbin, buscas amplas) antes de redesenhar e dizer quais foram usadas.
 - Reaproveitar componentes existentes; não criar formato novo onde já há padrão.
 - Clareza, simplicidade e elegância: melhorar por copy e hierarquia antes de acrescentar elementos. Um bloco, uma ideia, uma ação.
-- Aplicar sem pedir permissão a cada ajuste.
+- Aplicar sem pedir permissão a cada ajuste. Exceção: no Agentes chat, só criar ou alterar com a diretiva dele.
 - Em grandes atualizações, atualizar `briefing-novo-chat.md` sem ele pedir.
 
 ## Pendências abertas
 Ver "Pendências e decisões em aberto" em `briefing-novo-chat.md` (c06 catálogo de skills, c37 validação com dev, datas dos hands-on, capa do vídeo do Bruno).
+
+## Privacidade
+O repositório é público. Não registrar aqui atas, prazos, planos, parceiros ou dados de clientes.

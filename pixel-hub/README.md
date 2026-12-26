@@ -1,9 +1,10 @@
 # Pixel Hub 2.0 · Índice do projeto
 
-Atualizado em 14/10/2026. Fluxos aprovados pelo cliente; direção visual validada: AI Hub (14/10).
+Atualizado em 26/12/2026. Fluxos aprovados pelo cliente; direção visual validada: AI Hub (14/10).
 
 | Arquivo ou pasta | O que é | Status |
 |---|---|---|
+| `agentes-chat/` | Agentes chat: regras de design em `agentes-chat/README.md` e protótipo | Em andamento (26/12) |
 | `prd-pixel-hub-2.0.md` | PRD v2.0: produto, fluxos, regras e requisitos da revisão de 12/10 (seção 7.2) | Vigente |
 | `direcao-de-design.md` | Direção editorial (direção A), registro das decisões de 12 e 13/10 | Arquivada como direção visual; as regras de fluxo, hierarquia e telas de cor seguem como referência |
 | Arquitetura da informação (Claude Doc) | https://claude.ai/code/artifact/af74430b-f68c-4a8a-aa16-c3d95b3c4dbc | Vigente |

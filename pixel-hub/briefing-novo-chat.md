@@ -1,6 +1,6 @@
 # Briefing para continuar o Pixel Hub 2.0 num novo chat
 
-**Atualizado em 19/11/2026 (etapa 1 da entrevista).** Cole este arquivo no início do novo chat. A seção "Estado atual" é a fonte da verdade; o resto do arquivo é histórico, em ordem cronológica, para consulta.
+**Atualizado em 26/12/2026 (Agentes chat).** Cole este arquivo no início do novo chat. A seção "Estado atual" é a fonte da verdade; o resto do arquivo é histórico, em ordem cronológica, para consulta.
 
 ## Estado atual (09/11)
 
@@ -37,13 +37,7 @@
 - **Painel Ajustes do protótipo (reorganizado em 09/11):** Ir para (Início, Trilha, Agent Builder, Onboarding por perfil); Simular um momento (Entrevista, Hands-on ao vivo, Estágio na Home e atalhos: Checkpoint, Fase 1 concluída, Agentes com exemplos, Plano só Formação, Primeiro acesso); Versões em teste (Trilha, Pixel no cartão de template, Conteúdo complementar, Interface, versões anteriores).
 
 ### Agentes chat (26/12)
-Produto separado do Hub (`hq.aipixel.com.br`), na pasta `agentes-chat/`. Pontos da reunião de 22/12: menos lúdico, cara de negócios; labels no menu; resposta de agente destacada; pessoas e agentes agrupados; aprovação destacada.
-- **Decisão do Johnson:** manter toda a estrutura e mudar só o visual.
-- **Aplicado (26/12, segunda rodada, minimalista):** textos 30/20/16/14/12 (os do Hub), 600 em títulos e no pedido; sem contorno em blocos; laranja preenchido só no botão da decisão, pendência é ponto e texto; Início em quatro seções com título de verdade: Aguardando você, Pedir a um agente, Continue de onde parou, Trabalhando agora; agente escreve direto na página e pessoa fala em balão; "Agente" só no cabeçalho e na primeira mensagem do canal; avatares claros (agente quadrado, pessoa círculo); Detalhes começa fechado; "Organizar", "Widget", "Painéis", "Configurar" e "Enviar feedback" recolhidos em menus; pixelado só no topo da lista, em cinza. Menu e lista (alternativa A, escolhida em 26/12): menu fora, em cinza quase branco; lista e conversa na mesma folha branca, com linha fina entre elas; textos da lista no mesmo eixo. Cada painel recolhe e expande: menu (só ícones), lista (vira uma faixa de ícones e avatares na própria região; o botão não muda de lugar, regra do Johnson) e Detalhes; o navegador lembra a escolha.
-- **Quadro de tarefas (26/12):** colunas em raias cinza até o fim da tela, título de etapa com contagem e "+", cartões brancos com tarefa, responsável e prazo. Tarefas 2 a 5 são exemplo.
-- **Regra de trabalho:** neste produto, só criar ou alterar com a diretiva do Johnson.
-- **Não aplicado, por ser estrutura:** separar pessoas e agentes em grupos e tirar itens do "Mais".
-- **Falta ver no original:** o card de aprovação, Buscar, Atividade, Ajustes, os itens do "Mais" e as abas Governança, Uso e Arquivos.
+Produto separado do Hub. Regras de design e arquivos em `agentes-chat/README.md`. Nele, só criar ou alterar com a diretiva do Johnson.
 
 ### Kanban (c01 a c37, leitura de 09/11)
 Feitos e no protótipo: todos, menos **c06** (interface pronta; faltam as 149 skills reais, há 11) e **c37** (validar com o time de dev; é reunião). c07, c29 e c30 estão feitos com ajustes pedidos depois pelo Johnson (drawer antes da página; "blocos" do Marketing OS mantidos; engrenagem no lugar do arquivo com chave). Não dá para ler as colunas do kanban (outra conta).
