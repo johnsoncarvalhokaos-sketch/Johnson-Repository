@@ -43,7 +43,7 @@ svg .d{fill:currentColor}
 @media(min-width:901px){
 body.min #app{grid-template-columns:56px 256px minmax(0,1fr)}body.rec #app{grid-template-columns:80px 73px minmax(0,1fr)}body.min.rec #app{grid-template-columns:56px 73px minmax(0,1fr)}
 body.rec .lado .tx,body.rec .grp>span{width:0;flex:none;overflow:hidden;white-space:nowrap}body.rec .lado .it{width:48px;overflow:hidden}
-body.rec .ws>:not(.ib),body.rec .it>.pt{display:none}body.rec .grp .pop{visibility:hidden}
+body.rec .ws>:not(.ib),body.rec .it>.pt{display:none}body.rec .grp :is(.pop,.ib){visibility:hidden}
 body.rec .lado .ini{display:inline}body.rec .it.nv .cxa::after{display:block}
 body.min .rail button{width:40px;height:40px;padding:0;place-content:center}body.min .rail button>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 body.min .cx{left:56px;top:280px}
@@ -241,6 +241,8 @@ td>div{display:flex;gap:12px;align-items:center;color:var(--tinta)}
 .main.det .ch [data-a=det]{display:none}
 /* ===== Tweaks: cada mudança da versão "Hub mais sério" numa classe do body, ligada pelo painel ===== */
 .t-ic3 svg .s{fill:currentColor;fill-opacity:.12}.so .s,.so .d{fill:currentColor}.so>.pl{stroke-width:2}
+.dag .bl{display:inline-block;background:color-mix(in srgb,var(--ag) 9%,#fff);border-radius:4px 16px 16px;padding:8px 14px;margin-top:4px}.dag.seg .bl{border-radius:16px}.dag .selo{color:var(--ag);font-weight:500}.dag .agora{background:#fff}
+.rail .so-c{display:none}.t-sb:not(.min) .rail button{width:72px}.t-sb .rail button{flex:0 1 58px;min-height:42px;padding:4px 0;place-content:center;gap:2px}.t-sb .rail{gap:0;padding:4px}.t-sb .rail hr{flex:0 0 8px;margin:0}.t-sb.min .rail button{flex-basis:40px;min-height:36px}
 .t-mn .rail button.on svg{color:var(--acao)}
 /* ícone inativo mais claro que o rótulo; o sólido clareia mais, porque a área cheia pesa. Mínimo 3:1 no fundo do menu */
 .t-cz{--ico:#757984}.t-cz.t-ic2{--ico:#8A8E9A}.t-cz :is(.rail button,.it,.ib):not(.on,:hover)>:is(svg,[aria-hidden]){color:var(--ico)}
@@ -260,7 +262,7 @@ body:not(.t-px) .ret{display:none}
 @media(max-width:900px){
 #tw{bottom:156px;right:12px}#tw>div{max-height:calc(100dvh - 220px)}
 h1{font-size:24px}.sec{margin-top:40px}
-.so-d{display:none!important}
+.so-d{display:none!important}.rail .so-c{display:grid}.t-sb:not(.min) .rail button,.t-sb .rail button{flex:1 0 58px;width:auto}
 #app{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
 .rail{grid-row:2;flex-direction:row;padding:4px;gap:0;overflow-x:auto}.rail button{flex:1 0 58px;width:auto}.rail hr{display:none}.rail .fim{margin:0}
 .main{margin:0;border-radius:0 0 16px 16px;grid-row:1}
@@ -345,6 +347,8 @@ const C={
  clara:[{d:'Hoje'},{q:'clara',h:'12:38',t:'Terminei o resumo de hoje: dois e-mails que pedem resposta, uma reunião às 15h e três tarefas.'},{apr:'r1'}],
  victor:[],fabi:[]};
 const RAIL=[['buscar','Buscar','busca'],0,['inicio','Início','home'],['conversa','Conversas','conversas'],['tarefa','Tarefas','tarefas'],['pasta','Drive','drive'],['agentes','Equipe','equipe'],['kit','Apps','apps'],['opcoes','Mais','mais']];
+// sem submenu: tudo a um clique, em grupos (dia, conteúdo, agentes). No celular o "Mais" continua, porque a barra fica embaixo
+const RAIL2=[RAIL[0],0,RAIL[2],RAIL[3],RAIL[4],['calendario','Calendário','Calendário','so-d'],0,RAIL[5],['documento','Wiki','Wiki','so-d'],['grafico','Painéis','Painéis','so-d'],0,RAIL[6],['skill','Skills','Skills','so-d'],RAIL[7],['repositorio','Código','Código','so-d'],['opcoes','Mais','mais','so-c'],0];
 const MAIS=[['documento','Wiki'],['calendario','Calendário'],['skill','Skills'],['grafico','Painéis'],['repositorio','Código'],['relogio','Gerenciador de tarefas']];
 
 // Pedidos: "para" é quem decide. Sem "st", está pendente. Todos são exemplo, menos a conexão de IA da Clara e o acesso ao Notion, que estão no Demo.
@@ -398,17 +402,20 @@ const topo=(t,s='',b='')=>`<div class="top"><div style="display:flex;gap:8px;ali
 
 function rail(){
  const on=x=>(NOMES[x]||x)==(C[S.scr]?'conversas':S.scr)&&!S.mais||(x=='mais'&&S.mais);
- $('#rail').innerHTML=RAIL.map(r=>r?`<button ${S.min?`title="${r[1]}"`:''} data-ir="${r[2]}" class="${on(r[2])?'on':''}" ${on(r[2])?'aria-current="page"':''}>${ic(r[0],on(r[2]))}<span>${r[1]}</span></button>`:'<hr>').join('')+
- [['ao-vivo','Atividade',`data-ir="atividade" class="fim ${on('atividade')?'on" aria-current="page':''}"`,on('atividade')],['ajustes','Ajustes',`data-ir="ajustes" class="${on('ajustes')?'on" aria-current="page':''}"`,on('ajustes')],['painel-lateral',S.min?'Expandir':'Recolher',`data-a="min" class="so-d ${S.min?'vira':''}" aria-expanded="${!S.min}"`]].map(x=>`<button ${x[2]} ${S.min?`title="${x[1]}"`:''}>${ic(x[0],x[3])}<span>${x[1]}</span></button>`).join('');
+ $('#rail').innerHTML=(TW.sb?RAIL2:RAIL).map(r=>r?`<button ${S.min?`title="${r[1]}"`:''} data-ir="${r[2]}" class="${on(r[2])?'on':''} ${r[3]||''}" ${on(r[2])?'aria-current="page"':''}>${ic(r[0],on(r[2]))}<span>${r[1]}</span></button>`:'<hr>').join('')+
+ [['ao-vivo','Atividade',`data-ir="atividade" class="fim ${on('atividade')?'on" aria-current="page':''}"`,on('atividade')],...(TW.sb?[['relogio','Gerenciador',`data-ir="Gerenciador de tarefas" aria-label="Gerenciador de tarefas" class="so-d ${on('Gerenciador de tarefas')?'on" aria-current="page':''}"`,on('Gerenciador de tarefas')]]:[]),['ajustes','Ajustes',`data-ir="ajustes" class="${on('ajustes')?'on" aria-current="page':''}"`,on('ajustes')],['painel-lateral',S.min?'Expandir':'Recolher',`data-a="min" class="so-d ${S.min?'vira':''}" aria-expanded="${!S.min}"`]].map(x=>`<button ${x[2]} ${S.min?`title="${x[1]}"`:''}>${ic(x[0],x[3])}<span>${x[1]}</span></button>`).join('');
 }
 function lado(){
  const li=(k,b,c='')=>`<button ${S.rec?`title="${k=='inbox'?'Caixa de entrada':G[k]?G[k].n:'#'+k}"`:''} class="it ${S.scr==k?'on':''} ${c}" data-ir="${k}">${b}</button>`;
  const ult=k=>{if(pedDe(k))return 'Aguardando você';const m=C[k].filter(m=>m.t).pop();return m?(m.q=='eu'?'Você: ':'')+esc(m.t.replace(/<[^>]+>/g,'')):''};
+ const mk=(rot,a,t)=>`<div class="grp"><span>${rot}</span><button class="ib" data-a="${a}" aria-label="${t}" title="${t}">${ic('mais')}</button></div>`;
+ const diretas=f=>{const l=TW.cu?['lodi','clara',...AG().filter(k=>k!='clara'&&!G[k].fav),'victor','fabi']:['lodi','victor','clara','fabi'],j=q=>l.filter(k=>!!G[k].ag==q).map(f).join('');
+  return TW.gr?mk('Pessoas','convite','Convidar pessoas')+j(false)+mk('Agentes','novo','Criar agente')+j(true):`<div class="grp"><span>Mensagens diretas</span>${pop('Adicionar',ic('mais'),[['Convidar pessoas','convite'],['Novo agente','novo']])}</div>`+l.map(f).join('')};
  $('#lado').className='lado'+(S.lado?' ab':'');
  $('#lado').innerHTML=`<div class="ws"><canvas data-px></canvas><button class="ib" data-a="lado" aria-label="${S.rec?'Expandir':'Recolher'} lista de conversas" title="${S.rec?'Expandir':'Recolher'} lista" aria-expanded="${!S.rec}">${ic('painel-lateral')}</button><span class="mark"><i></i><i></i><i></i><i></i></span>${TW.nome||PRODUTO?`<b>${esc(TW.nome||PRODUTO)}<small>Demo</small></b>`:'<b>Demo</b>'}</div>
  <div class="lst">${li('inbox',`<span class="cxa" aria-hidden="true">${ic('caixa',S.scr=='inbox')}</span><span class="tx"><b>Caixa de entrada</b></span>${pend().length?`<span class="pt" aria-label="${pend().length} pedidos esperam por você">${pend().length}</span>`:''}`,pend().length?'nv':'')}
  ${AG().some(k=>G[k].fav)?`<div class="grp"><span>Favoritos</span></div>${AG().filter(k=>G[k].fav).map(k=>li(k,`${av(k)}<span class="tx"><b>${G[k].n}</b><small>${pedDe(k)?'Aguardando você':G[k].trab?'Trabalhando':G[k].f}</small></span>`,pedDe(k)?'nv':'')).join('')}`:''}<div class="grp"><span>Canais</span></div>${CN.map(k=>li(k,`<span aria-hidden="true">#<i class="ini">${k[0]}</i></span><span class="tx">${S.nl[k]?`<b>${k}</b>`:k}</span>${S.nl[k]?`<span class="nn" aria-label="${S.nl[k]} novas">${S.nl[k]}</span>`:''}`,S.nl[k]?'nv':'')).join('')}
- <div class="grp"><span>Mensagens diretas</span>${pop('Adicionar',ic('mais'),[['Convidar pessoas','convite'],['Novo agente','novo']])}</div>${(TW.cu?['lodi','clara',...AG().filter(k=>k!='clara'&&!G[k].fav),'victor','fabi']:['lodi','victor','clara','fabi']).map(k=>li(k,`${av(k)}<span class="tx"><b>${G[k].n}</b>${G[k].trab&&!pedDe(k)?`<small>Trabalhando</small>`:ult(k)?`<small>${ult(k)}</small>`:''}</span>`,pedDe(k)?'nv':'')).join('')}</div>
+ ${diretas(k=>li(k,`${av(k)}<span class="tx"><b>${G[k].n}</b>${G[k].trab&&!pedDe(k)?`<small>Trabalhando</small>`:ult(k)?`<small>${ult(k)}</small>`:''}</span>`,pedDe(k)?'nv':''))}</div>
  ${pop('Seu perfil',`${av('eu')}<span class="tx">${G.eu.n}</span>`,[['Enviar feedback (beta)','fb']],'sobe')}`;
 }
 /* Pedido de aprovação: cabeçalho (quem pede e o quê), a peça que será aprovada e a barra de decisão.
@@ -430,9 +437,9 @@ const lista=(k)=>{const g0=G[k];let ant,vistos={};return C[k].map((m,ix)=>{
  if(m.d||m.s){ant=0;return `<div class="${m.d?'dia':'sis'}">${m.d||m.s}</div>`}
  const pp=m.apr&&PED.find(p=>p.id==m.apr);
  if(pp&&(pp.st||TW.dk)){ant=0;return pp.st?`<div class="sis">${est(pp.st,`${ST[pp.st][0]}: ${pp.t.replace(/\?$/,'')}`)}</div>`:`<div class="sis">${G[pp.de].n} pediu a sua aprovação</div>`}
- const q=pp?pp.de:m.q,g=G[q],seg=q==ant,s=g.ag&&!G[k]&&!vistos[q];ant=q;vistos[q]=1;
+ const q=pp?pp.de:m.q,g=G[q],seg=q==ant,can=TW.re&&!g0,s=g.ag&&!g0&&(can||!vistos[q]);ant=q;vistos[q]=1;
  const hr=`<small class="hr">${pp?pp.hr:m.h}</small>`,eu=q=='eu';
- return `<article class="ms ${eu?'hu meu':g.ag?'':'hu'} ${seg?'seg':''}" tabindex="-1">${eu||seg?'':av(q,'',0)}<div>${seg?'':`<div class="q">${eu?'':`<b>${g.n}</b>${s?selo(q):''}`}${hr}</div>`}${pp?pedConversa(pp):m.pas?passos(m.pas):`<div class="bl">${m.t}${m.lk?`<br><button class="lk" data-chip="${m.lk}">${m.lk}</button>`:''}${m.ini?inicio(m.ini):''}${m.chips?`<div class="chips">${m.chips.map(c=>`<button class="bt" data-chip="${c}">${c}</button>`).join('')}</div>`:''}</div>`}${m.th?resumoTh(k,ix):!g0&&!pp?`<button class="rsp" data-th="${k}:${ix}">${ic('conversa')}Responder</button>`:''}</div></article>`}).join('')};
+ return `<article class="ms ${eu?'hu meu':g.ag?can?'dag':'':can?'':'hu'} ${seg?'seg':''}" ${can&&g.ag?`style="--ag:${g.cor}"`:''} tabindex="-1">${eu||seg?'':av(q,'',0)}<div>${seg?'':`<div class="q">${eu?'':`<b>${g.n}</b>${s?selo(q):''}`}${hr}</div>`}${pp?pedConversa(pp):m.pas?passos(m.pas):`<div class="bl">${m.t}${m.lk?`<br><button class="lk" data-chip="${m.lk}">${m.lk}</button>`:''}${m.ini?inicio(m.ini):''}${m.chips?`<div class="chips">${m.chips.map(c=>`<button class="bt" data-chip="${c}">${c}</button>`).join('')}</div>`:''}</div>`}${m.th?resumoTh(k,ix):!g0&&!pp?`<button class="rsp" data-th="${k}:${ix}">${ic('conversa')}Responder</button>`:''}</div></article>`}).join('')};
 function conversa(k){
  const g=G[k],nome=g?g.n:'#'+k;
  return `<section class="cv"><header class="ch">${mob()}${g?av(k,'',0):''}<div class="t"><h2>${g?g.n+' '+selo(k):'# '+k}</h2></div>
@@ -444,7 +451,7 @@ function conversa(k){
 function detalhe(k){
  const g=G[k],p=(x,s)=>`<div class="lin">${av(x)}<div><b>${G[x].n}</b>${s?`<small>${s}</small>`:''}</div></div>`;
  const cab=`<header><h2>Detalhes</h2><button class="ib vira" data-a="det" aria-label="Recolher detalhes" title="Recolher detalhes">${ic('painel-lateral')}</button></header>`;
- if(!g)return `<aside class="dt">${cab}<section><h3 style="margin:0">Disponível</h3>${p('eu','Você')}<h3>Agentes</h3>${AG().filter(x=>(G[x].can||[k]).includes(k)).map(x=>p(x,pedDe(x)?'Aguardando você':'Disponível')).join('')}<h3>Offline</h3>${p('fabi','Dona do espaço')}${p('victor')}<button class="it" style="padding-left:0" data-a="convite"><span class="mais">${ic('mais')}</span>Adicionar</button></section></aside>`;
+ if(!g)return `<aside class="dt">${cab}<section><h3 style="margin:0">${TW.gr?'Pessoas':'Disponível'}</h3>${p('eu','Você')}${TW.gr?p('fabi','Dona do espaço, offline')+p('victor','Offline'):''}<h3>Agentes</h3>${AG().filter(x=>(G[x].can||[k]).includes(k)).map(x=>p(x,pedDe(x)?'Aguardando você':'Disponível')).join('')}${TW.gr?'':`<h3>Offline</h3>${p('fabi','Dona do espaço')}${p('victor')}`}<button class="it" style="padding-left:0" data-a="convite"><span class="mais">${ic('mais')}</span>Adicionar</button></section></aside>`;
  return `<aside class="dt">${cab}<section>${av(k,'g',0)}<h2 style="margin-top:12px">${g.n}</h2><small>${g.f}</small>${g.ag?`<h3>Computador</h3><div class="tela"><p>${g.trab||'Sem atividade agora'}</p><div><button class="bt" data-a="ass">Assistir</button><button class="bt" data-a="ctl">Assumir</button></div></div>`:''}</section></aside>`;
 }
 
@@ -621,8 +628,8 @@ function pixels(){const c=$('canvas[data-px]'),w=c.width=c.clientWidth,h=c.heigh
  for(let j=0;j*p<h;j++)for(let i=0;i*p<w;i++){const a=Math.abs(Math.sin(i*127.1+j*311.7)*43758.5)%1,f=Math.max(0,i*p/w-.45)*(1-j*p/h);if(a<f){x.fillStyle=`rgba(27,28,34,${.02+f*.09})`;x.fillRect(i*p,j*p,p-1,p-1)}}}
 const PAINEL={lado:1,min:1,det:1};
 // [chave, nome, opção anterior, opção nova, outras em teste]; a nova é o padrão
-const TWEAKS=[['ap','Pedido de aprovação','Branco','Laranja claro'],['bl','Blocos e cartões','Sem contorno','Com contorno'],['is','Desenho dos ícones','Detalhado','Simples'],['ic','Ícones','Só linha','Ativo sólido','Sólidos','Preenchidos'],['cz','Cinza dos ícones','Escuro','Claro'],['mn','Item ativo do menu','Neutro','Laranja'],['cp','Campos de texto','Cinza','Branco'],['dk','Pedido na conversa','No meio','Preso embaixo'],['cu','Conteúdo','Vazio','Em uso'],['cr','Criar agente','3 passos','Rápido'],['px','Agentes','Lisos','Pixelados']];
-const SOLTOS=['cu','cr','px','dk','is','cz']; // não fazem parte da troca de versão
+const TWEAKS=[['ap','Pedido de aprovação','Branco','Laranja claro'],['bl','Blocos e cartões','Sem contorno','Com contorno'],['is','Desenho dos ícones','Detalhado','Simples'],['ic','Ícones','Só linha','Ativo sólido','Sólidos','Preenchidos'],['cz','Cinza dos ícones','Escuro','Claro'],['mn','Item ativo do menu','Neutro','Laranja'],['cp','Campos de texto','Cinza','Branco'],['dk','Pedido na conversa','No meio','Preso embaixo'],['cu','Conteúdo','Vazio','Em uso'],['cr','Criar agente','3 passos','Rápido'],['px','Agentes','Lisos','Pixelados'],['sb','Itens do menu “Mais”','No submenu','No menu'],['re','Resposta do agente no canal','Só texto','Na cor do agente'],['gr','Agentes e pessoas na lista','Juntos','Separados']];
+const SOLTOS=['cu','cr','px','dk','is','cz','sb','re','gr']; // não fazem parte da troca de versão
 const TW=Object.fromEntries(TWEAKS.map(t=>[t[0],1]));let twAb=0;
 try{Object.assign(TW,JSON.parse(localStorage.tweaks||'{}'))}catch{}if(TW.v!=2){TW.ic=TW.is=TW.cz=1;TW.v=2} // escolha dos ícones feita em 26/12: refaz o que ficou salvo dos testes
 function tweaks(){
@@ -682,7 +689,7 @@ const abertas=()=>QUADRO.slice(0,3).flatMap(q=>q[2]);
 /* conversas: respostas a uma mensagem do canal, no painel ao lado */
 const quemFala=m=>[...new Set([m.q,...m.th.map(x=>x.q)])],vivos=m=>m.th.filter(x=>x.viva&&G[x.viva]?.trab);
 const resumoTh=(k,i)=>{const m=C[k][i],n=m.th.length,v=vivos(m)[0];return `<button class="thr ${S.th?.m==m?'on':''}" data-th="${k}:${i}" aria-label="Abrir conversa com ${n} ${n>1?'respostas':'resposta'}"><span class="avs">${[...new Set(m.th.map(x=>x.q))].slice(0,3).map(q=>av(q,'',0)).join('')}</span><b>${n} ${n>1?'respostas':'resposta'}</b><small>${v?`<span class="trb">${G[v.q].n} trabalhando<i></i><i></i><i></i></span>`:'última às '+m.th[n-1].h}</small></button>`};
-const fala=m=>`<article class="rs">${av(m.q,'',0)}<div><div class="q"><b>${m.q=='eu'?'Você':G[m.q].n}</b>${G[m.q].ag?selo(m.q):''}<small>${m.h}</small></div><div>${m.t}${m.viva&&G[m.viva]?.trab?`<div class="agora"><span class="trb">${G[m.viva].trab}<i></i><i></i><i></i></span></div>`:''}</div></div></article>`;
+const fala=m=>`<article class="rs ${TW.re&&G[m.q].ag?'dag':''}" ${G[m.q].ag?`style="--ag:${G[m.q].cor}"`:''}>${av(m.q,'',0)}<div><div class="q"><b>${m.q=='eu'?'Você':G[m.q].n}</b>${G[m.q].ag?selo(m.q):''}<small>${m.h}</small></div><div class="bl">${m.t}${m.viva&&G[m.viva]?.trab?`<div class="agora"><span class="trb">${G[m.viva].trab}<i></i><i></i><i></i></span></div>`:''}</div></div></article>`;
 const fio=()=>{const{k,m}=S.th,n=m.th?.length||0;return `<aside class="dt fio" aria-label="Conversa em #${k}"><header><h2>Conversa <small># ${k}</small></h2><button class="ib" data-a="thx" aria-label="Fechar conversa">${ic('fechar')}</button></header><div class="fls" id="fls">${fala(m)}<div class="sep"><span>${n?`${n} ${n>1?'respostas':'resposta'}`:'Nenhuma resposta ainda'}</span></div>${(m.th||[]).map(fala).join('')}</div><form class="cmp" data-f="th"><input id="thm" autocomplete="off" aria-label="Responder" placeholder="Responder"><button class="env" aria-label="Enviar resposta">${ic('enviar')}</button></form></aside>`};
 const passos=k=>{const g=G[k],n=g.et.length,fim=!g.trab;return `<div class="inic"><header><b>${g.tarefa}</b><small>${fim?'Pronto':`Etapa ${g.em+1} de ${n}, ${g.desde}`}</small></header><div class="bar3" style="grid-template-columns:repeat(${n},1fr)" aria-hidden="true">${g.et.map((x,i)=>`<i class="${i<g.em||fim?'on':''}"></i>`).join('')}</div>${g.et.map((x,i)=>{const ok=i<g.em||fim,ja=i==g.em&&!fim;return `<div class="li ${ok?'ok':''} ${ja?'ja':''}"><span class="mrk">${ok?ic('check'):''}</span><div>${ja?`<span class="trb">${x}<i></i><i></i><i></i></span>`:x}</div></div>`}).join('')}</div>`};
 const linhaTrab=k=>{const g=G[k];return `<button class="lin tbl" data-ir="${k}">${av(k,'',0)}<div><b>${g.n}</b><small>${g.trab}</small></div>${g.et?`<div class="prg"><small>Etapa ${g.em+1} de ${g.et.length}</small><span>${g.et.map((x,i)=>`<i class="${i<g.em?'on':i==g.em?'ja':''}"></i>`).join('')}</span></div>`:''}<small>${g.desde||'agora'}</small></button>`};
@@ -694,7 +701,7 @@ let vivoT;function acompanha(k){clearTimeout(vivoT);const g=G[k];if(k!='leo'||!g
 function R(fim){
  document.body.className=(S.rec?'rec ':'')+(S.min?'min ':'')+TWEAKS.filter(t=>TW[t[0]]).map(t=>'t-'+t[0]+(TW[t[0]]>1?TW[t[0]]:'')).join(' ');
  const yl=$('#lado .lst')?.scrollTop;rail();lado();if(yl)$('#lado .lst').scrollTop=yl;if(fim)$('#lado .lst .on')?.scrollIntoView({block:'nearest'});const m=$('#main'),k=S.scr;m.className='main'+(C[k]&&S.th?.k==k?' det comfio':C[k]&&S.det?' det':'');
- m.innerHTML=C[k]?conversa(k):T[k]?T[k]():k=='Atividade'&&FEITO.length?`<div class="pg"><div class="col">${topo('Atividade')}${secao('Trabalhando agora',AG().filter(k=>G[k].trab).map(linhaTrab).join('')||'<small>Nenhum agente trabalhando.</small>',AG().filter(k=>G[k].trab).length,'',1)}${secao('Hoje',FEITO.map(f=>`<button class="lin" data-ir="${f[3]}">${av(f[1],'',0)}<div><b>${G[f[1]].n}</b><small>${f[2]}</small></div><small class="ond">${G[f[3]]?'Mensagem direta':'# '+f[3]}</small><small>${f[0]}</small></button>`).join(''),0,'',1)}<p class="nota">Proposta: esta tela não aparece aberta nos vídeos. Conteúdo de exemplo.</p></div></div>`:`<div class="pg">${topo(k)}${vz('info',k,'Esta tela não aparece aberta nos vídeos, então ainda não foi redesenhada.')}</div>`;
+ m.innerHTML=C[k]?conversa(k):T[k]?T[k]():k=='Atividade'&&FEITO.length?`<div class="pg"><div class="col">${topo('Atividade')}${secao('Trabalhando agora',AG().filter(k=>G[k].trab).map(linhaTrab).join('')||'<small>Nenhum agente trabalhando.</small>',AG().filter(k=>G[k].trab).length,'',1)}${secao('Hoje',FEITO.map(f=>`<button class="lin" data-ir="${f[3]}">${av(f[1],'',0)}<div><b>${G[f[1]].n}</b><small>${f[2]}</small></div><small class="ond">${G[f[3]]?'Mensagem direta':'# '+f[3]}</small><small>${f[0]}</small></button>`).join(''),0,'',1)}<p class="nota">Proposta: esta tela não aparece aberta nos vídeos. Conteúdo de exemplo.</p></div></div>`:`<div class="pg">${topo(k)}${vz('info',k,'Esta tela não aparece aberta nos vídeos, então ainda não foi redesenhada.',TW.sb&&k=='Ajustes'?`<button class="bt" data-a="cust">Personalizar menu</button>`:'')}</div>`;
  $('#cam').innerHTML=(S.mais?`<div class="cx">${MAIS.map(x=>`<button class="it" data-ir="${x[1]}">${ic(x[0])}${x[1]}</button>`).join('')}<div style="border-top:1px solid var(--linha);margin:8px 0"></div><button class="it" data-a="cust">${ic('ajustes')}Personalizar menu</button></div>`:'')+(S.app?loja():'')+(S.ag?perfil():'')+(S.cri?criar():'')+(S.ia?conectar():'');$('#app').inert=!!(S.cri||S.ia||S.ag);if(S.ia&&S.cri)$('.cri').inert=true;
  for(const x of [m,$('#cam')])x.innerHTML=x.innerHTML.replace(/#o-seu-dia(?=[^<>]*<)/g,'<span class="nb">$&</span>');
  const at=$('.gav .abas .on');if(at)at.parentNode.scrollLeft=at.offsetLeft-120;
