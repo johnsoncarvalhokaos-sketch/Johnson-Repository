@@ -7,7 +7,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500;600;700&family=Funnel+Sans:wght@400;500;600&display=swap">
 <style>
-/* Regras: textos 24/16/14/12; 600 só no título da página e na decisão, 500 em nomes e ações, 400 no resto.
+/* Regras: textos 30 página, 20 seção, 16/14 conteúdo, 12 apoio; 600 só em título e no pedido de aprovação, 500 em nomes e ações, 400 no resto.
+   Seção: 48 antes do título, 12 entre título e conteúdo.
    Raios 16 (folha e cartão), 10 (controles) e círculo. Sem contorno em blocos: espaço e linha fina separam.
    Laranja preenchido só no botão da decisão; pendência é ponto e texto. Espaços múltiplos de 4. */
 :root{color-scheme:light;--tinta:#1B1C22;--medio:#4A4D58;--cinza:#62656F;--base:#F7F8F9;--fundo:#F2F3F5;--sobe:#E8E9ED;--linha:#ECEDF0;--marca:#FF5A1F;--acao:#C9420C;--acao-h:#B93C0A;--ok:#0F7A50;--azul:#1F4FCC;--fd:"Funnel Display","Funnel Sans",system-ui,sans-serif;--fs:"Funnel Sans",system-ui,sans-serif}
@@ -21,7 +22,7 @@ button:active{scale:.98}.bt:active,.ib:active,.env:active{scale:.96}
 @media(prefers-reduced-motion:reduce){button,summary{transition:none}button:active{scale:1!important}}
 :focus-visible{outline:2px solid var(--azul);outline-offset:2px}
 h1,h2,h3,p{margin:0}
-h1{font:600 24px/1.2 var(--fd);letter-spacing:-.02em;text-wrap:balance}
+h1{font:600 30px/1.15 var(--fd);letter-spacing:-.02em;text-wrap:balance}
 h2{font:500 16px/1.4 var(--fs)}
 h3{font:500 14px/1.5 var(--fs)}
 b{font-weight:500}
@@ -99,7 +100,7 @@ body.min .cx{left:56px;top:280px}
 .bt.esc{background:var(--tinta);color:#fff}.bt.esc:hover{background:#33353F}
 .ib{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;flex:none;color:var(--cinza)}.ib:hover,.ib.on{background:var(--fundo);color:var(--tinta)}
 .lk{color:var(--azul);font-weight:500;min-height:40px;display:inline-flex;align-items:center}.lk:hover{text-decoration:underline}
-.sec{margin-top:32px}.sec>header{display:flex;align-items:center;min-height:40px;color:var(--cinza)}.sec>header h2{flex:1;font-size:14px}
+.sec{margin-top:48px}.top+.sec{margin-top:32px}.sec>header{display:flex;align-items:center;min-height:40px;margin-bottom:4px}.sec>header h2{flex:1;font:600 20px/1.3 var(--fd);letter-spacing:-.01em}.sec h2 span{color:var(--cinza);font-weight:500;margin-left:4px}.sec>.dec,.sec>.cmp{margin-top:8px}
 .cmp{display:flex;align-items:center;gap:4px;background:var(--fundo);border-radius:16px;padding:6px}
 .cmp input{flex:1;border:0;background:none;padding:8px 10px;min-height:40px;outline:0;font-size:16px}.cmp input::placeholder{color:var(--cinza)}
 .cmp:focus-within{box-shadow:0 0 0 1px #B9BDC8}
@@ -108,7 +109,7 @@ body.min .cx{left:56px;top:280px}
 .lin{width:100%;display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--linha)}.lin:first-of-type{border:0}
 .lin>div{flex:1}.lin b,.lin small{display:block}.lin>small{font-size:12px}
 button.lin:hover b{color:var(--azul)}
-.dec{display:flex;gap:16px;align-items:center;padding:20px;border-radius:16px;box-shadow:0 0 0 1px rgba(27,28,34,.07),0 8px 24px -12px rgba(27,28,34,.14);width:100%}.dec>div{flex:1}.dec b{display:block;font-size:16px;font-weight:600}
+.dec{display:flex;gap:16px;align-items:center;padding:20px;border-radius:16px;box-shadow:0 0 0 1px rgba(27,28,34,.07),0 8px 24px -12px rgba(27,28,34,.14);width:100%}.dec>div{flex:1}.dec b{display:block;font-size:16px}
 .vz{min-height:52vh;display:grid;gap:4px;place-content:center;justify-items:center;text-align:center;max-width:400px;margin:auto;color:var(--tinta)}.vz>svg{width:24px;height:24px;color:var(--cinza);margin-bottom:8px}.vz .bts{margin-top:16px}
 .bts{display:flex;gap:8px;flex-wrap:wrap}
 
@@ -176,6 +177,7 @@ td>div{display:flex;gap:12px;align-items:center;color:var(--tinta)}
 .main.det .ch [data-a=det]{display:none}
 @media(max-width:1100px){.main.det{grid-template-columns:minmax(0,1fr)}.dt{position:absolute;inset:0 0 0 auto;width:min(320px,100%);background:#fff;box-shadow:-16px 0 40px -20px rgba(27,28,34,.24);z-index:5}}
 @media(max-width:900px){
+h1{font-size:24px}.sec{margin-top:40px}
 .so-d{display:none!important}
 #app{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
 .rail{grid-row:2;flex-direction:row;padding:4px;gap:0;overflow-x:auto}.rail button{flex:1 0 58px;width:auto}.rail hr{display:none}.rail .fim{margin:0}
@@ -265,13 +267,13 @@ function detalhe(k){
  return `<aside class="dt">${cab}<section>${av(k,'g',0)}<h2 style="margin-top:12px">${g.n}</h2><small>${g.f}</small>${g.ag?`<h3>Computador</h3><div class="tela"><p>Sem atividade agora</p><div><button class="bt" data-a="ass">Assistir</button><button class="bt" data-a="ctl">Assumir</button></div></div>`:''}</section></aside>`;
 }
 const pedLin=()=>`<button class="dec" data-ir="clara">${av('clara','',0)}<div><b>Enviar o resumo do dia no #o-seu-dia?</b><small>Clara, há 2 min</small></div><span class="bt pri">Decidir</span></button>`;
+const secao=(t,corpo,n=0,acao='')=>`<section class="sec"><header><h2>${t}${n?` <span>${n}</span>`:''}</h2>${acao}</header>${corpo}</section>`;
 const T={
- home:()=>`<div class="pg"><div class="col"><div class="top"><div style="display:flex;gap:8px;align-items:center">${mob()}<div><small>Boa tarde, Johnson</small><h1>${ped()?'1 decisão espera por você':'Tudo em dia por aqui'}</h1></div></div>${pop('Opções do início',ic('opcoes'),[['Organizar','org'],['Adicionar widget','wid'],['Painéis','pai']])}</div>
- ${ped()?pedLin():''}
- <form class="cmp" data-f="home" style="${ped()?'margin-top:24px':''}"><input id="perg" autocomplete="off" aria-label="Pergunte ao Lodi" placeholder="Pergunte algo ao Lodi"><button class="env" aria-label="Enviar">${ic('enviar')}</button></form>
- <section class="sec"><header><h2>Continue de onde parou</h2></header>
- <button class="lin" data-ir="lodi">${av('lodi','',0)}<div><b>Lodi</b><small>A IA da Clara já está conectada.</small></div><small>agora</small></button><button class="lin" data-ir="general"><span class="av"><span>#</span></span><div><b>general</b><small>Dois e-mails esperam resposta e há uma reunião às 15h.</small></div><small>agora</small></button></section>
- <section class="sec"><header><h2>Nenhum agente trabalhando agora</h2><button class="lk" data-ir="atividade">Gerenciador de tarefas</button></header></section>
+ home:()=>`<div class="pg"><div class="col"><div class="top"><div style="display:flex;gap:8px;align-items:center">${mob()}<div><h1>Boa tarde, Johnson</h1></div></div>${pop('Opções do início',ic('opcoes'),[['Organizar','org'],['Adicionar widget','wid'],['Painéis','pai']])}</div>
+ ${secao('Aguardando você',ped()?pedLin():'<small>Nenhuma decisão pendente.</small>',ped()?1:0)}
+ ${secao('Pedir a um agente',`<form class="cmp" data-f="home"><input id="perg" autocomplete="off" aria-label="Pergunte ao Lodi" placeholder="Pergunte algo ao Lodi"><button class="env" aria-label="Enviar">${ic('enviar')}</button></form>`)}
+ ${secao('Continue de onde parou',`<button class="lin" data-ir="lodi">${av('lodi','',0)}<div><b>Lodi</b><small>A IA da Clara já está conectada.</small></div><small>agora</small></button><button class="lin" data-ir="general"><span class="av"><span>#</span></span><div><b>general</b><small>Dois e-mails esperam resposta e há uma reunião às 15h.</small></div><small>agora</small></button>`)}
+ ${secao('Trabalhando agora','<small>Nenhum agente trabalhando.</small>',0,'<button class="lk" data-ir="atividade">Gerenciador de tarefas</button>')}
  <p class="nota">Exemplo: o pedido da Clara e as mensagens de hoje no #general são ilustrativos.</p></div></div>`,
  inbox:()=>`<div class="pg"><div class="col">${topo('Caixa de entrada')}${ped()?pedLin():vz('caixa','Tudo em dia','Quando alguém precisar de você, aparece aqui.')}</div></div>`,
  conversas:()=>`<div class="pg">${topo('Conversas','',`<button class="bt" data-a="mis">Nova missão</button>`)}<div class="abas">${['Todas','Com trabalho','Missões','Encerradas','Arquivadas'].map((a,i)=>`<button class="${i?'':'on'}">${a}</button>`).join('')}</div>${vz('conversa','Cada assunto na sua conversa','Abra uma conversa a partir de uma mensagem do canal.','<button class="bt esc" data-ir="general">Ir para #general</button>')}</div>`,
