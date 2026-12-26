@@ -295,7 +295,7 @@ function R(fim){
 const NOMES={busca:'Buscar',atividade:'Atividade',ajustes:'Ajustes'};
 addEventListener('click',e=>{
  for(const d of document.querySelectorAll('details[open]'))if(!d.contains(e.target))d.open=false;
- if(e.target.closest('summary'))return;
+ if(e.target.closest('summary,.env'))return; // .env envia pelo submit; redesenhar aqui perderia a mensagem
  const b=e.target.closest('button,[data-a="fecha"]'),D=b?b.dataset:{};
  if(!b){if(S.mais||(S.lado&&!e.target.closest('.lado'))){S.mais=S.lado=0;R()}return}
  if(D.a=='fecha'&&b.classList.contains('veu')&&e.target!==b)return;
