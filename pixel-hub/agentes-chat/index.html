@@ -197,7 +197,7 @@ td>div{display:flex;gap:12px;align-items:center;color:var(--tinta)}
 .nb{white-space:nowrap}
 .main.det .ch [data-a=det]{display:none}
 /* ===== Tweaks: cada mudança da versão "Hub mais sério" numa classe do body, ligada pelo painel ===== */
-.t-ic svg .s{fill:currentColor;fill-opacity:.12}
+.t-ic svg .s{fill:currentColor;fill-opacity:.12}.t-ic2 svg .s{fill:currentColor}.t-ic2 svg>.pl{stroke-width:2}
 .t-mn .rail button.on svg{color:var(--acao)}
 .t-ap .peds{background:#FFF1E9;box-shadow:inset 0 0 0 1px #F8D3C2}.t-ap .pd:not(.ab)+.pd:not(.ab){border-color:#F8D3C2}.t-ap .pd.ab{box-shadow:0 0 0 1px #F8D3C2,0 1px 2px rgba(122,44,12,.06),0 12px 24px -16px rgba(122,44,12,.2)}
 .t-ap .pd:not(.ab) .bt:not(.pri){background:#fff;box-shadow:inset 0 0 0 1px #F0CDBD}
@@ -207,7 +207,7 @@ td>div{display:flex;gap:12px;align-items:center;color:var(--tinta)}
 body:not(.t-px) .ret{display:none}
 #tw{position:fixed;right:16px;bottom:16px;z-index:30;display:grid;justify-items:end;gap:8px}
 #tw>button{width:40px;height:40px;border-radius:50%;background:var(--tinta);color:#fff;display:grid;place-items:center;box-shadow:0 8px 24px -8px rgba(27,28,34,.5)}
-#tw>div{width:280px;max-height:calc(100dvh - 80px);overflow-y:auto;background:#fff;border-radius:16px;padding:16px;box-shadow:0 0 0 1px rgba(27,28,34,.08),0 24px 56px -16px rgba(27,28,34,.4)}
+#tw>div{width:312px;max-height:calc(100dvh - 80px);overflow-y:auto;background:#fff;border-radius:16px;padding:16px;box-shadow:0 0 0 1px rgba(27,28,34,.08),0 24px 56px -16px rgba(27,28,34,.4)}
 #tw p{font-size:12px;color:var(--cinza);margin-bottom:12px}#tw .op{display:flex;gap:2px;background:var(--fundo);border-radius:10px;padding:2px}
 #tw .op button{flex:1;min-height:32px;border-radius:8px;text-align:center;font-size:13px;color:var(--medio);padding:0 6px}#tw .op button.on{background:#fff;color:var(--tinta);font-weight:500;box-shadow:0 1px 2px rgba(27,28,34,.12)}
 #tw .gp{padding-top:12px}#tw .gp>span,#tw label{display:block;font-size:12px;color:var(--cinza);margin-bottom:4px}#tw .pre{padding:0 0 12px;border-bottom:1px solid var(--linha)}#tw input{width:100%;min-height:36px;border:1px solid #DDDFE5;border-radius:10px;padding:4px 10px}
@@ -265,7 +265,12 @@ const SIMPLES={
  'ao-vivo':'<path class="pl" d="M3.5 12h4l3-7 4 14 2.5-7h3.5"/>',
  'ajustes':'<path class="pl" d="M4 8h16M4 16h16"/><circle class="d" cx="15" cy="8" r="2.4"/><circle class="d" cx="9" cy="16" r="2.4"/>'};
 let uid=0; // máscara com id próprio: se a primeira cópia estiver escondida, as outras não quebram
-const ic=n=>{const u='x'+(++uid)+'-';return `<svg viewBox="0 0 24 24" aria-hidden="true">${(TW.is&&SIMPLES[n]||IC[n]).replace(/m-(?=[\w-]+["')])/g,u)}</svg>`};
+/* Sólido: parte sempre do desenho simples; a forma enche e o detalhe vira recorte, para funcionar em qualquer fundo.
+   Em FORA o detalhe está fora da forma e continua traço; a lupa fica em traço grosso, porque cheia vira borrão. */
+const FORA=['entrevista'];
+const solido=n=>{if(n=='buscar')return SIMPLES[n].replace('"s"','"pl"');const x=SIMPLES[n]||IC[n],d=x.match(/^(<\w+ class="s".*?\/>)<path class="pl" d="([^"]+)"\/>$/);if(!d||FORA.includes(n))return x;const u='o'+(++uid);
+ return `<mask id="${u}"><path fill="#fff" d="M0 0h24v24H0z"/><path fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="${d[2]}"/></mask><g mask="url(#${u})">${d[1]}</g>`};
+const ic=n=>{if(TW.ic==2)return `<svg viewBox="0 0 24 24" aria-hidden="true">${solido(n)}</svg>`;const u='x'+(++uid)+'-';return `<svg viewBox="0 0 24 24" aria-hidden="true">${(TW.is&&SIMPLES[n]||IC[n]).replace(/m-(?=[\w-]+["')])/g,u)}</svg>`};
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const $=s=>document.querySelector(s);
 const S={scr:'home',det:0,mais:0,lado:0,app:null,ag:null,agAba:'Visão geral',eq:'Lista',pes:0,cat:'Destaques',cor:'#1F4FCC',olho:'Retos',fala:'Todos no espaço',tab:'eu',ab:undefined,aj:null};
@@ -407,22 +412,22 @@ const loja=()=>`<div class="veu" data-a="fecha"><div class="jan" role="dialog" a
 function pixels(){const c=$('canvas[data-px]'),w=c.width=c.clientWidth,h=c.height=c.clientHeight,x=c.getContext('2d'),p=6;
  for(let j=0;j*p<h;j++)for(let i=0;i*p<w;i++){const a=Math.abs(Math.sin(i*127.1+j*311.7)*43758.5)%1,f=Math.max(0,i*p/w-.45)*(1-j*p/h);if(a<f){x.fillStyle=`rgba(27,28,34,${.02+f*.09})`;x.fillRect(i*p,j*p,p-1,p-1)}}}
 const PAINEL={lado:1,min:1,det:1};
-// [chave, nome, opção anterior, opção nova]; a nova é o padrão
-const TWEAKS=[['ap','Pedido de aprovação','Branco','Laranja claro'],['bl','Blocos e cartões','Sem contorno','Com contorno'],['is','Desenho dos ícones','Detalhado','Simples'],['ic','Ícones','Só linha','Preenchidos'],['mn','Item ativo do menu','Neutro','Laranja'],['cp','Campos de texto','Cinza','Branco'],['dk','Pedido na conversa','No meio','Preso embaixo'],['px','Agentes','Lisos','Pixelados']];
+// [chave, nome, opção anterior, opção nova, outra em teste]; a nova é o padrão
+const TWEAKS=[['ap','Pedido de aprovação','Branco','Laranja claro'],['bl','Blocos e cartões','Sem contorno','Com contorno'],['is','Desenho dos ícones','Detalhado','Simples'],['ic','Ícones','Só linha','Preenchidos','Sólidos'],['mn','Item ativo do menu','Neutro','Laranja'],['cp','Campos de texto','Cinza','Branco'],['dk','Pedido na conversa','No meio','Preso embaixo'],['px','Agentes','Lisos','Pixelados']];
 const SOLTOS=['px','dk','is']; // não fazem parte da troca de versão
 const TW=Object.fromEntries(TWEAKS.map(t=>[t[0],1]));let twAb=0;
 try{Object.assign(TW,JSON.parse(localStorage.tweaks||'{}'))}catch{}
 function tweaks(){
- const n=TWEAKS.filter(t=>!SOLTOS.includes(t[0])&&TW[t[0]]).length,todos=TWEAKS.length-SOLTOS.length,par=(a,b,v,k)=>`<div class="op">${[a,b].map((x,i)=>`<button data-k="${k}" data-v="${i}" class="${v==i?'on':''}" aria-pressed="${v==i}">${x}</button>`).join('')}</div>`;
- $('#tw').innerHTML=(twAb?`<div role="dialog" aria-label="Tweaks do protótipo"><h2>Tweaks</h2><p>Só do protótipo. Fica salvo neste navegador.</p><div class="gp pre"><span>Versão${n&&n<todos?': personalizada':''}</span>${par('Anterior','Hub mais sério',n==todos?1:n?-1:0,'tudo')}</div>${TWEAKS.map(t=>`<div class="gp"><span>${t[1]}</span>${par(t[2],t[3],TW[t[0]]?1:0,t[0])}</div>`).join('')}<div class="gp"><label for="twn">Nome no topo</label><input id="twn" maxlength="24" placeholder="${PRODUTO||'Demo'}" value="${esc(TW.nome||'')}"></div></div>`:'')+`<button data-k="abre" aria-expanded="${!!twAb}" aria-label="Tweaks do protótipo" title="Tweaks do protótipo">${ic(twAb?'fechar':'ajustes')}</button>`;
+ const n=TWEAKS.filter(t=>!SOLTOS.includes(t[0])&&TW[t[0]]==1).length,todos=TWEAKS.length-SOLTOS.length,par=(a,b,v,k,c)=>`<div class="op">${[a,b,c].filter(Boolean).map((x,i)=>`<button data-k="${k}" data-v="${i}" class="${v==i?'on':''}" aria-pressed="${v==i}">${x}</button>`).join('')}</div>`;
+ $('#tw').innerHTML=(twAb?`<div role="dialog" aria-label="Tweaks do protótipo"><h2>Tweaks</h2><p>Só do protótipo. Fica salvo neste navegador.</p><div class="gp pre"><span>Versão${n&&n<todos?': personalizada':''}</span>${par('Anterior','Hub mais sério',n==todos?1:n?-1:0,'tudo')}</div>${TWEAKS.map(t=>`<div class="gp"><span>${t[1]}</span>${par(t[2],t[3],+TW[t[0]],t[0],t[4])}</div>`).join('')}<div class="gp"><label for="twn">Nome no topo</label><input id="twn" maxlength="24" placeholder="${PRODUTO||'Demo'}" value="${esc(TW.nome||'')}"></div></div>`:'')+`<button data-k="abre" aria-expanded="${!!twAb}" aria-label="Tweaks do protótipo" title="Tweaks do protótipo">${ic(twAb?'fechar':'ajustes')}</button>`;
 }
 const salva=()=>{try{localStorage.tweaks=JSON.stringify(TW)}catch{}R()};
 $('#tw').addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button');if(!b)return;const{k,v}=b.dataset;
- if(k=='abre')twAb=!twAb;else if(k=='tudo')TWEAKS.forEach(t=>{if(!SOLTOS.includes(t[0]))TW[t[0]]=+v});else TW[k]=+v;
+ if(k=='abre')twAb=!twAb;else if(k=='tudo')TWEAKS.forEach(t=>{if(!SOLTOS.includes(t[0]))TW[t[0]]=+v});else{TW[k]=+v;if(k=='ic'&&v==2)TW.is=1;if(k=='is'&&v==0&&TW.ic==2)TW.ic=1} // não há sólido detalhado
  const y=$('#tw>div')?.scrollTop||0;tweaks();if(k!='abre')salva();if($('#tw>div'))$('#tw>div').scrollTop=y;$(`#tw [data-k="${k}"]${v?`[data-v="${v}"]`:''}`).focus()});
 $('#tw').addEventListener('input',e=>{TW.nome=e.target.value.trim();salva()});
 function R(fim){
- document.body.className=(S.rec?'rec ':'')+(S.min?'min ':'')+TWEAKS.filter(t=>TW[t[0]]).map(t=>'t-'+t[0]).join(' ');
+ document.body.className=(S.rec?'rec ':'')+(S.min?'min ':'')+TWEAKS.filter(t=>TW[t[0]]).map(t=>'t-'+t[0]+(TW[t[0]]>1?TW[t[0]]:'')).join(' ');
  rail();lado();const m=$('#main'),k=S.scr;m.className='main'+(C[k]&&S.det?' det':'');
  m.innerHTML=C[k]?conversa(k):T[k]?T[k]():`<div class="pg">${topo(k)}${vz('info',k,'Esta tela não aparece aberta nos vídeos, então ainda não foi redesenhada.')}</div>`;
  $('#cam').innerHTML=(S.mais?`<div class="cx">${MAIS.map(x=>`<button class="it" data-ir="${x[1]}">${ic(x[0])}${x[1]}</button>`).join('')}<div style="border-top:1px solid var(--linha);margin:8px 0"></div><button class="it" data-a="cust">${ic('ajustes')}Personalizar menu</button></div>`:'')+(S.app?loja():'')+(S.ag?perfil():'');

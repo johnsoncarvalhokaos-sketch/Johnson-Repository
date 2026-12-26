@@ -29,7 +29,7 @@
 - **Vai além do visual, validar com o dev:** Pedir ajuste, desfazer, prazo que expira, Do time com Lembrar, e Decididos.
 
 ## Versões (tweaks)
-O botão escuro no canto inferior direito abre os tweaks, só do protótipo. Padrão: "Hub mais sério" (mesma linguagem do Hub, um pouco mais séria, 26/12). "Anterior" volta à versão minimalista sem contornos. Cada item também liga e desliga sozinho: pedido de aprovação, pedido na conversa (preso embaixo ou no meio), desenho dos ícones (simples, em teste, ou detalhado), blocos, ícones, item ativo do menu, campos, agentes pixelados ou lisos, e o nome no topo.
+O botão escuro no canto inferior direito abre os tweaks, só do protótipo. Padrão: "Hub mais sério" (mesma linguagem do Hub, um pouco mais séria, 26/12). "Anterior" volta à versão minimalista sem contornos. Cada item também liga e desliga sozinho: pedido de aprovação, pedido na conversa (preso embaixo ou no meio), desenho dos ícones (simples, em teste, ou detalhado), acabamento dos ícones (só linha, preenchido ou sólido; o sólido usa sempre o desenho simples), blocos, ícones, item ativo do menu, campos, agentes pixelados ou lisos, e o nome no topo.
 Mudança visual nova que tenha alternativa entra como tweak: classe `t-…` no CSS e uma linha em `TWEAKS`.
 
 ## Arquivos
