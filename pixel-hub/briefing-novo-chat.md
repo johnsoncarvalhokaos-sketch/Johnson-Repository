@@ -36,6 +36,13 @@
 - **Vocabulário e cor:** "fase" em toda a jornada; "Conteúdo complementar"; azul (#1F4FCC) marca o agora, laranja é a ação da jornada; espaçamento em três tamanhos de cartão (escala de 4).
 - **Painel Ajustes do protótipo (reorganizado em 09/11):** Ir para (Início, Trilha, Agent Builder, Onboarding por perfil); Simular um momento (Entrevista, Hands-on ao vivo, Estágio na Home e atalhos: Checkpoint, Fase 1 concluída, Agentes com exemplos, Plano só Formação, Primeiro acesso); Versões em teste (Trilha, Pixel no cartão de template, Conteúdo complementar, Interface, versões anteriores).
 
+### Agentes chat (26/12)
+Produto separado do Hub (`hq.aipixel.com.br`), na pasta `agentes-chat/`. Pontos da reunião de 22/12: menos lúdico, cara de negócios; labels no menu; resposta de agente destacada; pessoas e agentes agrupados; aprovação destacada.
+- **Decisão do Johnson:** manter toda a estrutura e mudar só o visual.
+- **Aplicado:** menu escuro com nome em cada ícone; avatar de agente em quadrado com símbolo da função (pessoa em círculo) e selo "Agente"; mensagem de agente em cartão; aprovação como único bloco laranja, repetida na lista, no Início e na Caixa de entrada; mascote fora das telas vazias; pixelado só nos fundos.
+- **Não aplicado, por ser estrutura:** separar pessoas e agentes em grupos e tirar itens do "Mais".
+- **Falta ver no original:** o card de aprovação, Buscar, Atividade, Ajustes, os itens do "Mais" e as abas Governança, Uso e Arquivos.
+
 ### Kanban (c01 a c37, leitura de 09/11)
 Feitos e no protótipo: todos, menos **c06** (interface pronta; faltam as 149 skills reais, há 11) e **c37** (validar com o time de dev; é reunião). c07, c29 e c30 estão feitos com ajustes pedidos depois pelo Johnson (drawer antes da página; "blocos" do Marketing OS mantidos; engrenagem no lugar do arquivo com chave). Não dá para ler as colunas do kanban (outra conta).
 
