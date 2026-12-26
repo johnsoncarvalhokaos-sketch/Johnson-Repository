@@ -32,7 +32,7 @@ svg{width:20px;height:20px;flex:none;display:block}
 svg .p,svg .pl,svg .sl{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 svg .s{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 svg .d{fill:currentColor}
-#app{height:100%;display:grid;grid-template-columns:80px 256px minmax(0,1fr)}
+#app{height:100%;display:grid;grid-template-columns:80px 256px minmax(0,1fr);grid-template-rows:minmax(0,1fr)} /* sem a linha fixa, a lista cheia estica a tela e corta o campo de mensagem */
 .ib.so-m{display:none}
 .vira svg{transform:scaleX(-1)}
 .ini{display:none;font-style:normal}
@@ -64,7 +64,7 @@ body.min .cx{left:56px;top:280px}
 .mark{display:grid;grid-template-columns:9px 9px;gap:2.5px;flex:none}
 .mark i{width:9px;height:9px;border-radius:3px;background:var(--marca)}.mark i:nth-child(4){background:none;box-shadow:inset 0 0 0 2px var(--marca)}
 .ws b{font-size:16px;flex:1}.ws b:has(small){font:600 16px/1.2 var(--fd)}.ws small{display:block;font:400 12px/1.3 var(--fs)}
-.lst{flex:1;overflow-y:auto;margin:0 -4px;padding:0 4px}
+.lado>.pop{border-top:1px solid var(--linha);padding-top:8px}.lst{flex:1;min-height:0;overflow-y:auto;margin:0 -4px;padding:0 4px}
 .it{width:100%;display:flex;align-items:center;gap:12px;padding:6px 8px;border-radius:10px;color:var(--medio);min-height:40px}
 .it:hover{background:var(--fundo)}
 .it.on{background:var(--fundo);color:var(--tinta);font-weight:500}
@@ -125,7 +125,7 @@ button.lin:hover b{color:var(--azul)}
 .acs{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;padding:12px;border-top:1px solid var(--linha)}.acs .rec{margin-right:auto}
 .aj label{flex:1 0 100%;padding:0 4px;font-weight:500}.aj input{flex:1 0 100%;min-width:0;min-height:44px;border:0;border-radius:10px;padding:8px 14px;background:#fff;box-shadow:inset 0 0 0 1px #C9CCD4;font-size:16px}.aj input:focus{outline:0;box-shadow:inset 0 0 0 2px var(--azul)}
 .est{display:inline-flex;align-items:center;gap:8px;flex:none}.est i{width:20px;height:20px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;flex:none}.est svg{width:12px;height:12px}.est b{font-weight:400}.sis .est{flex:initial}.rcb .est{min-width:116px}.abas+.rcb{border:0}
-.doca{max-width:720px;width:calc(100% - 48px);margin:0 auto 8px;max-height:56dvh;overflow-y:auto}.doca .peds,.ms .peds{margin-top:0}.ms .peds{margin-top:8px}
+.doca{max-width:720px;width:calc(100% - 48px);margin:0 auto 8px;max-height:56dvh;overflow-y:auto}.doca .acs{position:sticky;bottom:4px;background:#fff;border-radius:0 0 16px 16px}.doca .peds,.ms .peds{margin-top:0}.ms .peds{margin-top:8px}
 .rcb{display:flex;gap:12px;align-items:center;padding:14px 0;border-top:1px solid var(--linha)}.rcb:first-child{border:0}.rcb>div{flex:1;min-width:0}.rcb b,.rcb small{display:block}
 #tst{position:fixed;left:50%;bottom:24px;translate:-50% 0;z-index:25}#tst>div{position:relative;overflow:hidden;display:flex;align-items:center;gap:16px;background:var(--tinta);color:#fff;border-radius:12px;padding:6px 8px 6px 16px;min-height:52px;box-shadow:0 16px 40px -12px rgba(27,28,34,.5);width:max-content;max-width:calc(100vw - 32px)}
 body:has(.cv,.cri) #tst{bottom:auto;top:88px}#tst button{min-height:40px;padding:0 12px;border-radius:8px;font-weight:600}#tst button:hover{background:rgba(255,255,255,.14)}
@@ -693,7 +693,7 @@ let vivoT;function acompanha(k){clearTimeout(vivoT);const g=G[k];if(k!='leo'||!g
   C[k].push({q:k,h:'agora',t:'Os 2 retornos estão prontos.'},{apr:'r5'});atualiza(k)},2200)},4200)}
 function R(fim){
  document.body.className=(S.rec?'rec ':'')+(S.min?'min ':'')+TWEAKS.filter(t=>TW[t[0]]).map(t=>'t-'+t[0]+(TW[t[0]]>1?TW[t[0]]:'')).join(' ');
- rail();lado();const m=$('#main'),k=S.scr;m.className='main'+(C[k]&&S.th?.k==k?' det comfio':C[k]&&S.det?' det':'');
+ const yl=$('#lado .lst')?.scrollTop;rail();lado();if(yl)$('#lado .lst').scrollTop=yl;if(fim)$('#lado .lst .on')?.scrollIntoView({block:'nearest'});const m=$('#main'),k=S.scr;m.className='main'+(C[k]&&S.th?.k==k?' det comfio':C[k]&&S.det?' det':'');
  m.innerHTML=C[k]?conversa(k):T[k]?T[k]():k=='Atividade'&&FEITO.length?`<div class="pg"><div class="col">${topo('Atividade')}${secao('Trabalhando agora',AG().filter(k=>G[k].trab).map(linhaTrab).join('')||'<small>Nenhum agente trabalhando.</small>',AG().filter(k=>G[k].trab).length,'',1)}${secao('Hoje',FEITO.map(f=>`<button class="lin" data-ir="${f[3]}">${av(f[1],'',0)}<div><b>${G[f[1]].n}</b><small>${f[2]}</small></div><small class="ond">${G[f[3]]?'Mensagem direta':'# '+f[3]}</small><small>${f[0]}</small></button>`).join(''),0,'',1)}<p class="nota">Proposta: esta tela não aparece aberta nos vídeos. Conteúdo de exemplo.</p></div></div>`:`<div class="pg">${topo(k)}${vz('info',k,'Esta tela não aparece aberta nos vídeos, então ainda não foi redesenhada.')}</div>`;
  $('#cam').innerHTML=(S.mais?`<div class="cx">${MAIS.map(x=>`<button class="it" data-ir="${x[1]}">${ic(x[0])}${x[1]}</button>`).join('')}<div style="border-top:1px solid var(--linha);margin:8px 0"></div><button class="it" data-a="cust">${ic('ajustes')}Personalizar menu</button></div>`:'')+(S.app?loja():'')+(S.ag?perfil():'')+(S.cri?criar():'')+(S.ia?conectar():'');$('#app').inert=!!(S.cri||S.ia||S.ag);if(S.ia&&S.cri)$('.cri').inert=true;
  for(const x of [m,$('#cam')])x.innerHTML=x.innerHTML.replace(/#o-seu-dia(?=[^<>]*<)/g,'<span class="nb">$&</span>');
@@ -713,7 +713,7 @@ const FAZ={Nina:['Lendo as mensagens dos clientes','o resumo das dúvidas','3 d�
 /* redesenha sem apagar o que a pessoa está digitando nem tirar o foco dela */
 function atualiza(k){const cs=['msg','thm'].map(i=>$('#'+i)).filter(Boolean).map(e=>[e.id,e.value,e.selectionStart]),fo=document.activeElement?.id,livre=!S.cri&&!S.ag&&!S.ia&&!S.aj;
  if(S.scr==k&&livre){const f=$('#fx'),perto=!f||f.scrollHeight-f.scrollTop-f.clientHeight<160,y=f?.scrollTop;R();if($('#fx'))$('#fx').scrollTop=perto?1e6:y;for(const[i,v]of cs)if($('#'+i))$('#'+i).value=v;const c=cs.find(x=>x[0]==fo),e=c&&$('#'+fo);if(e){e.focus();e.setSelectionRange(c[2],c[2])}}
- else if(livre&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)&&['home','inbox','equipe'].includes(S.scr)){const y=$('.pg').scrollTop;R();$('.pg').scrollTop=y}else{lado();rail()}}
+ else if(livre&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)&&['home','inbox','equipe'].includes(S.scr)){const y=$('.pg').scrollTop;R();$('.pg').scrollTop=y}else{const y=$('#lado .lst').scrollTop;lado();rail();$('#lado .lst').scrollTop=y}}
 const diz=(k,t,x)=>{C[k].push({q:k,h:'agora',t,...x});atualiza(k)};
 function trabalha(k,tx,fim){const g=G[k],m={q:k,h:'agora',t:`<span class="trb">${tx}<i></i><i></i><i></i></span>`};g.trab=tx;C[k].push(m);atualiza(k);setTimeout(()=>{C[k].splice(C[k].indexOf(m),1);g.trab='';if(!g.fora)fim();else atualiza(k)},1800)}
 function pede(k,tx,nota){const g=G[k],f=FAZ[g.tp]||['','o resultado','Terminei a primeira parte do que você pediu.'],id='p'+PED.length+Date.now();
