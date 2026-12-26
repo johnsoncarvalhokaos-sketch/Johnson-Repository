@@ -70,7 +70,7 @@ body.min .cx{left:56px;top:280px}
 .it.on{background:var(--fundo);color:var(--tinta);font-weight:500}
 /* ícone, # e avatar ocupam a mesma coluna de 32: os textos começam no mesmo eixo */
 .it>svg,.it>[aria-hidden]{width:32px;padding:0 6px;text-align:center;flex:none}
-.it .tx{flex:1}.it .tx>*{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it:has(>.ag){min-height:56px}.it .tx{flex:1}.it .tx>*{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .it .tx b{font-weight:400}.it.nv .tx b,.it.on .tx b{font-weight:500;color:var(--tinta)}
 .it small{font-size:12px;line-height:16px;font-weight:400}
 .grp{display:flex;align-items:center;padding:16px 0 4px 8px;font-size:12px;color:var(--cinza);min-height:44px}.grp>span{flex:1}
@@ -79,11 +79,11 @@ body.min .cx{left:56px;top:280px}
 /* pessoa é círculo; agente é o Pixel, solto, na cor dele */
 .av{position:relative;width:32px;height:32px;flex:none;display:grid;place-items:center;font-size:12px;font-weight:500}
 .av>span{width:100%;height:100%;display:grid;place-items:center;border-radius:50%;background:var(--fundo);color:var(--medio)}
-.av.ag>span{background:none;border-radius:0}.av.ag svg{width:100%;height:100%}
+/* quem alinha com o texto é a cabeça; a antena sobra para cima (22,5% da caixa) */
+.av.ag>span{background:none;border-radius:0;display:block;position:relative}.av.ag svg{position:absolute;left:0;top:-22.5%;width:100%;height:auto;overflow:visible}
 .it.on .av:not(.ag)>span,.it:hover .av:not(.ag)>span{background:#fff}
 .av svg{width:56%;height:56%}
 .av i{position:absolute;right:-2px;bottom:-2px;width:10px;height:10px;border-radius:50%;border:2px solid #fff;background:var(--ok)}
-.av.ag i{right:-5px;bottom:-5px}
 .av i.ped{background:var(--acao)}
 .av.g{width:56px;height:56px;font-size:16px}
 .selo{font-size:12px;line-height:16px;font-weight:400;color:var(--cinza);white-space:nowrap}
@@ -114,7 +114,7 @@ button.lin:hover b{color:var(--azul)}
 .peds{border-radius:20px;box-shadow:inset 0 0 0 1px #E6E7EC;margin-top:8px;padding:4px;display:grid}
 .pd{min-width:0}.pd:not(.ab)+.pd:not(.ab){border-top:1px solid var(--linha)}
 .pd.ab{background:#fff;border-radius:16px;box-shadow:0 0 0 1px rgba(27,28,34,.07),0 2px 4px -1px rgba(27,28,34,.06),0 12px 24px -16px rgba(27,28,34,.18)}
-.pdh{width:100%;display:flex;gap:12px;align-items:center;padding:14px 12px 14px 16px;border-radius:16px}.pdh>div{flex:1;min-width:0}.pdh b{display:block;font-size:16px;line-height:1.35;text-wrap:balance}.pdh small{display:flex;flex-wrap:wrap;gap:0 12px;margin-top:2px}.pdh>svg{color:var(--cinza);width:20px;height:20px;margin-right:8px;rotate:180deg}.pd.ab .pdh{align-items:flex-start}.pd.ab .pdh b{font-weight:600}
+.pdh{width:100%;display:flex;gap:12px;align-items:center;padding:14px 12px 14px 16px;border-radius:16px}.pdh>div{flex:1;min-width:0}.pdh b{display:block;font-size:16px;line-height:1.35;text-wrap:balance}.pdh small{display:flex;flex-wrap:wrap;gap:0 12px;margin-top:2px}.pdh>svg{color:var(--cinza);width:20px;height:20px;margin-right:8px;rotate:180deg}.pd.ab .pdh>svg{align-self:flex-start}.pd.ab .pdh b{font-weight:600}
 .pz{display:inline-flex;align-items:center;gap:4px;color:var(--medio);font-weight:500;font-size:inherit}.pz svg{width:14px;height:14px}.rcb .pz{margin-left:12px}
 .fxa{display:flex;justify-content:space-between;flex-wrap:wrap;gap:0 16px;padding:7px 12px 9px;font-size:12px;font-weight:500}
 .pdc{padding:0 16px 16px}.peca{margin:0;border-radius:12px;background:var(--base);box-shadow:inset 0 0 0 1px var(--linha)}
@@ -525,7 +525,7 @@ function nasce(k,de){
  el.id='nasc';el.innerHTML=`<div class="fd" style="left:${m.left}px;top:${m.top}px;width:${m.width}px;height:${m.height}px"></div><div class="quem0">${pixel(g.cor,1,g.ia?g.olho:'Dormindo')}${g.ia?`<span>${pixel(g.cor,1,'Dormindo')}</span>`:''}</div><p role="status" style="left:${m.left+m.width/2}px;top:${m.top+m.height/2+76}px"><i>${ic('check')}</i><b>${g.n} já está no time</b></p>`;
  document.body.append(el);
  const [fd,ag,tx]=el.children,T=calmo?1400:1750,a=[],an=(e,f,o)=>e&&a.push(e.animate(f,{fill:'both',...o}));
- const em=(x,y,s)=>`translate(${x}px,${y}px) scale(${s})`,cx=m.left+m.width/2-W/2*1.15,cy=m.top+m.height/2-H*1.15+44,r=alvo.getBoundingClientRect(),fs=r.width/W,meio=em(cx,cy,1.15),fim=em(r.left,r.top+r.height-H*fs,fs);
+ const em=(x,y,s)=>`translate(${x}px,${y}px) scale(${s})`,cx=m.left+m.width/2-W/2*1.15,cy=m.top+m.height/2-H*1.15+44,r=alvo.getBoundingClientRect(),fs=r.width/W,meio=em(cx,cy,1.15),fim=em(r.left,r.top-r.height*.225,fs);
  const vai='cubic-bezier(.77,0,.175,1)',solta='cubic-bezier(.23,1,.32,1)';
  if(calmo)an(ag,[{transform:meio,opacity:0},{transform:meio,opacity:1,offset:.15},{transform:meio,opacity:1,offset:.85},{transform:meio,opacity:0}],{duration:T});
  else{alvo.style.opacity=0;an(ag,[{transform:em(de.left,de.top,de.width/W),easing:vai},{transform:meio,offset:.2},{transform:meio,offset:.72,easing:vai},{transform:fim}],{duration:T})}
@@ -588,7 +588,7 @@ const CAT={Destaques:[['Notion','Páginas e bases'],['GitHub','Código, PRs e is
 const marca=n=>MK[n]?`<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="${MK[n].hex}" d="${MK[n].path}"/></svg>`:n[0];
 const VZ={Uso:['grafico','Uso','Esta aba não carregou nos vídeos, então ainda não foi redesenhada.'],Arquivos:['pasta','Arquivos','Esta aba não carregou nos vídeos, então ainda não foi redesenhada.'],Apps:['kit','Escolha o que a Clara pode usar','Conecte os apps do espaço uma vez e defina o acesso de cada agente.'],Skills:['skill','A Clara ainda não sabe nenhuma skill','Ensine o que o time já sabe fazer, em texto.'],'Memória':['cerebro','A memória da Clara começa aqui','Cada conversa ensina algo sobre como o time trabalha.'],Atividade:['grafico','Acompanhe cada trabalho','As etapas e o custo de cada trabalho da Clara aparecem aqui.']};
 function perfil(){
- const k=S.ag,g=G[k],n=g.n,meu=g.fav,a=S.agAba,l=(r,v)=>`<div class="lin"><div style="color:var(--cinza)">${r}</div>${v}</div>`,cz=v=>v[0].toUpperCase()+v.slice(1);
+ const k=S.ag,g=G[k],n=g.n,meu=g.fav,a=S.agAba,l=(r,v)=>`<div class="lin"><div style="color:var(--cinza)">${r}</div><span>${v}</span></div>`,cz=v=>v[0].toUpperCase()+v.slice(1);
  const falas=meu?[[FALA[0],'Qualquer pessoa pode chamar.'],[FALA[1],'Escolha pessoas ou cargos.'],[FALA[2],'Só você conversa.']]:[['Todos no espaço',`Qualquer pessoa pode chamar a ${n}.`],['Algumas pessoas','Escolha pessoas ou cargos.'],['Só a dona',`Só ${g.dono} conversa com ela.`]];
  const corpo=a=='Visão geral'?`<section class="bl2"><h2>O que ${n} faz</h2><p>${g.tx}</p></section><section class="bl2" style="gap:0"><h2>Com quem trabalha</h2>${l('Quem cuida',meu?'Você':g.dono)}${l('Quem pode conversar',cz(g.fala))}${l('Quem pode editar',meu?'Só você':'Só quem cuida dela')}${l('Canais',g.can.map(c=>'#'+c).join(', ')||'Só mensagem direta')}${meu?l('Pede aprovação',g.apv||APV[0])+l('Pensa com',g.ia||'Nenhuma IA ainda'):''}</section>`
  :a=='Instruções'?meu?`<section class="bl2"><h2>Como ${n} trabalha</h2><div class="campo"><label for="ed-tx">Instruções</label><textarea id="ed-tx" data-ed="tx" rows="6">${g.tx}</textarea></div><small id="salvo" role="status">Salva enquanto você escreve.</small></section>`:`<section class="bl2"><h2>Como a ${n} trabalha</h2><p>${g.tx}</p></section>`

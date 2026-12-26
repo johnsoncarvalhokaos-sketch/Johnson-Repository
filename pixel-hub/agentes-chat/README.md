@@ -14,7 +14,7 @@
 - **Espaço:** múltiplos de 4; 48 entre seções, 12 entre título e conteúdo.
 - **Raios:** 16 folha e cartão, 10 controles.
 - **Cor:** laranja `#C9420C` preenchido só no botão da decisão; os pedidos ficam numa moldura laranja claro e o que está aberto vira folha branca dentro dela; a pendência na lista é ponto e texto. Outras ações principais em `#1B1C22`. Blocos com contorno fino `#E6E7EC`, sem sombra.
-- **Identificação:** agente é o Pixel do Hub (antena, cabeça e olhos) na cor dele, com a retícula pixelada e sem acessórios; pessoa é círculo. Cor e olhos se ajustam em Configurar.
+- **Identificação:** agente é o Pixel do Hub (antena, cabeça e olhos) na cor dele, com a retícula pixelada e sem acessórios; pessoa é círculo. Cor e olhos se ajustam em Configurar. Alinhar sempre pela cabeça, com a antena sobrando para cima (regra na `.av.ag`).
 - **Ícones:** linha em tudo e sólido só no item ativo do menu; inativo mais claro que o rótulo, mínimo 3:1. Desenho simples em `SIMPLES`, uma forma e no máximo um detalhe, área útil de 16 em caixa de 24, traço 1,5. O detalhado é a biblioteca Pixel Icons.
 - **Conversa:** agente escreve direto na página; pessoa fala em balão cinza. "Agente" aparece no cabeçalho e na primeira mensagem de cada agente no canal.
 - **Painéis:** menu fora da folha, em cinza quase branco; lista e conversa na mesma folha branca. Menu recolhe para ícones, lista para faixa de avatares, Detalhes começa fechado. O navegador lembra a escolha.
