@@ -19,7 +19,10 @@
 - **Conversa:** no canal e na thread, o agente responde num bloco com a cor dele em tom claro e sempre leva "Agente" ao lado do nome; pessoa é texto direto na página; as suas mensagens ficam à direita, em cinza. Na conversa direta, o agente escreve direto na página.
 - **Lista:** Canais, Pessoas e Agentes em grupos separados, cada um com o seu "+". Pessoas vem antes por ser a lista curta: assim os dois grupos aparecem sem rolar. O painel de detalhes do canal segue os mesmos grupos.
 - **Menu:** sem submenu. Tudo a um clique, em grupos: o dia (Início, Conversas, Tarefas, Calendário), conteúdo (Drive, Wiki, Painéis), agentes (Equipe, Skills, Apps, Código) e, embaixo, Atividade, Gerenciador de tarefas e Ajustes. "Personalizar menu" fica em Ajustes. Os itens encolhem até 42 px para caber sem rolar em janelas de 720 px. No celular o "Mais" continua.
-- **Painéis:** menu fora da folha, em cinza quase branco; lista e conversa na mesma folha branca. Menu recolhe para ícones, lista para faixa de avatares, Detalhes começa fechado. O navegador lembra a escolha.
+- **Superfícies:** menu e lista no mesmo tom claro (`#FAF9F8`), conversa em branco, uma linha `#EBE9E7` entre as áreas. Neutros levemente quentes. Sombra só no campo de mensagem e no que flutua. Tokens em `.t-su`.
+- **Campo de mensagem:** parado tem 88 px (uma linha e as ferramentas); ao focar abre espaço e mostra a formatação, e cresce até 360 px. Negrito, itálico, riscado, link, listas, citação, código, bloco de código, anexo, emoji e menção com @. Enter envia, Shift + Enter pula linha; em lista, citação e bloco, Enter continua o texto. O rascunho fica guardado por conversa. Colar entra como texto simples. Anexo mostra só o nome; ditar é só visual. No produto, usar um editor de texto pronto.
+- **Sem avisos de "exemplo" na tela:** o que é ilustrativo fica listado só aqui.
+- **Painéis:** Menu recolhe para ícones, lista para faixa de avatares, Detalhes começa fechado. O navegador lembra a escolha.
 - **Início:** Aguardando você, Pedir a um agente, Continue de onde parou, Trabalhando agora.
 - **Tarefas:** raias cinza até o fim da tela, título de etapa com contagem e "+", cartão branco com tarefa, responsável e prazo.
 
@@ -57,7 +60,7 @@ Proposta de UX, validar com o dev. Meta: até 1 minuto entre abrir a janela e o 
 - "Ajustar tudo" abre os passos do original com o que já foi preenchido.
 
 ## Versões (tweaks)
-O botão escuro no canto inferior direito abre os tweaks, só do protótipo. Padrão: "Hub mais sério" (mesma linguagem do Hub, um pouco mais séria, 26/12). "Anterior" volta à versão minimalista sem contornos. Cada item também liga e desliga sozinho: pedido de aprovação, pedido na conversa (preso embaixo ou no meio), desenho dos ícones (simples ou detalhado), acabamento dos ícones (ativo sólido, só linha, sólidos ou preenchidos; o sólido usa sempre o desenho simples), cinza dos ícones (claro, com o ícone mais claro que o rótulo, ou escuro), blocos, ícones, item ativo do menu, campos, agentes pixelados ou lisos, itens do "Mais" (no menu ou no submenu), resposta do agente no canal (na cor dele ou só texto), agentes e pessoas na lista (separados ou juntos), e o nome no topo.
+O botão escuro no canto inferior direito abre os tweaks, só do protótipo. Padrão: "Hub mais sério" (mesma linguagem do Hub, um pouco mais séria, 26/12). "Anterior" volta à versão minimalista sem contornos. Cada item também liga e desliga sozinho: pedido de aprovação, pedido na conversa (preso embaixo ou no meio), desenho dos ícones (simples ou detalhado), acabamento dos ícones (ativo sólido, só linha, sólidos ou preenchidos; o sólido usa sempre o desenho simples), cinza dos ícones (claro, com o ícone mais claro que o rótulo, ou escuro), blocos, ícones, item ativo do menu, campos, agentes pixelados ou lisos, itens do "Mais" (no menu ou no submenu), resposta do agente no canal (na cor dele ou só texto), agentes e pessoas na lista (separados ou juntos), superfícies (dois tons ou folha única), campo de mensagem (completo ou uma linha), e o nome no topo.
 Mudança visual nova que tenha alternativa entra como tweak: classe `t-…` no CSS e uma linha em `TWEAKS`.
 
 ## Arquivos
