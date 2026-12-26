@@ -360,7 +360,7 @@ const AG=()=>Object.keys(G).filter(k=>G[k].ag&&k!='lodi'&&!G[k].fora);
 const PED=[
  {id:'r1',de:'clara',para:'eu',t:'Enviar o resumo do dia no #o-seu-dia?',h:'há 2 min',hr:'12:39',prazo:'Expira hoje às 18h',acao:'Aprovar e enviar',ok:'Aprovado. A Clara envia em alguns segundos.',
   msg:{canal:'o-seu-dia',ve:'Todos do canal vão ver',tx:'Resumo de sábado, 26 de dezembro<ul><li>2 e-mails esperam resposta</li><li>1 reunião às 15h</li><li>3 tarefas para hoje</li></ul>'},f:['Feito com','e-mail, calendário e tarefas']},
- {id:'r2',de:'lodi',para:'eu',t:'Dar à Clara acesso ao Notion?',h:'há 5 min',hr:'12:36',prazo:'',acao:'Dar acesso',ok:'Aprovado. O acesso começa em alguns segundos.',acesso:{app:'Notion',para:'clara',pode:'ler as páginas do espaço',nao:'criar, mudar ou apagar páginas'},f:['Vale até','alguém remover']},
+ {id:'r2',de:'lodi',para:'eu',t:'Dar à Clara acesso ao Notion?',h:'há 5 min',hr:'12:36',prazo:'',acao:'Dar acesso',ok:'Aprovado. O acesso começa em alguns segundos.',acesso:{app:'Notion',para:'clara',pode:'ler as páginas do espaço',nao:'criar, mudar ou apagar páginas'}},
  {id:'r3',de:'clara',para:'fabi',t:'Aumentar o limite mensal da Clara para US$ 80?',h:'há 1 h',prazo:'Expira segunda às 12h'},
  {id:'h1',de:'lodi',para:'eu',t:'Conectar uma IA à Clara',st:'ok',q:'Por você, hoje às 12:38'},
  {id:'h2',de:'clara',para:'fabi',t:'Publicar o resumo no #general',st:'nao',q:'Por Fabi Furtado, ontem'},
@@ -402,7 +402,7 @@ function lado(){
    A peça muda com o tipo do pedido: mensagem aparece como vai ficar no canal; acesso, como lista do que pode e não pode. */
 const peca=p=>p.msg?`<figure class="peca"><figcaption><b># ${p.msg.canal}</b><span>${p.msg.ve}</span></figcaption><div class="pm">${av(p.de,'',0)}<div><b>${G[p.de].n}</b><div>${p.msg.tx}</div></div></div></figure>`
  :`<figure class="peca"><figcaption><b class="app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${MK[p.acesso.app].path}"/></svg>${p.acesso.app}</b><span>Acesso para ${G[p.acesso.para].n}</span></figcaption><ul class="perm"><li class="sim">${ic('check')}<span>Pode ${p.acesso.pode}</span></li><li>${ic('fechar')}<span>Não pode ${p.acesso.nao}</span></li></ul></figure>`;
-const corpoPed=p=>`<div class="pdc">${peca(p)}<p class="fonte"><span>${p.f[0]}</span> ${p.f[1]}</p></div>
+const corpoPed=p=>`<div class="pdc">${peca(p)}${p.f?`<p class="fonte"><span>${p.f[0]}</span> ${p.f[1]}</p>`:''}</div>
  ${S.aj==p.id?`<form class="acs aj" data-f="aj" data-p="${p.id}"><label for="aj">O que ${p.de=='clara'?'a Clara':p.de=='lodi'?'o Lodi':G[p.de].n} deve mudar?</label><input id="aj" autocomplete="off"><button type="button" class="bt gh" data-a="ajx">Cancelar</button><button type="submit" class="bt esc">Pedir ajuste</button></form>`
  :`<div class="acs"><button class="bt gh rec" data-a="dec" data-p="${p.id}" data-st="nao">Recusar</button><button class="bt" data-a="aj" data-p="${p.id}">Pedir ajuste</button><button class="bt pri" data-a="dec" data-p="${p.id}" data-st="ok">${p.acao}</button></div>`}`;
 const prazo=p=>p.prazo?`<span class="pz">${ic('relogio')}${p.prazo}</span>`:'';
