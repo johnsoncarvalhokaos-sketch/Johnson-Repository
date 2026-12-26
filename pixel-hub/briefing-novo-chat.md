@@ -39,7 +39,8 @@
 ### Agentes chat (26/12)
 Produto separado do Hub (`hq.aipixel.com.br`), na pasta `agentes-chat/`. Pontos da reunião de 22/12: menos lúdico, cara de negócios; labels no menu; resposta de agente destacada; pessoas e agentes agrupados; aprovação destacada.
 - **Decisão do Johnson:** manter toda a estrutura e mudar só o visual.
-- **Aplicado:** menu com nome em cada ícone (claro por padrão; `#menu-escuro` no endereço mostra a versão escura, decisão em aberto); avatar de agente em quadrado com símbolo da função (pessoa em círculo) e selo "Agente"; mensagem de agente em cartão; aprovação como único bloco laranja, repetida na lista, no Início e na Caixa de entrada; mascote fora das telas vazias; pixelado só nos fundos.
+- **Aplicado (26/12, segunda rodada, minimalista):** textos 24/16/14/12 com 600 só no título e na decisão; sem contorno em blocos; laranja preenchido só no botão da decisão, pendência é ponto e texto; Início abre com "1 decisão espera por você"; agente escreve direto na página e pessoa fala em balão; "Agente" só no cabeçalho e na primeira mensagem do canal; avatares claros (agente quadrado, pessoa círculo); Detalhes começa fechado; "Organizar", "Widget", "Painéis", "Configurar" e "Enviar feedback" recolhidos em menus; pixelado só no topo da lista, em cinza; menu claro.
+- **Regra de trabalho:** neste produto, só criar ou alterar com a diretiva do Johnson.
 - **Não aplicado, por ser estrutura:** separar pessoas e agentes em grupos e tirar itens do "Mais".
 - **Falta ver no original:** o card de aprovação, Buscar, Atividade, Ajustes, os itens do "Mais" e as abas Governança, Uso e Arquivos.
 
