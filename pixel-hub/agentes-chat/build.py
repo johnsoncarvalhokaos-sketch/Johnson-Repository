@@ -11,7 +11,7 @@ from mascaras import mascarar
 html = (A / 'fonte.html').read_text()
 I = json.loads((F / 'icones/icons2.json').read_text())
 usados = {k: mascarar(v['svg'], 'm-' + k) for k, v in I.items() if f"'{k}'" in html}
-faltam = [n for n in re.findall(r"ic\('([\w-]+)'\)", html) if n not in usados and n not in ('conversa', 'tarefa', 'caixa')]
+faltam = [n for n in re.findall(r"ic\('([\w-]+)'\)", html) if n not in usados and n not in ('conversa', 'tarefa', 'caixa', 'sortear')]
 assert not faltam, f'ícones inexistentes: {faltam}'
 marcas = json.JSONDecoder().raw_decode((F / 'marcas-entrevista.js').read_text().split('PX_MARCAS=', 1)[1])[0]['ferr']
 marcas = {k: {'hex': v['hex'], 'path': v['path']} for k, v in marcas.items() if v.get('tipo') == 'marca' and f"'{k}'" in html}

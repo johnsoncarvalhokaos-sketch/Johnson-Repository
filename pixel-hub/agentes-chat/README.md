@@ -28,12 +28,13 @@
 - **Depois:** aviso com 8 segundos para desfazer; só então a decisão vale. Na conversa e em Decididos fica o registro, com ícone e texto.
 - **Vai além do visual, validar com o dev:** Pedir ajuste, desfazer, prazo que expira, Do time com Lembrar, e Decididos.
 
-## Criar agente (proposta de UX, validar com o dev)
-O fluxo original não aparece nos vídeos. Do original vêm as seis áreas que o Lodi oferece, as opções de cor e olhos e o limite padrão.
-1. **Descrever:** texto livre, uma área pronta ou começar do zero. Clicar numa área na conversa do Lodi monta o mesmo rascunho.
-2. **Revisar:** quem é, o que faz, onde trabalha e quando pede aprovação, com prévia ao vivo ao lado. Nome e instruções são obrigatórios; nome não repete.
-3. **Conversar:** cai direto na conversa com o agente, que se apresenta e sugere o primeiro pedido. Ele entra na lista, na Equipe e nos canais escolhidos.
-Botão principal escuro: laranja continua só na decisão de aprovação.
+## Criar agente
+Estrutura do original (vídeo de 26/12): janela de 3 passos com a prévia ao lado, e a lista "Para começar" na primeira mensagem do agente.
+1. **Como começar:** do zero ou um dos 13 modelos, em 3 grupos. Passar o mouse mostra a prévia.
+2. **IA e apps:** conta, modelo e esforço; sem IA o agente fica dormindo (olhos fechados). "Conectar uma IA" é a mesma janela na criação e na conversa.
+3. **Do seu jeito:** o que faz, nome (gera o @), função e aparência. "Criar" só liga com descrição e nome que não repete, e leva o nome no botão.
+- **Prévia:** fundo pixelado na cor do agente, sem cenário nem acessórios.
+- **Exemplo ou proposta:** falas dos modelos (menos Atlas, Nina e Mila), nomes genéricos na lista de modelos de IA, conteúdo de "Como funciona", "Aparência" e "Escolher apps", que não aparecem abertos no vídeo. Fechar guarda o rascunho; Cancelar descarta.
 
 ## Versões (tweaks)
 O botão escuro no canto inferior direito abre os tweaks, só do protótipo. Padrão: "Hub mais sério" (mesma linguagem do Hub, um pouco mais séria, 26/12). "Anterior" volta à versão minimalista sem contornos. Cada item também liga e desliga sozinho: pedido de aprovação, pedido na conversa (preso embaixo ou no meio), desenho dos ícones (simples ou detalhado), acabamento dos ícones (ativo sólido, só linha, sólidos ou preenchidos; o sólido usa sempre o desenho simples), cinza dos ícones (claro, com o ícone mais claro que o rótulo, ou escuro), blocos, ícones, item ativo do menu, campos, agentes pixelados ou lisos, e o nome no topo.
@@ -44,5 +45,5 @@ Mudança visual nova que tenha alternativa entra como tweak: classe `t-…` no C
 - **Nome do produto:** não escrever no repositório. O protótipo publicado é gerado fora dele: `PRODUTO="Nome" python3 agentes-chat/build.py /caminho/fora/index.html`. O nome está no documento privado.
 - `build.py`: `python3 agentes-chat/build.py` gera `index.html` com os Pixel Icons e os logos usados.
 
-São exemplo: os pedidos de aprovação (menos a conexão de IA e o acesso ao Notion), as mensagens de hoje no #general, os nomes e textos dos rascunhos de agente, a saudação da Clara e as tarefas 2 a 5. Filtros, buscas, arrastar cartões e os botões de criar são só visuais.
+São exemplo: os pedidos de aprovação (menos a conexão de IA e o acesso ao Notion), as mensagens de hoje no #general, as falas da maioria dos modelos de agente, a saudação da Clara e as tarefas 2 a 5. Filtros, buscas, arrastar cartões e os botões de criar são só visuais.
 Por desenhar: Buscar, Atividade, Ajustes, itens do "Mais" e as abas Governança, Uso e Arquivos.
