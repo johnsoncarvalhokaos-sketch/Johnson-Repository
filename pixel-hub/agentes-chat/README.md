@@ -26,6 +26,7 @@ Mudança visual nova que tenha alternativa entra como tweak: classe `t-…` no C
 
 ## Arquivos
 - `fonte.html`: fonte do protótipo. Toda mudança entra aqui.
+- **Nome do produto:** não escrever no repositório. O protótipo publicado é gerado fora dele: `PRODUTO="Nome" python3 agentes-chat/build.py /caminho/fora/index.html`. O nome está no documento privado.
 - `build.py`: `python3 agentes-chat/build.py` gera `index.html` com os Pixel Icons e os logos usados.
 
 São exemplo: o pedido de aprovação da Clara, as mensagens de hoje no #general, a saudação da Clara e as tarefas 2 a 5. Filtros, buscas, arrastar cartões e os botões de criar são só visuais.

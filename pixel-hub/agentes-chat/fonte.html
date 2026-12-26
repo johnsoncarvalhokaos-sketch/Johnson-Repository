@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>Agentes chat visual Pixel</title>
+<title>__TITULO__</title>
 <meta name="claude:search" content="Protótipo navegável de um chat de trabalho em que pessoas e agentes de IA conversam. Mostra início, canais, mensagens diretas, tarefas, drive, equipe e apps, com pedido de aprovação em destaque. Visual minimalista: fundo claro, poucos contornos, tipografia Funnel e laranja só no botão da decisão.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500;600;700&family=Funnel+Sans:wght@400;500;600&display=swap">
@@ -63,7 +63,7 @@ body.min .cx{left:56px;top:280px}
 .ws>*{position:relative}
 .mark{display:grid;grid-template-columns:9px 9px;gap:2.5px;flex:none}
 .mark i{width:9px;height:9px;border-radius:3px;background:var(--marca)}.mark i:nth-child(4){background:none;box-shadow:inset 0 0 0 2px var(--marca)}
-.ws b{font-size:16px;flex:1}
+.ws b{font-size:16px;flex:1}.ws b:has(small){font:600 16px/1.2 var(--fd)}.ws small{display:block;font:400 12px/1.3 var(--fs)}
 .lst{flex:1;overflow-y:auto;margin:0 -4px;padding:0 4px}
 .it{width:100%;display:flex;align-items:center;gap:12px;padding:6px 8px;border-radius:10px;color:var(--medio);min-height:40px}
 .it:hover{background:var(--fundo)}
@@ -222,6 +222,7 @@ const IC={...__ICONES__,
  tarefa:'<rect class="s" x="3.500" y="3.500" width="17" height="17" rx="4"/><path class="pl" d="M8 12.200l2.700 2.700L16 9.400"/>',
  caixa:'<path class="s" d="M5.600 5h12.800l2.600 8v4a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-4z"/><path class="pl" d="M3.200 13H8a4 4 0 0 0 8 0h4.800"/>'};
 const MK=__MARCAS__;
+const PRODUTO='__PRODUTO__'; // vazio no repositório público; ver README
 let uid=0; // máscara com id próprio: se a primeira cópia estiver escondida, as outras não quebram
 const ic=n=>{const u='x'+(++uid)+'-';return `<svg viewBox="0 0 24 24" aria-hidden="true">${IC[n].replace(/m-(?=[\w-]+["')])/g,u)}</svg>`};
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -269,7 +270,7 @@ function lado(){
  const li=(k,b,c='')=>`<button ${S.rec?`title="${k=='inbox'?'Caixa de entrada':G[k]?G[k].n:'#'+k}"`:''} class="it ${S.scr==k?'on':''} ${c}" data-ir="${k}">${b}</button>`;
  const ult=k=>k=='clara'&&ped()?'Aguardando você':C[k].length?esc((C[k].filter(m=>m.t).pop()||{t:''}).t.replace(/<[^>]+>/g,'')):'';
  $('#lado').className='lado'+(S.lado?' ab':'');
- $('#lado').innerHTML=`<div class="ws"><canvas data-px></canvas><button class="ib" data-a="lado" aria-label="${S.rec?'Expandir':'Recolher'} lista de conversas" title="${S.rec?'Expandir':'Recolher'} lista" aria-expanded="${!S.rec}">${ic('painel-lateral')}</button><span class="mark"><i></i><i></i><i></i><i></i></span><b>${esc(TW.nome||'Demo')}</b></div>
+ $('#lado').innerHTML=`<div class="ws"><canvas data-px></canvas><button class="ib" data-a="lado" aria-label="${S.rec?'Expandir':'Recolher'} lista de conversas" title="${S.rec?'Expandir':'Recolher'} lista" aria-expanded="${!S.rec}">${ic('painel-lateral')}</button><span class="mark"><i></i><i></i><i></i><i></i></span>${TW.nome||PRODUTO?`<b>${esc(TW.nome||PRODUTO)}<small>Demo</small></b>`:'<b>Demo</b>'}</div>
  <div class="lst">${li('inbox',`<span class="cxa" aria-hidden="true">${ic('caixa')}</span><span class="tx"><b>Caixa de entrada</b></span>${ped()?'<span class="pt" aria-label="1 pedido">1</span>':''}`,ped()?'nv':'')}
  <div class="grp"><span>Canais</span></div>${['general','o-seu-dia'].map(k=>li(k,`<span aria-hidden="true">#<i class="ini">${k[0]}</i></span><span class="tx">${k}</span>`)).join('')}
  <div class="grp"><span>Mensagens diretas</span>${pop('Adicionar',ic('mais'),[['Convidar pessoas','convite'],['Novo agente','novo']])}</div>${['lodi','victor','clara','fabi'].map(k=>li(k,`${av(k)}<span class="tx"><b>${G[k].n}</b>${ult(k)?`<small>${ult(k)}</small>`:''}</span>`,k=='clara'&&ped()?'nv':'')).join('')}</div>
@@ -344,7 +345,7 @@ const TW=Object.fromEntries(TWEAKS.map(t=>[t[0],1]));let twAb=0;
 try{Object.assign(TW,JSON.parse(localStorage.tweaks||'{}'))}catch{}
 function tweaks(){
  const n=TWEAKS.filter(t=>t[0]!='px'&&TW[t[0]]).length,todos=TWEAKS.length-1,par=(a,b,v,k)=>`<div class="op">${[a,b].map((x,i)=>`<button data-k="${k}" data-v="${i}" class="${v==i?'on':''}" aria-pressed="${v==i}">${x}</button>`).join('')}</div>`;
- $('#tw').innerHTML=(twAb?`<div role="dialog" aria-label="Tweaks do protótipo"><h2>Tweaks</h2><p>Só do protótipo. Fica salvo neste navegador.</p><div class="gp pre"><span>Versão${n&&n<todos?': personalizada':''}</span>${par('Anterior','Hub mais sério',n==todos?1:n?-1:0,'tudo')}</div>${TWEAKS.map(t=>`<div class="gp"><span>${t[1]}</span>${par(t[2],t[3],TW[t[0]]?1:0,t[0])}</div>`).join('')}<div class="gp"><label for="twn">Nome no topo</label><input id="twn" maxlength="24" placeholder="Demo" value="${esc(TW.nome||'')}"></div></div>`:'')+`<button data-k="abre" aria-expanded="${!!twAb}" aria-label="Tweaks do protótipo" title="Tweaks do protótipo">${ic(twAb?'fechar':'ajustes')}</button>`;
+ $('#tw').innerHTML=(twAb?`<div role="dialog" aria-label="Tweaks do protótipo"><h2>Tweaks</h2><p>Só do protótipo. Fica salvo neste navegador.</p><div class="gp pre"><span>Versão${n&&n<todos?': personalizada':''}</span>${par('Anterior','Hub mais sério',n==todos?1:n?-1:0,'tudo')}</div>${TWEAKS.map(t=>`<div class="gp"><span>${t[1]}</span>${par(t[2],t[3],TW[t[0]]?1:0,t[0])}</div>`).join('')}<div class="gp"><label for="twn">Nome no topo</label><input id="twn" maxlength="24" placeholder="${PRODUTO||'Demo'}" value="${esc(TW.nome||'')}"></div></div>`:'')+`<button data-k="abre" aria-expanded="${!!twAb}" aria-label="Tweaks do protótipo" title="Tweaks do protótipo">${ic(twAb?'fechar':'ajustes')}</button>`;
 }
 const salva=()=>{try{localStorage.tweaks=JSON.stringify(TW)}catch{}R()};
 $('#tw').addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button');if(!b)return;const{k,v}=b.dataset;

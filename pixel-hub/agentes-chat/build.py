@@ -1,5 +1,9 @@
-"""Gera index.html a partir de fonte.html, com os Pixel Icons e as marcas que a página usa."""
-import json, re, sys
+"""Gera index.html a partir de fonte.html, com os Pixel Icons e as marcas que a página usa.
+
+Com o nome do produto, que não vai para o repositório público:
+  PRODUTO="Nome" python3 agentes-chat/build.py /caminho/fora/do/repo/index.html
+"""
+import json, os, re, sys
 from pathlib import Path
 A = Path(__file__).parent; F = A.parent / 'fontes'
 sys.path.insert(0, str(F / 'icones'))
@@ -11,5 +15,10 @@ faltam = [n for n in re.findall(r"ic\('([\w-]+)'\)", html) if n not in usados an
 assert not faltam, f'ícones inexistentes: {faltam}'
 marcas = json.JSONDecoder().raw_decode((F / 'marcas-entrevista.js').read_text().split('PX_MARCAS=', 1)[1])[0]['ferr']
 marcas = {k: {'hex': v['hex'], 'path': v['path']} for k, v in marcas.items() if v.get('tipo') == 'marca' and f"'{k}'" in html}
-(A / 'index.html').write_text(html.replace('__ICONES__', json.dumps(usados)).replace('__MARCAS__', json.dumps(marcas)))
+nome = os.environ.get('PRODUTO', '')
+saida = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else A / 'index.html'
+assert not nome or A.resolve().parents[1] not in saida.parents, 'com PRODUTO, gere fora do repositório: ele é público'
+assert "'" not in nome and '<' not in nome, 'nome inválido'
+html = html.replace('__PRODUTO__', nome).replace('__TITULO__', nome or 'Agentes chat visual Pixel')
+saida.write_text(html.replace('__ICONES__', json.dumps(usados)).replace('__MARCAS__', json.dumps(marcas)))
 print(len(usados), 'ícones;', 'marcas:', *marcas)
