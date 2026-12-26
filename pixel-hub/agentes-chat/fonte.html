@@ -34,11 +34,16 @@ svg .d{fill:currentColor}
 #app{height:100%;display:grid;grid-template-columns:80px 256px minmax(0,1fr)}
 .ib.so-m{display:none}
 .vira svg{transform:scaleX(-1)}
+.ini{display:none;font-style:normal}
+.cxa{position:relative}.cxa::after{content:"";display:none;position:absolute;right:2px;top:-2px;width:8px;height:8px;border-radius:50%;background:var(--acao)}
 .pend{position:relative}.pend::after{content:"";position:absolute;right:6px;top:6px;width:8px;height:8px;border-radius:50%;background:var(--acao)}
-/* painéis recolhidos: min = menu só com ícones, rec = sem a lista */
+/* painéis recolhidos ficam na própria região: min = menu só com ícones, rec = lista em faixa.
+   Na faixa, botão, ícones e avatares não mudam de posição; só o texto some. */
 @media(min-width:901px){
-body.min #app{grid-template-columns:56px 256px minmax(0,1fr)}body.rec #app{grid-template-columns:80px minmax(0,1fr)}body.min.rec #app{grid-template-columns:56px minmax(0,1fr)}
-body.rec .lado{display:none}body.rec .main{border-radius:16px}body.rec .ib.so-m{display:grid}
+body.min #app{grid-template-columns:56px 256px minmax(0,1fr)}body.rec #app{grid-template-columns:80px 73px minmax(0,1fr)}body.min.rec #app{grid-template-columns:56px 73px minmax(0,1fr)}
+body.rec .lado .tx,body.rec .grp>span{width:0;flex:none;overflow:hidden;white-space:nowrap}body.rec .lado .it{width:48px;overflow:hidden}
+body.rec .ws>:not(.ib),body.rec .it>.pt{display:none}body.rec .grp .pop{visibility:hidden}
+body.rec .lado .ini{display:inline}body.rec .it.nv .cxa::after{display:block}
 body.min .rail button{width:40px;height:40px;padding:0;place-content:center}body.min .rail button>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 body.min .cx{left:56px;top:280px}
 }
@@ -52,12 +57,12 @@ body.min .cx{left:56px;top:280px}
 
 /* menu fica fora; lista e conversa dividem a mesma folha branca */
 .lado{display:flex;flex-direction:column;padding:0 12px 12px;margin:8px 0;background:#fff;border-radius:16px 0 0 16px;border-right:1px solid var(--linha)}
-.ws{position:relative;display:flex;gap:12px;align-items:center;padding:16px 20px;margin:0 -12px}
+.ws{position:relative;display:flex;gap:8px;align-items:center;padding:12px 16px;margin:0 -12px}
 .ws>canvas{position:absolute;inset:0;width:100%;height:100%}
 .ws>*{position:relative}
-.mark{display:grid;grid-template-columns:9px 9px;gap:2.5px;width:32px;justify-content:center;flex:none}
+.mark{display:grid;grid-template-columns:9px 9px;gap:2.5px;flex:none}
 .mark i{width:9px;height:9px;border-radius:3px;background:var(--marca)}.mark i:nth-child(4){background:none;box-shadow:inset 0 0 0 2px var(--marca)}
-.ws b{font-size:16px;flex:1}.ws .ib{margin:-4px -8px -4px 0}
+.ws b{font-size:16px;flex:1}
 .lst{flex:1;overflow-y:auto;margin:0 -4px;padding:0 4px}
 .it{width:100%;display:flex;align-items:center;gap:12px;padding:6px 8px;border-radius:10px;color:var(--medio);min-height:40px}
 .it:hover{background:var(--fundo)}
@@ -134,7 +139,8 @@ button.lin:hover b{color:var(--azul)}
 .barra{display:flex;align-items:center;max-width:720px;width:calc(100% - 48px);margin:0 auto 4px}.barra>span{flex:1}.barra[hidden]{display:none}
 
 .dt{border-left:1px solid var(--linha);overflow-y:auto}
-.dt>header{display:flex;align-items:center;padding:12px 12px 0 20px;min-height:64px}.dt>header h2{flex:1}
+
+.dt>header{display:flex;align-items:center;padding:12px 16px 12px 20px;min-height:64px}.dt>header h2{flex:1}
 .dt section{padding:8px 20px 20px}.dt h3{color:var(--cinza);font-weight:400;font-size:12px;margin-top:20px}.dt .lin{border:0;padding:8px 0}.dt small{font-size:12px}
 .tela{border-radius:16px;overflow:hidden;margin-top:8px;background:var(--fundo)}.tela>p{height:120px;display:grid;place-items:center;color:var(--cinza)}
 .tela>div{display:flex;padding:0 6px 6px;gap:4px}.tela .bt{flex:1;background:#fff}
@@ -227,12 +233,12 @@ function rail(){
  [['ao-vivo','Atividade','data-ir="atividade" class="fim"'],['ajustes','Ajustes','data-ir="ajustes"'],['painel-lateral',S.min?'Expandir':'Recolher',`data-a="min" class="so-d ${S.min?'vira':''}" aria-expanded="${!S.min}"`]].map(x=>`<button ${x[2]} ${S.min?`title="${x[1]}"`:''}>${ic(x[0])}<span>${x[1]}</span></button>`).join('');
 }
 function lado(){
- const li=(k,b,c='')=>`<button class="it ${S.scr==k?'on':''} ${c}" data-ir="${k}">${b}</button>`;
+ const li=(k,b,c='')=>`<button ${S.rec?`title="${k=='inbox'?'Caixa de entrada':G[k]?G[k].n:'#'+k}"`:''} class="it ${S.scr==k?'on':''} ${c}" data-ir="${k}">${b}</button>`;
  const ult=k=>k=='clara'&&ped()?'Aguardando você':C[k].length?esc((C[k].filter(m=>m.t).pop()||{t:''}).t.replace(/<[^>]+>/g,'')):'';
  $('#lado').className='lado'+(S.lado?' ab':'');
- $('#lado').innerHTML=`<div class="ws"><canvas data-px></canvas><span class="mark"><i></i><i></i><i></i><i></i></span><b>Demo</b><button class="ib" data-a="lado" aria-label="Recolher lista de conversas" title="Recolher lista">${ic('painel-lateral')}</button></div>
- <div class="lst">${li('inbox',`${ic('caixa')}<span class="tx"><b>Caixa de entrada</b></span>${ped()?'<span class="pt" aria-label="1 pedido">1</span>':''}`,ped()?'nv':'')}
- <div class="grp"><span>Canais</span></div>${['general','o-seu-dia'].map(k=>li(k,`<span aria-hidden="true">#</span><span class="tx">${k}</span>`)).join('')}
+ $('#lado').innerHTML=`<div class="ws"><canvas data-px></canvas><button class="ib" data-a="lado" aria-label="${S.rec?'Expandir':'Recolher'} lista de conversas" title="${S.rec?'Expandir':'Recolher'} lista" aria-expanded="${!S.rec}">${ic('painel-lateral')}</button><span class="mark"><i></i><i></i><i></i><i></i></span><b>Demo</b></div>
+ <div class="lst">${li('inbox',`<span class="cxa" aria-hidden="true">${ic('caixa')}</span><span class="tx"><b>Caixa de entrada</b></span>${ped()?'<span class="pt" aria-label="1 pedido">1</span>':''}`,ped()?'nv':'')}
+ <div class="grp"><span>Canais</span></div>${['general','o-seu-dia'].map(k=>li(k,`<span aria-hidden="true">#<i class="ini">${k[0]}</i></span><span class="tx">${k}</span>`)).join('')}
  <div class="grp"><span>Mensagens diretas</span>${pop('Adicionar',ic('mais'),[['Convidar pessoas','convite'],['Novo agente','novo']])}</div>${['lodi','victor','clara','fabi'].map(k=>li(k,`${av(k)}<span class="tx"><b>${G[k].n}</b>${ult(k)?`<small>${ult(k)}</small>`:''}</span>`,k=='clara'&&ped()?'nv':'')).join('')}</div>
  ${pop('Seu perfil',`${av('eu')}<span class="tx">${G.eu.n}</span>`,[['Enviar feedback (beta)','fb']],'sobe')}`;
 }
