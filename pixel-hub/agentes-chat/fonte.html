@@ -32,7 +32,16 @@ svg .p,svg .pl,svg .sl{fill:none;stroke:currentColor;stroke-width:1.5;stroke-lin
 svg .s{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 svg .d{fill:currentColor}
 #app{height:100%;display:grid;grid-template-columns:80px 256px minmax(0,1fr)}
-@media(min-width:901px){#app.rec{grid-template-columns:80px minmax(0,1fr)}#app.rec .lado{display:none}#app.rec .main{border-radius:16px}}
+.ib.so-m{display:none}
+.vira svg{transform:scaleX(-1)}
+.pend{position:relative}.pend::after{content:"";position:absolute;right:6px;top:6px;width:8px;height:8px;border-radius:50%;background:var(--acao)}
+/* painéis recolhidos: min = menu só com ícones, rec = sem a lista */
+@media(min-width:901px){
+body.min #app{grid-template-columns:56px 256px minmax(0,1fr)}body.rec #app{grid-template-columns:80px minmax(0,1fr)}body.min.rec #app{grid-template-columns:56px minmax(0,1fr)}
+body.rec .lado{display:none}body.rec .main{border-radius:16px}body.rec .ib.so-m{display:grid}
+body.min .rail button{width:40px;height:40px;padding:0;place-content:center}body.min .rail button>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+body.min .cx{left:56px;top:280px}
+}
 
 .rail{color:var(--cinza);display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 8px;overflow-y:auto}
 .rail button{width:64px;padding:8px 0 6px;border-radius:10px;display:grid;justify-items:center;gap:4px;font-size:12px;line-height:16px;text-align:center}
@@ -48,7 +57,7 @@ svg .d{fill:currentColor}
 .ws>*{position:relative}
 .mark{display:grid;grid-template-columns:9px 9px;gap:2.5px;width:32px;justify-content:center;flex:none}
 .mark i{width:9px;height:9px;border-radius:3px;background:var(--marca)}.mark i:nth-child(4){background:none;box-shadow:inset 0 0 0 2px var(--marca)}
-.ws b{font-size:16px}
+.ws b{font-size:16px;flex:1}.ws .ib{margin:-4px -8px -4px 0}
 .lst{flex:1;overflow-y:auto;margin:0 -4px;padding:0 4px}
 .it{width:100%;display:flex;align-items:center;gap:12px;padding:6px 8px;border-radius:10px;color:var(--medio);min-height:40px}
 .it:hover{background:var(--fundo)}
@@ -158,7 +167,7 @@ td>div{display:flex;gap:12px;align-items:center;color:var(--tinta)}
 .prog{height:4px;background:var(--fundo);border-radius:2px}
 .nota{font-size:12px;color:var(--cinza);margin-top:40px}
 .nb{white-space:nowrap}
-.so-m{display:none}
+.main.det .ch [data-a=det]{display:none}
 @media(max-width:1100px){.main.det{grid-template-columns:minmax(0,1fr)}.dt{position:absolute;inset:0 0 0 auto;width:min(320px,100%);background:#fff;box-shadow:-16px 0 40px -20px rgba(27,28,34,.24);z-index:5}}
 @media(max-width:900px){
 .so-d{display:none!important}
@@ -166,7 +175,7 @@ td>div{display:flex;gap:12px;align-items:center;color:var(--tinta)}
 .rail{grid-row:2;flex-direction:row;padding:4px;gap:0;overflow-x:auto}.rail button{flex:1 0 58px;width:auto}.rail hr{display:none}.rail .fim{margin:0}
 .main{margin:0;border-radius:0 0 16px 16px;grid-row:1}
 .lado{position:fixed;inset:0 auto 0 0;width:min(300px,86vw);margin:0;border:0;border-radius:0;z-index:18;transform:translateX(-101%);visibility:hidden}.lado.ab{transform:none;visibility:visible;box-shadow:0 0 0 100vw rgba(27,28,34,.28)}
-.so-m{display:grid}.pg{padding:12px 16px 32px}.cols,.gr2,.ops{grid-template-columns:1fr}.apps{grid-template-columns:1fr;gap:12px}.apps nav{display:flex;overflow-x:auto}.apps nav .it{width:auto;white-space:nowrap;flex:none}
+.ib.so-m{display:grid}.pg{padding:12px 16px 32px}.cols,.gr2,.ops{grid-template-columns:1fr}.apps{grid-template-columns:1fr;gap:12px}.apps nav{display:flex;overflow-x:auto}.apps nav .it{width:auto;white-space:nowrap;flex:none}
 .top .ib.so-m{margin-left:-8px}.ch{padding:8px}.fx{padding:16px}.cmp.co,.barra{width:calc(100% - 24px);margin-bottom:12px}.barra{margin-bottom:0}.cx{left:8px;top:auto;bottom:76px}.gav{padding:24px 16px 32px}.dec{flex-wrap:wrap}.dec .bt{width:100%}.dec>div{flex:1 1 200px}
 }
 </style>
@@ -209,19 +218,19 @@ const av=(k,c='',st=1)=>{const g=G[k],s=k=='clara'&&ped()?'ped':g.st;return `<sp
 const selo=k=>G[k].ag?'<span class="selo">Agente</span>':'';
 const vz=(i,t,p,b='')=>`<div class="vz">${ic(i)}<h2>${t}</h2><small>${p}</small>${b?`<div class="bts">${b}</div>`:''}</div>`;
 const pop=(rot,corpo,itens,c='')=>`<details class="pop ${c}"><summary class="${c=='sobe'?'it':'ib'}" aria-label="${rot}">${corpo}</summary><div>${itens.map(x=>`<button class="it" data-a="${x[1]}">${x[0]}</button>`).join('')}</div></details>`;
-const mob=()=>`<button class="ib so-m" data-a="lado" aria-label="Abrir conversas">${ic('painel-lateral')}</button>`;
+const mob=()=>`<button class="ib so-m ${ped()?'pend':''}" data-a="lado" aria-label="Mostrar lista de conversas" title="Mostrar lista">${ic('painel-lateral')}</button>`;
 const topo=(t,s='',b='')=>`<div class="top"><div style="display:flex;gap:8px;align-items:center">${mob()}<div><h1>${t}</h1>${s?`<small>${s}</small>`:''}</div></div>${b}</div>`;
 
 function rail(){
  const on=x=>x==(C[S.scr]?'conversas':S.scr)&&!S.mais||(x=='mais'&&S.mais);
- $('#rail').innerHTML=RAIL.map(r=>r?`<button data-ir="${r[2]}" class="${on(r[2])?'on':''}" ${on(r[2])?'aria-current="page"':''}>${ic(r[0])}${r[1]}</button>`:'<hr>').join('')+
- `<button class="fim" data-ir="atividade">${ic('ao-vivo')}Atividade</button><button data-ir="ajustes">${ic('ajustes')}Ajustes</button><button data-a="rec">${ic('painel-lateral')}Recolher</button>`;
+ $('#rail').innerHTML=RAIL.map(r=>r?`<button ${S.min?`title="${r[1]}"`:''} data-ir="${r[2]}" class="${on(r[2])?'on':''}" ${on(r[2])?'aria-current="page"':''}>${ic(r[0])}<span>${r[1]}</span></button>`:'<hr>').join('')+
+ [['ao-vivo','Atividade','data-ir="atividade" class="fim"'],['ajustes','Ajustes','data-ir="ajustes"'],['painel-lateral',S.min?'Expandir':'Recolher',`data-a="min" class="so-d ${S.min?'vira':''}" aria-expanded="${!S.min}"`]].map(x=>`<button ${x[2]} ${S.min?`title="${x[1]}"`:''}>${ic(x[0])}<span>${x[1]}</span></button>`).join('');
 }
 function lado(){
  const li=(k,b,c='')=>`<button class="it ${S.scr==k?'on':''} ${c}" data-ir="${k}">${b}</button>`;
  const ult=k=>k=='clara'&&ped()?'Aguardando você':C[k].length?esc((C[k].filter(m=>m.t).pop()||{t:''}).t.replace(/<[^>]+>/g,'')):'';
  $('#lado').className='lado'+(S.lado?' ab':'');
- $('#lado').innerHTML=`<div class="ws"><canvas data-px></canvas><span class="mark"><i></i><i></i><i></i><i></i></span><b>Demo</b></div>
+ $('#lado').innerHTML=`<div class="ws"><canvas data-px></canvas><span class="mark"><i></i><i></i><i></i><i></i></span><b>Demo</b><button class="ib" data-a="lado" aria-label="Recolher lista de conversas" title="Recolher lista">${ic('painel-lateral')}</button></div>
  <div class="lst">${li('inbox',`${ic('caixa')}<span class="tx"><b>Caixa de entrada</b></span>${ped()?'<span class="pt" aria-label="1 pedido">1</span>':''}`,ped()?'nv':'')}
  <div class="grp"><span>Canais</span></div>${['general','o-seu-dia'].map(k=>li(k,`<span aria-hidden="true">#</span><span class="tx">${k}</span>`)).join('')}
  <div class="grp"><span>Mensagens diretas</span>${pop('Adicionar',ic('mais'),[['Convidar pessoas','convite'],['Novo agente','novo']])}</div>${['lodi','victor','clara','fabi'].map(k=>li(k,`${av(k)}<span class="tx"><b>${G[k].n}</b>${ult(k)?`<small>${ult(k)}</small>`:''}</span>`,k=='clara'&&ped()?'nv':'')).join('')}</div>
@@ -238,14 +247,14 @@ const lista=(k)=>{let ant,vistos={};return C[k].map(m=>{
 function conversa(k){
  const g=G[k],nome=g?g.n:'#'+k;
  return `<section class="cv"><header class="ch">${mob()}${g?av(k,'',0):''}<div class="t"><h2>${g?g.n+' '+selo(k):'# '+k}</h2></div>
- <div class="bts">${k=='lodi'?`<button class="bt gh so-d" data-a="ia">Sua IA ${ic('chevron-baixo')}</button>`:''}<button class="ib" data-a="bus" aria-label="Buscar na conversa">${ic('buscar')}</button>${g?pop('Mais opções',ic('opcoes'),k=='clara'?[['Configurar a Clara','perfil']]:[['Silenciar conversa','sil']]):''}<button class="ib ${S.det?'on':''}" data-a="det" aria-label="Detalhes" aria-pressed="${!!S.det}">${ic('painel-lateral')}</button></div></header>
+ <div class="bts">${k=='lodi'?`<button class="bt gh so-d" data-a="ia">Sua IA ${ic('chevron-baixo')}</button>`:''}<button class="ib" data-a="bus" aria-label="Buscar na conversa">${ic('buscar')}</button>${g?pop('Mais opções',ic('opcoes'),k=='clara'?[['Configurar a Clara','perfil']]:[['Silenciar conversa','sil']]):''}<button class="ib vira ${S.det?'on':''}" data-a="det" aria-label="${S.det?'Recolher':'Mostrar'} detalhes" title="${S.det?'Recolher':'Mostrar'} detalhes">${ic('painel-lateral')}</button></div></header>
  <div class="fx" id="fx">${lista(k)||vz('conversa','Diga oi para '+g.n,'A conversa começa aqui.')}</div>
  <div>${k=='clara'&&ped()?`<div class="barra" id="barra" hidden><span class="pt">A Clara espera a sua decisão</span><button class="lk" data-a="ver">Ver pedido</button></div>`:''}
  <form class="cmp co" data-f="msg"><button type="button" class="ib" aria-label="Anexar">${ic('mais')}</button><input id="msg" autocomplete="off" aria-label="Mensagem" placeholder="Mensagem para ${nome}"><button type="button" class="ib" data-a="voz" aria-label="Ditar">${ic('entrevista')}</button><button class="env" aria-label="Enviar">${ic('enviar')}</button></form></div></section>${S.det?detalhe(k):''}`;
 }
 function detalhe(k){
  const g=G[k],p=(x,s)=>`<div class="lin">${av(x)}<div><b>${G[x].n}</b>${s?`<small>${s}</small>`:''}</div></div>`;
- const cab=`<header><h2>Detalhes</h2><button class="ib" data-a="det" aria-label="Fechar detalhes">${ic('fechar')}</button></header>`;
+ const cab=`<header><h2>Detalhes</h2><button class="ib vira" data-a="det" aria-label="Recolher detalhes" title="Recolher detalhes">${ic('painel-lateral')}</button></header>`;
  if(!g)return `<aside class="dt">${cab}<section><h3 style="margin:0">Disponível</h3>${p('eu','Você')}<h3>Agentes</h3>${p('clara',ped()?'Aguardando você':'Disponível')}<h3>Offline</h3>${p('fabi','Dona do espaço')}${p('victor')}<button class="it" style="padding-left:0" data-a="convite"><span class="mais">${ic('mais')}</span>Adicionar</button></section></aside>`;
  return `<aside class="dt">${cab}<section>${av(k,'g',0)}<h2 style="margin-top:12px">${g.n}</h2><small>${g.f}</small>${g.ag?`<h3>Computador</h3><div class="tela"><p>Sem atividade agora</p><div><button class="bt" data-a="ass">Assistir</button><button class="bt" data-a="ctl">Assumir</button></div></div>`:''}</section></aside>`;
 }
@@ -287,7 +296,9 @@ const loja=()=>`<div class="veu" data-a="fecha"><div class="jan" role="dialog" a
 function pixels(){const c=$('canvas[data-px]'),w=c.width=c.clientWidth,h=c.height=c.clientHeight,x=c.getContext('2d'),p=6;
  for(let j=0;j*p<h;j++)for(let i=0;i*p<w;i++){const a=Math.abs(Math.sin(i*127.1+j*311.7)*43758.5)%1,f=Math.max(0,i*p/w-.45)*(1-j*p/h);if(a<f){x.fillStyle=`rgba(27,28,34,${.02+f*.09})`;x.fillRect(i*p,j*p,p-1,p-1)}}}
 let olho;
+const PAINEL={lado:1,min:1,det:1};
 function R(fim){
+ document.body.className=(S.rec?'rec ':'')+(S.min?'min':'');
  rail();lado();const m=$('#main'),k=S.scr;m.className='main'+(C[k]&&S.det?' det':'');
  m.innerHTML=C[k]?conversa(k):T[k]?T[k]():`<div class="pg">${topo(k)}${vz('info',k,'Esta tela não aparece aberta nos vídeos, então ainda não foi redesenhada.')}</div>`;
  $('#cam').innerHTML=(S.mais?`<div class="cx">${MAIS.map(x=>`<button class="it" data-ir="${x[1]}">${ic(x[0])}${x[1]}</button>`).join('')}<div style="border-top:1px solid var(--linha);margin:8px 0"></div><button class="it" data-a="cust">${ic('ajustes')}Personalizar menu</button></div>`:'')+(S.app?loja():'')+(S.ag?perfil():'');
@@ -312,12 +323,14 @@ addEventListener('click',e=>{
  const g=$('.gav'),y=g?g.scrollTop:0;
  if(D.cor||D.sim||D.fala){if(D.cor)S.cor=D.cor;if(D.sim)S.sim=D.sim;if(D.fala)S.fala=D.fala;R();$('.gav').scrollTop=y;return}
  if(D.chip){C.lodi.push({q:'eu',h:'agora',t:D.chip});return R(1)}
- const f={lado:()=>S.lado=!S.lado,rec:()=>innerWidth>900?$('#app').classList.toggle('rec'):S.lado=1,det:()=>S.det=!S.det,perfil:()=>{S.ag=1;S.agAba='Visão geral'},fecha:()=>S.ag=S.app=null,sim:()=>S.apr=1,nao:()=>S.apr=0,desf:()=>S.apr=null,ver:()=>$('#pedido').scrollIntoView({block:'center'})}[D.a];
- if(f){f();if(D.a!='ver')R(1)}else R();
+ const f={lado:()=>innerWidth>900?S.rec=!S.rec:S.lado=!S.lado,min:()=>S.min=!S.min,det:()=>S.det=!S.det,perfil:()=>{S.ag=1;S.agAba='Visão geral'},fecha:()=>S.ag=S.app=null,sim:()=>S.apr=1,nao:()=>S.apr=0,desf:()=>S.apr=null,ver:()=>$('#pedido').scrollIntoView({block:'center'})}[D.a];
+ if(f){f();if(D.a!='ver')R(1);if(PAINEL[D.a]){try{localStorage.paineis=JSON.stringify({rec:S.rec,min:S.min,det:S.det})}catch{}
+  [...document.querySelectorAll(`[data-a="${D.a}"]`)].find(x=>x.offsetParent)?.focus()}}else R();
 });
 addEventListener('submit',e=>{e.preventDefault();const i=e.target.querySelector('input'),t=i.value.trim();if(!t)return;const k=e.target.dataset.f=='home'?'lodi':S.scr;C[k].push({q:'eu',h:'agora',t:esc(t)});S.scr=k;R(1);$('#msg').focus()});
 addEventListener('keydown',e=>{if(e.key=='Escape'&&(S.ag||S.app||S.mais||S.lado)){S.ag=S.app=null;S.mais=S.lado=0;R()}});
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(pixels,150)});
+try{Object.assign(S,JSON.parse(localStorage.paineis||'{}'))}catch{}if(innerWidth<=1100)S.det=0;
 R(1);
 }
 </script>
