@@ -266,8 +266,8 @@ body:not(.t-px) .ret{display:none}
 .t-su .cmp{box-shadow:inset 0 0 0 1px var(--lcp),0 2px 4px -2px rgba(28,28,26,.1)}
 /* Campo completo: parado mostra uma linha e as ferramentas; ativo abre espaço e a barra de formatação */
 .cmp.ed{display:block;position:relative;padding:0;background:#fff}
-.edt{outline:0;font-size:16px;line-height:24px;padding:12px 16px 4px;min-height:40px;max-height:min(40dvh,360px);overflow-y:auto;overflow-wrap:anywhere;cursor:text}.fio .edt{font-size:14px;line-height:21px}
-.edt:empty::before{content:attr(data-ph);color:var(--cinza)}.ativo .edt{min-height:88px}.cv:has(.doca) .ativo .edt{min-height:40px}
+.edt{outline:0;font-size:16px;line-height:24px;padding:12px 16px 4px;min-height:40px;max-height:min(45dvh,440px);overflow-y:auto;overflow-wrap:anywhere;cursor:text}.fio .edt{font-size:14px;line-height:21px}
+.edt:empty::before{content:attr(data-ph);color:var(--cinza)}.co .edt{min-height:64px}.ativo .edt{min-height:112px}.co.ativo .edt{min-height:160px}.cv:has(.doca) .ativo .edt{min-height:112px}@media(max-height:820px){.co.ativo .edt{min-height:112px}.cv:has(.doca) .edt{min-height:40px}.cv:has(.doca) .ativo .edt{min-height:64px}}
 .fmt{display:none;gap:2px;align-items:center;padding:6px 10px;border-bottom:1px solid var(--linha);overflow-x:auto;scrollbar-width:none}.ativo.cfmt .fmt{display:flex}.fmt i,.frr i{width:1px;height:20px;background:var(--linha);margin:0 6px;flex:none}
 .cmp.ed .fb{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;flex:none;color:var(--medio)}.cmp.ed .fb:hover{background:var(--fundo);color:var(--tinta)}.cmp.ed.ativo .fb[aria-pressed=true]{background:var(--sobe);color:var(--tinta)}
 .frr{display:flex;align-items:center;gap:2px;padding:4px 8px 8px 10px}.frr small{margin-left:auto;padding-right:8px;font-size:12px;visibility:hidden;white-space:nowrap;overflow:hidden}.ativo .frr small{visibility:visible}.frr .env{width:36px;height:36px}.ed.cheio .env{background:var(--tinta);color:#fff}.fio .frr small,.fio .frr [data-e=voz]{display:none}.fio .frr .env{margin-left:auto}
