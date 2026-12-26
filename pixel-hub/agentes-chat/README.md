@@ -13,12 +13,16 @@
 - **Tipografia:** Funnel Display (títulos) e Funnel Sans. Tamanhos 30 página, 20 seção, 16 e 14 conteúdo, 12 apoio. 600 em títulos e no pedido de aprovação, 500 em nomes e ações, 400 no resto.
 - **Espaço:** múltiplos de 4; 48 entre seções, 12 entre título e conteúdo.
 - **Raios:** 16 folha e cartão, 10 controles.
-- **Cor:** laranja `#C9420C` preenchido só no botão da decisão; pedido pendente é ponto laranja e texto. Outras ações principais em `#1B1C22`. Blocos sem contorno: espaço e linha fina separam.
+- **Cor:** laranja `#C9420C` preenchido só no botão da decisão; o pedido fica num bloco laranja claro, e a pendência na lista é ponto e texto. Outras ações principais em `#1B1C22`. Blocos com contorno fino `#E6E7EC`, sem sombra.
 - **Identificação:** agente é o Pixel do Hub (antena, cabeça e olhos) na cor dele, com a retícula pixelada e sem acessórios; pessoa é círculo. Cor e olhos se ajustam em Configurar.
 - **Conversa:** agente escreve direto na página; pessoa fala em balão cinza. "Agente" aparece no cabeçalho e na primeira mensagem de cada agente no canal.
 - **Painéis:** menu fora da folha, em cinza quase branco; lista e conversa na mesma folha branca. Menu recolhe para ícones, lista para faixa de avatares, Detalhes começa fechado. O navegador lembra a escolha.
 - **Início:** Aguardando você, Pedir a um agente, Continue de onde parou, Trabalhando agora.
 - **Tarefas:** raias cinza até o fim da tela, título de etapa com contagem e "+", cartão branco com tarefa, responsável e prazo.
+
+## Versões (tweaks)
+O botão escuro no canto inferior direito abre os tweaks, só do protótipo. Padrão: "Hub mais sério" (mesma linguagem do Hub, um pouco mais séria, 26/12). "Anterior" volta à versão minimalista sem contornos. Cada item também liga e desliga sozinho: pedido de aprovação, blocos, ícones, item ativo do menu, campos, agentes pixelados ou lisos, e o nome no topo.
+Mudança visual nova que tenha alternativa entra como tweak: classe `t-…` no CSS e uma linha em `TWEAKS`.
 
 ## Arquivos
 - `fonte.html`: fonte do protótipo. Toda mudança entra aqui.
