@@ -197,7 +197,7 @@ td>div{display:flex;gap:12px;align-items:center;color:var(--tinta)}
 .nb{white-space:nowrap}
 .main.det .ch [data-a=det]{display:none}
 /* ===== Tweaks: cada mudança da versão "Hub mais sério" numa classe do body, ligada pelo painel ===== */
-.t-ic svg .s{fill:currentColor;fill-opacity:.12}.t-ic2 svg .s{fill:currentColor}.t-ic2 svg>.pl{stroke-width:2}
+.t-ic3 svg .s{fill:currentColor;fill-opacity:.12}.so .s,.so .d{fill:currentColor}.so>.pl{stroke-width:2}
 .t-mn .rail button.on svg{color:var(--acao)}
 /* ícone inativo mais claro que o rótulo; o sólido clareia mais, porque a área cheia pesa. Mínimo 3:1 no fundo do menu */
 .t-cz{--ico:#757984}.t-cz.t-ic2{--ico:#8A8E9A}.t-cz :is(.rail button,.it,.ib):not(.on,:hover)>:is(svg,[aria-hidden]){color:var(--ico)}
@@ -211,7 +211,7 @@ body:not(.t-px) .ret{display:none}
 #tw>button{width:40px;height:40px;border-radius:50%;background:var(--tinta);color:#fff;display:grid;place-items:center;box-shadow:0 8px 24px -8px rgba(27,28,34,.5)}
 #tw>div{width:312px;max-height:calc(100dvh - 80px);overflow-y:auto;background:#fff;border-radius:16px;padding:16px;box-shadow:0 0 0 1px rgba(27,28,34,.08),0 24px 56px -16px rgba(27,28,34,.4)}
 #tw p{font-size:12px;color:var(--cinza);margin-bottom:12px}#tw .op{display:flex;gap:2px;background:var(--fundo);border-radius:10px;padding:2px}
-#tw .op button{flex:1;min-height:32px;border-radius:8px;text-align:center;font-size:13px;color:var(--medio);padding:0 6px}#tw .op button.on{background:#fff;color:var(--tinta);font-weight:500;box-shadow:0 1px 2px rgba(27,28,34,.12)}
+#tw .op:has(:nth-child(4)){flex-wrap:wrap}#tw .op:has(:nth-child(4)) button{flex:1 0 45%}#tw .op button{flex:1;min-height:32px;border-radius:8px;text-align:center;font-size:13px;color:var(--medio);padding:0 6px}#tw .op button.on{background:#fff;color:var(--tinta);font-weight:500;box-shadow:0 1px 2px rgba(27,28,34,.12)}
 #tw .gp{padding-top:12px}#tw .gp>span,#tw label{display:block;font-size:12px;color:var(--cinza);margin-bottom:4px}#tw .pre{padding:0 0 12px;border-bottom:1px solid var(--linha)}#tw input{width:100%;min-height:36px;border:1px solid #DDDFE5;border-radius:10px;padding:4px 10px}
 @media(max-width:1100px){.main.det{grid-template-columns:minmax(0,1fr)}.dt{position:absolute;inset:0 0 0 auto;width:min(320px,100%);background:#fff;box-shadow:-16px 0 40px -20px rgba(27,28,34,.24);z-index:5}}
 @media(max-width:900px){
@@ -272,7 +272,8 @@ let uid=0; // máscara com id próprio: se a primeira cópia estiver escondida, 
 const FORA=['entrevista'];
 const solido=n=>{if(n=='buscar')return SIMPLES[n].replace('"s"','"pl"');const x=SIMPLES[n]||IC[n],d=x.match(/^(<\w+ class="s".*?\/>)<path class="pl" d="([^"]+)"\/>$/);if(!d||FORA.includes(n))return x;const u='o'+(++uid);
  return `<mask id="${u}"><path fill="#fff" d="M0 0h24v24H0z"/><path fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="${d[2]}"/></mask><g mask="url(#${u})">${d[1]}</g>`};
-const ic=n=>{if(TW.ic==2)return `<svg viewBox="0 0 24 24" aria-hidden="true">${solido(n)}</svg>`;const u='x'+(++uid)+'-';return `<svg viewBox="0 0 24 24" aria-hidden="true">${(TW.is&&SIMPLES[n]||IC[n]).replace(/m-(?=[\w-]+["')])/g,u)}</svg>`};
+// ativo: o item aberto fica sólido mesmo com os outros em linha
+const ic=(n,ativo)=>{if(TW.ic==2||TW.ic==1&&TW.is&&ativo)return `<svg class="so" viewBox="0 0 24 24" aria-hidden="true">${solido(n)}</svg>`;const u='x'+(++uid)+'-';return `<svg viewBox="0 0 24 24" aria-hidden="true">${(TW.is&&SIMPLES[n]||IC[n]).replace(/m-(?=[\w-]+["')])/g,u)}</svg>`};
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const $=s=>document.querySelector(s);
 const S={scr:'home',det:0,mais:0,lado:0,app:null,ag:null,agAba:'Visão geral',eq:'Lista',pes:0,cat:'Destaques',cor:'#1F4FCC',olho:'Retos',fala:'Todos no espaço',tab:'eu',ab:undefined,aj:null};
@@ -320,16 +321,16 @@ const mob=()=>`<button class="ib so-m ${pend().length?'pend':''}" data-a="lado" 
 const topo=(t,s='',b='')=>`<div class="top"><div style="display:flex;gap:8px;align-items:center">${mob()}<div><h1>${t}</h1>${s?`<small>${s}</small>`:''}</div></div>${b}</div>`;
 
 function rail(){
- const on=x=>x==(C[S.scr]?'conversas':S.scr)&&!S.mais||(x=='mais'&&S.mais);
- $('#rail').innerHTML=RAIL.map(r=>r?`<button ${S.min?`title="${r[1]}"`:''} data-ir="${r[2]}" class="${on(r[2])?'on':''}" ${on(r[2])?'aria-current="page"':''}>${ic(r[0])}<span>${r[1]}</span></button>`:'<hr>').join('')+
- [['ao-vivo','Atividade','data-ir="atividade" class="fim"'],['ajustes','Ajustes','data-ir="ajustes"'],['painel-lateral',S.min?'Expandir':'Recolher',`data-a="min" class="so-d ${S.min?'vira':''}" aria-expanded="${!S.min}"`]].map(x=>`<button ${x[2]} ${S.min?`title="${x[1]}"`:''}>${ic(x[0])}<span>${x[1]}</span></button>`).join('');
+ const on=x=>(NOMES[x]||x)==(C[S.scr]?'conversas':S.scr)&&!S.mais||(x=='mais'&&S.mais);
+ $('#rail').innerHTML=RAIL.map(r=>r?`<button ${S.min?`title="${r[1]}"`:''} data-ir="${r[2]}" class="${on(r[2])?'on':''}" ${on(r[2])?'aria-current="page"':''}>${ic(r[0],on(r[2]))}<span>${r[1]}</span></button>`:'<hr>').join('')+
+ [['ao-vivo','Atividade',`data-ir="atividade" class="fim ${on('atividade')?'on" aria-current="page':''}"`,on('atividade')],['ajustes','Ajustes',`data-ir="ajustes" class="${on('ajustes')?'on" aria-current="page':''}"`,on('ajustes')],['painel-lateral',S.min?'Expandir':'Recolher',`data-a="min" class="so-d ${S.min?'vira':''}" aria-expanded="${!S.min}"`]].map(x=>`<button ${x[2]} ${S.min?`title="${x[1]}"`:''}>${ic(x[0],x[3])}<span>${x[1]}</span></button>`).join('');
 }
 function lado(){
  const li=(k,b,c='')=>`<button ${S.rec?`title="${k=='inbox'?'Caixa de entrada':G[k]?G[k].n:'#'+k}"`:''} class="it ${S.scr==k?'on':''} ${c}" data-ir="${k}">${b}</button>`;
  const ult=k=>pedDe(k)?'Aguardando você':C[k].length?esc((C[k].filter(m=>m.t).pop()||{t:''}).t.replace(/<[^>]+>/g,'')):'';
  $('#lado').className='lado'+(S.lado?' ab':'');
  $('#lado').innerHTML=`<div class="ws"><canvas data-px></canvas><button class="ib" data-a="lado" aria-label="${S.rec?'Expandir':'Recolher'} lista de conversas" title="${S.rec?'Expandir':'Recolher'} lista" aria-expanded="${!S.rec}">${ic('painel-lateral')}</button><span class="mark"><i></i><i></i><i></i><i></i></span>${TW.nome||PRODUTO?`<b>${esc(TW.nome||PRODUTO)}<small>Demo</small></b>`:'<b>Demo</b>'}</div>
- <div class="lst">${li('inbox',`<span class="cxa" aria-hidden="true">${ic('caixa')}</span><span class="tx"><b>Caixa de entrada</b></span>${pend().length?`<span class="pt" aria-label="${pend().length} pedidos esperam por você">${pend().length}</span>`:''}`,pend().length?'nv':'')}
+ <div class="lst">${li('inbox',`<span class="cxa" aria-hidden="true">${ic('caixa',S.scr=='inbox')}</span><span class="tx"><b>Caixa de entrada</b></span>${pend().length?`<span class="pt" aria-label="${pend().length} pedidos esperam por você">${pend().length}</span>`:''}`,pend().length?'nv':'')}
  <div class="grp"><span>Canais</span></div>${['general','o-seu-dia'].map(k=>li(k,`<span aria-hidden="true">#<i class="ini">${k[0]}</i></span><span class="tx">${k}</span>`)).join('')}
  <div class="grp"><span>Mensagens diretas</span>${pop('Adicionar',ic('mais'),[['Convidar pessoas','convite'],['Novo agente','novo']])}</div>${['lodi','victor','clara','fabi'].map(k=>li(k,`${av(k)}<span class="tx"><b>${G[k].n}</b>${ult(k)?`<small>${ult(k)}</small>`:''}</span>`,pedDe(k)?'nv':'')).join('')}</div>
  ${pop('Seu perfil',`${av('eu')}<span class="tx">${G.eu.n}</span>`,[['Enviar feedback (beta)','fb']],'sobe')}`;
@@ -414,14 +415,14 @@ const loja=()=>`<div class="veu" data-a="fecha"><div class="jan" role="dialog" a
 function pixels(){const c=$('canvas[data-px]'),w=c.width=c.clientWidth,h=c.height=c.clientHeight,x=c.getContext('2d'),p=6;
  for(let j=0;j*p<h;j++)for(let i=0;i*p<w;i++){const a=Math.abs(Math.sin(i*127.1+j*311.7)*43758.5)%1,f=Math.max(0,i*p/w-.45)*(1-j*p/h);if(a<f){x.fillStyle=`rgba(27,28,34,${.02+f*.09})`;x.fillRect(i*p,j*p,p-1,p-1)}}}
 const PAINEL={lado:1,min:1,det:1};
-// [chave, nome, opção anterior, opção nova, outra em teste]; a nova é o padrão
-const TWEAKS=[['ap','Pedido de aprovação','Branco','Laranja claro'],['bl','Blocos e cartões','Sem contorno','Com contorno'],['is','Desenho dos ícones','Detalhado','Simples'],['ic','Ícones','Só linha','Preenchidos','Sólidos'],['cz','Cinza dos ícones','Escuro','Claro'],['mn','Item ativo do menu','Neutro','Laranja'],['cp','Campos de texto','Cinza','Branco'],['dk','Pedido na conversa','No meio','Preso embaixo'],['px','Agentes','Lisos','Pixelados']];
+// [chave, nome, opção anterior, opção nova, outras em teste]; a nova é o padrão
+const TWEAKS=[['ap','Pedido de aprovação','Branco','Laranja claro'],['bl','Blocos e cartões','Sem contorno','Com contorno'],['is','Desenho dos ícones','Detalhado','Simples'],['ic','Ícones','Só linha','Ativo sólido','Sólidos','Preenchidos'],['cz','Cinza dos ícones','Escuro','Claro'],['mn','Item ativo do menu','Neutro','Laranja'],['cp','Campos de texto','Cinza','Branco'],['dk','Pedido na conversa','No meio','Preso embaixo'],['px','Agentes','Lisos','Pixelados']];
 const SOLTOS=['px','dk','is','cz']; // não fazem parte da troca de versão
 const TW=Object.fromEntries(TWEAKS.map(t=>[t[0],1]));let twAb=0;
-try{Object.assign(TW,JSON.parse(localStorage.tweaks||'{}'))}catch{}
+try{Object.assign(TW,JSON.parse(localStorage.tweaks||'{}'))}catch{}if(TW.v!=2){TW.ic=TW.is=TW.cz=1;TW.v=2} // escolha dos ícones feita em 26/12: refaz o que ficou salvo dos testes
 function tweaks(){
- const n=TWEAKS.filter(t=>!SOLTOS.includes(t[0])&&TW[t[0]]==1).length,todos=TWEAKS.length-SOLTOS.length,par=(a,b,v,k,c)=>`<div class="op">${[a,b,c].filter(Boolean).map((x,i)=>`<button data-k="${k}" data-v="${i}" class="${v==i?'on':''}" aria-pressed="${v==i}">${x}</button>`).join('')}</div>`;
- $('#tw').innerHTML=(twAb?`<div role="dialog" aria-label="Tweaks do protótipo"><h2>Tweaks</h2><p>Só do protótipo. Fica salvo neste navegador.</p><div class="gp pre"><span>Versão${n&&n<todos?': personalizada':''}</span>${par('Anterior','Hub mais sério',n==todos?1:n?-1:0,'tudo')}</div>${TWEAKS.map(t=>`<div class="gp"><span>${t[1]}</span>${par(t[2],t[3],+TW[t[0]],t[0],t[4])}</div>`).join('')}<div class="gp"><label for="twn">Nome no topo</label><input id="twn" maxlength="24" placeholder="${PRODUTO||'Demo'}" value="${esc(TW.nome||'')}"></div></div>`:'')+`<button data-k="abre" aria-expanded="${!!twAb}" aria-label="Tweaks do protótipo" title="Tweaks do protótipo">${ic(twAb?'fechar':'ajustes')}</button>`;
+ const n=TWEAKS.filter(t=>!SOLTOS.includes(t[0])&&TW[t[0]]==1).length,todos=TWEAKS.length-SOLTOS.length,par=(a,b,v,k,...c)=>`<div class="op">${[a,b,...c].map((x,i)=>`<button data-k="${k}" data-v="${i}" class="${v==i?'on':''}" aria-pressed="${v==i}">${x}</button>`).join('')}</div>`;
+ $('#tw').innerHTML=(twAb?`<div role="dialog" aria-label="Tweaks do protótipo"><h2>Tweaks</h2><p>Só do protótipo. Fica salvo neste navegador.</p><div class="gp pre"><span>Versão${n&&n<todos?': personalizada':''}</span>${par('Anterior','Hub mais sério',n==todos?1:n?-1:0,'tudo')}</div>${TWEAKS.map(t=>`<div class="gp"><span>${t[1]}</span>${par(t[2],t[3],+TW[t[0]],t[0],...t.slice(4))}</div>`).join('')}<div class="gp"><label for="twn">Nome no topo</label><input id="twn" maxlength="24" placeholder="${PRODUTO||'Demo'}" value="${esc(TW.nome||'')}"></div></div>`:'')+`<button data-k="abre" aria-expanded="${!!twAb}" aria-label="Tweaks do protótipo" title="Tweaks do protótipo">${ic(twAb?'fechar':'ajustes')}</button>`;
 }
 const salva=()=>{try{localStorage.tweaks=JSON.stringify(TW)}catch{}R()};
 $('#tw').addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button');if(!b)return;const{k,v}=b.dataset;
