@@ -21,6 +21,12 @@
 - **Início:** Aguardando você, Pedir a um agente, Continue de onde parou, Trabalhando agora.
 - **Tarefas:** raias cinza até o fim da tela, título de etapa com contagem e "+", cartão branco com tarefa, responsável e prazo.
 
+## Conteúdo "Em uso" (tweak, padrão)
+Um dia de trabalho de exemplo, para ver o sistema cheio: quatro agentes além da Clara, três canais, conversas, tarefas, arquivos, departamentos e atividade. As histórias se repetem entre as telas; clientes, números e falas são fictícios. "Vazio" volta ao espaço como estava no Demo. Dados em `povoa()`.
+- **Conversa (thread):** nasce de uma mensagem do canal, como o original descreve. Embaixo da mensagem: quem respondeu, quantas respostas e a última; se um agente está trabalhando ali, diz isso. Abre no painel ao lado; Esc fecha. "Conversas" lista todas.
+- **Trabalhando:** ponto azul no avatar, linha com etapa no Início e em Atividade, e a lista de etapas na conversa do agente. Abrir a do Leo mostra o trabalho terminar e virar pedido de aprovação.
+- **Validar com o dev:** painel da conversa, etapas do trabalho, Atividade e Departamentos não aparecem abertos nos vídeos.
+
 ## Aprovação
 - **Pedido:** quem pede e a pergunta; a peça que será aprovada (a mensagem como vai aparecer no canal, ou o que o acesso pode e não pode); a barra de decisão. Prazo só aparece quando existe.
 - **Barra:** Recusar à esquerda, Pedir ajuste e a ação principal à direita. O botão diz o que acontece ("Aprovar e enviar", "Dar acesso"). No celular a principal ocupa a linha inteira.
@@ -54,7 +60,7 @@ Mudança visual nova que tenha alternativa entra como tweak: classe `t-…` no C
 
 ## Arquivos
 - `fonte.html`: fonte do protótipo. Toda mudança entra aqui.
-- **Nome do produto:** não escrever no repositório. O protótipo publicado é gerado fora dele: `PRODUTO="Nome" python3 agentes-chat/build.py /caminho/fora/index.html`. O nome está no documento privado.
+- **Nome do produto:** não escrever no repositório. O protótipo publicado é gerado fora dele: `PRODUTO="Nome" python3 agentes-chat/build.py /caminho/fora/index.html`. O nome está no documento privado. Fotos de pessoas seguem a mesma regra: `FOTOS=/pasta/fora` no mesmo comando; no repositório ficam as iniciais.
 - `build.py`: `python3 agentes-chat/build.py` gera `index.html` com os Pixel Icons e os logos usados.
 
 São exemplo: os pedidos de aprovação (menos a conexão de IA e o acesso ao Notion), as mensagens de hoje no #general, as falas da maioria dos modelos de agente, a saudação da Clara e as tarefas 2 a 5. Filtros, buscas, arrastar cartões e os botões de criar são só visuais.

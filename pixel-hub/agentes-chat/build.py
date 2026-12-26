@@ -2,8 +2,9 @@
 
 Com o nome do produto, que não vai para o repositório público:
   PRODUTO="Nome" python3 agentes-chat/build.py /caminho/fora/do/repo/index.html
+Fotos de pessoas também não: FOTOS=/pasta/fora/do/repo com arquivos <chave>.jpg (ex.: fabi.jpg).
 """
-import json, os, re, sys
+import base64, json, os, re, sys
 from pathlib import Path
 A = Path(__file__).parent; F = A.parent / 'fontes'
 sys.path.insert(0, str(F / 'icones'))
@@ -18,7 +19,9 @@ marcas = {k: {'hex': v['hex'], 'path': v['path']} for k, v in marcas.items() if 
 nome = os.environ.get('PRODUTO', '')
 saida = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else A / 'index.html'
 assert not nome or A.resolve().parents[1] not in saida.parents, 'com PRODUTO, gere fora do repositório: ele é público'
+fotos = {p.stem: 'data:image/jpeg;base64,' + base64.b64encode(p.read_bytes()).decode() for p in Path(os.environ['FOTOS']).glob('*.jpg')} if os.environ.get('FOTOS') else {}
+assert not fotos or A.resolve().parents[1] not in saida.parents, 'com FOTOS, gere fora do repositório: ele é público'
 assert "'" not in nome and '<' not in nome, 'nome inválido'
-html = html.replace('__PRODUTO__', nome).replace('__TITULO__', nome or 'Agentes chat visual Pixel')
+html = html.replace('__FOTOS__', json.dumps(fotos)).replace('__PRODUTO__', nome).replace('__TITULO__', nome or 'Agentes chat visual Pixel')
 saida.write_text(html.replace('__ICONES__', json.dumps(usados)).replace('__MARCAS__', json.dumps(marcas)))
 print(len(usados), 'ícones;', 'marcas:', *marcas)
