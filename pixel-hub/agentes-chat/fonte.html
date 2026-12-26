@@ -238,8 +238,34 @@ const IC={...__ICONES__,
  caixa:'<path class="s" d="M5.600 5h12.800l2.600 8v4a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-4z"/><path class="pl" d="M3.200 13H8a4 4 0 0 0 8 0h4.800"/>'};
 const MK=__MARCAS__;
 const PRODUTO='__PRODUTO__'; // vazio no repositório público; ver README
+/* Desenho simples: uma forma e no máximo um detalhe por ícone. Quem não está aqui já é simples. */
+const SIMPLES={
+ 'inicio':'<path class="s" d="M4 10.4 12 4l8 6.4V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/>',
+ 'conversa':'<path class="s" d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-6l-4 3.5V17H6a2 2 0 0 1-2-2z"/>',
+ 'pasta':'<path class="s" d="M4 7a2 2 0 0 1 2-2h3.5L12 7.5h6a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/>',
+ 'skill':'<path class="s" d="M13 4 6 13.5h5.5L11 20l7-9.5h-5.5z"/>',
+ 'cerebro':'<path class="s" d="M7 6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v14l-5-3.5L7 20z"/>',
+ 'editar':'<path class="s" d="M15.5 5 19 8.5 8.5 19 4.5 19.5 5 15.5z"/>',
+ 'enviar':'<path class="s" d="M4.5 5 20 12 4.5 19 7 12z"/>',
+ 'tarefa':'<rect class="s" x="4" y="4" width="16" height="16" rx="4"/><path class="pl" d="M8.5 12.2l2.5 2.5 4.5-5"/>',
+ 'agentes':'<rect class="s" x="4" y="5" width="16" height="14" rx="5"/><path class="pl" d="M9.5 11v2M14.5 11v2"/>',
+ 'documento':'<path class="s" d="M6 6a2 2 0 0 1 2-2h5.5L18 8.5V18a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"/>',
+ 'calendario':'<rect class="s" x="4" y="5" width="16" height="15" rx="3"/><path class="pl" d="M4 10h16"/>',
+ 'empresa':'<rect class="s" x="5" y="4" width="14" height="16" rx="2.5"/><path class="pl" d="M12 20v-4"/>',
+ 'painel-lateral':'<rect class="s" x="4" y="5" width="16" height="14" rx="3"/><path class="pl" d="M10 5v14"/>',
+ 'caixa':'<rect class="s" x="4" y="5" width="16" height="14" rx="3"/><path class="pl" d="M4 13h4.5a3.5 3.5 0 0 0 7 0H20"/>',
+ 'entrevista':'<rect class="s" x="9" y="4" width="6" height="10" rx="3"/><path class="pl" d="M6 11.5a6 6 0 0 0 12 0M12 17.5V20"/>',
+ 'kit':'<path class="s" d="M12 4l7 4v8l-7 4-7-4V8z"/><path class="pl" d="M5 8l7 4 7-4"/>',
+ 'buscar':'<circle class="s" cx="11" cy="11" r="6.5"/><path class="pl" d="M15.8 15.8 20 20"/>',
+ 'relogio':'<circle class="s" cx="12" cy="12" r="8"/><path class="pl" d="M12 8v4l2.5 1.5"/>',
+ 'info':'<circle class="s" cx="12" cy="12" r="8"/><path class="pl" d="M12 11.5V16M12 8v.01"/>',
+ 'sucesso':'<circle class="s" cx="12" cy="12" r="8"/><path class="pl" d="M8.8 12.3l2.2 2.2 4.2-4.7"/>',
+ 'grafico':'<path class="pl" d="M6 14v5M12 5v14M18 10v9"/>',
+ 'repositorio':'<path class="pl" d="M8.5 7 4 12l4.5 5M15.5 7 20 12l-4.5 5"/>',
+ 'ao-vivo':'<path class="pl" d="M3.5 12h4l3-7 4 14 2.5-7h3.5"/>',
+ 'ajustes':'<path class="pl" d="M4 8h16M4 16h16"/><circle class="d" cx="15" cy="8" r="2.4"/><circle class="d" cx="9" cy="16" r="2.4"/>'};
 let uid=0; // máscara com id próprio: se a primeira cópia estiver escondida, as outras não quebram
-const ic=n=>{const u='x'+(++uid)+'-';return `<svg viewBox="0 0 24 24" aria-hidden="true">${IC[n].replace(/m-(?=[\w-]+["')])/g,u)}</svg>`};
+const ic=n=>{const u='x'+(++uid)+'-';return `<svg viewBox="0 0 24 24" aria-hidden="true">${(TW.is&&SIMPLES[n]||IC[n]).replace(/m-(?=[\w-]+["')])/g,u)}</svg>`};
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const $=s=>document.querySelector(s);
 const S={scr:'home',det:0,mais:0,lado:0,app:null,ag:null,agAba:'Visão geral',eq:'Lista',pes:0,cat:'Destaques',cor:'#1F4FCC',olho:'Retos',fala:'Todos no espaço',tab:'eu',ab:undefined,aj:null};
@@ -382,8 +408,8 @@ function pixels(){const c=$('canvas[data-px]'),w=c.width=c.clientWidth,h=c.heigh
  for(let j=0;j*p<h;j++)for(let i=0;i*p<w;i++){const a=Math.abs(Math.sin(i*127.1+j*311.7)*43758.5)%1,f=Math.max(0,i*p/w-.45)*(1-j*p/h);if(a<f){x.fillStyle=`rgba(27,28,34,${.02+f*.09})`;x.fillRect(i*p,j*p,p-1,p-1)}}}
 const PAINEL={lado:1,min:1,det:1};
 // [chave, nome, opção anterior, opção nova]; a nova é o padrão
-const TWEAKS=[['ap','Pedido de aprovação','Branco','Laranja claro'],['bl','Blocos e cartões','Sem contorno','Com contorno'],['ic','Ícones','Só linha','Preenchidos'],['mn','Item ativo do menu','Neutro','Laranja'],['cp','Campos de texto','Cinza','Branco'],['dk','Pedido na conversa','No meio','Preso embaixo'],['px','Agentes','Lisos','Pixelados']];
-const SOLTOS=['px','dk']; // não fazem parte da troca de versão
+const TWEAKS=[['ap','Pedido de aprovação','Branco','Laranja claro'],['bl','Blocos e cartões','Sem contorno','Com contorno'],['is','Desenho dos ícones','Detalhado','Simples'],['ic','Ícones','Só linha','Preenchidos'],['mn','Item ativo do menu','Neutro','Laranja'],['cp','Campos de texto','Cinza','Branco'],['dk','Pedido na conversa','No meio','Preso embaixo'],['px','Agentes','Lisos','Pixelados']];
+const SOLTOS=['px','dk','is']; // não fazem parte da troca de versão
 const TW=Object.fromEntries(TWEAKS.map(t=>[t[0],1]));let twAb=0;
 try{Object.assign(TW,JSON.parse(localStorage.tweaks||'{}'))}catch{}
 function tweaks(){

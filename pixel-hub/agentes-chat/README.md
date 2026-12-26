@@ -15,6 +15,7 @@
 - **Raios:** 16 folha e cartão, 10 controles.
 - **Cor:** laranja `#C9420C` preenchido só no botão da decisão; os pedidos ficam numa moldura laranja claro e o que está aberto vira folha branca dentro dela; a pendência na lista é ponto e texto. Outras ações principais em `#1B1C22`. Blocos com contorno fino `#E6E7EC`, sem sombra.
 - **Identificação:** agente é o Pixel do Hub (antena, cabeça e olhos) na cor dele, com a retícula pixelada e sem acessórios; pessoa é círculo. Cor e olhos se ajustam em Configurar.
+- **Ícones em teste:** desenho simples em `SIMPLES`, uma forma e no máximo um detalhe, área útil de 16 em caixa de 24, traço 1,5. O detalhado é a biblioteca Pixel Icons.
 - **Conversa:** agente escreve direto na página; pessoa fala em balão cinza. "Agente" aparece no cabeçalho e na primeira mensagem de cada agente no canal.
 - **Painéis:** menu fora da folha, em cinza quase branco; lista e conversa na mesma folha branca. Menu recolhe para ícones, lista para faixa de avatares, Detalhes começa fechado. O navegador lembra a escolha.
 - **Início:** Aguardando você, Pedir a um agente, Continue de onde parou, Trabalhando agora.
@@ -28,7 +29,7 @@
 - **Vai além do visual, validar com o dev:** Pedir ajuste, desfazer, prazo que expira, Do time com Lembrar, e Decididos.
 
 ## Versões (tweaks)
-O botão escuro no canto inferior direito abre os tweaks, só do protótipo. Padrão: "Hub mais sério" (mesma linguagem do Hub, um pouco mais séria, 26/12). "Anterior" volta à versão minimalista sem contornos. Cada item também liga e desliga sozinho: pedido de aprovação, pedido na conversa (preso embaixo ou no meio), blocos, ícones, item ativo do menu, campos, agentes pixelados ou lisos, e o nome no topo.
+O botão escuro no canto inferior direito abre os tweaks, só do protótipo. Padrão: "Hub mais sério" (mesma linguagem do Hub, um pouco mais séria, 26/12). "Anterior" volta à versão minimalista sem contornos. Cada item também liga e desliga sozinho: pedido de aprovação, pedido na conversa (preso embaixo ou no meio), desenho dos ícones (simples, em teste, ou detalhado), blocos, ícones, item ativo do menu, campos, agentes pixelados ou lisos, e o nome no topo.
 Mudança visual nova que tenha alternativa entra como tweak: classe `t-…` no CSS e uma linha em `TWEAKS`.
 
 ## Arquivos
