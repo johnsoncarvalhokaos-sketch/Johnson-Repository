@@ -41,7 +41,11 @@ Proposta de UX, validar com o dev. Meta: até 1 minuto entre abrir a janela e o 
 - **Uma pergunta só:** o que ele vai fazer. Nome, função, IA, apps e aprovação chegam preenchidos e se ajustam ali mesmo; o que a pessoa muda na mão não é trocado depois.
 - **Ou um pronto:** cada modelo mostra a tarefa, não o nome próprio. Áreas de negócio antes das técnicas.
 - **Sem espera:** usa a conta de IA do time quando a pessoa não tem a sua. Enter cria.
+- **Nascimento (1,75 s):** o agente sai da prévia, acorda no centro com "já está no time", vai para a lista e só então a conversa abre. Clique ou tecla pula; com movimento reduzido não há deslocamento.
 - **Conversa:** primeiro pedido no topo; apps e canal viram ajuste, não lista de tarefas.
+- **Resposta:** o agente mostra o que está fazendo, entrega e, se for publicar, pede aprovação pelo mesmo componente. Aprovar publica no canal; pedir ajuste traz um pedido novo; com a regra "nunca", publica direto. Sem IA, a conversa oferece conectar. Conteúdo de exemplo.
+- **Configurar:** agente criado abre as mesmas abas da Clara; nome, função, instruções, apps, aprovação e quem conversa se editam ali. "Tirar do time" tem desfazer.
+- **Trazer de outro app:** a mesma tela, com as instruções coladas; nome, função e apps saem do texto. Proposta: o original não aparece aberto.
 - "Ajustar tudo" abre os passos do original com o que já foi preenchido.
 
 ## Versões (tweaks)
