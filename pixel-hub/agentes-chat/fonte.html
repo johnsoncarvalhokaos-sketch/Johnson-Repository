@@ -218,7 +218,10 @@ td>div{display:flex;gap:12px;align-items:center;color:var(--tinta)}
 .inic .li{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 16px;border-top:1px solid var(--linha)}.inic .li>div{flex:1}.inic .li b,.inic .li small{display:block}.inic .li b{font-weight:500}.inic .ok b{font-weight:400}.mrk{width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #C9CCD4;flex:none;display:grid;place-items:center;color:#fff}.ok .mrk{background:var(--ok);box-shadow:none}.mrk svg{width:12px;height:12px}.esco{padding:0 16px 14px 48px}
 .perg{border-top:1px solid var(--linha);padding:14px 8px 8px}.perg b{display:block;padding:0 8px 4px;font-weight:500}.perg button{display:flex;width:100%;justify-content:space-between;align-items:center;min-height:44px;padding:8px;border-radius:10px}.perg button:hover:not(:disabled){background:var(--fundo)}.perg button:disabled{color:#767985;cursor:not-allowed}.perg svg{width:16px;height:16px;color:var(--cinza)}
 .nos{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-@media(max-width:760px){body:has(.cri) #tw{display:none}.jcr{width:100%;height:100dvh;border-radius:0;grid-template:auto 132px minmax(0,1fr) auto/minmax(0,1fr);gap:16px;padding:16px}.vp{order:0}.esq{order:1}.jcr>footer{order:2;flex-wrap:wrap}.jcr>header{order:-1}#prv{flex-direction:row;padding:12px 16px;gap:12px;justify-content:flex-start;text-align:left}.bal{display:none}.gde svg{width:72px;height:83px}.placa{min-width:0}.placa .lg{display:none}.jcr>footer .bt:not(.gh){flex:1;min-height:44px}.jcr>footer .gh{flex:1 0 100%;order:-1;margin:0}.jcr>footer span{display:none}.ap3{top:auto;bottom:10px}.vp:has(.ap3) .placa{align-self:flex-start;margin-top:-4px;padding:8px 14px}.vp:has(.look){overflow:visible;z-index:2}.look{right:-4px}.jcr .dois{gap:12px}}
+.prontos{display:grid;gap:4px;margin-top:8px}.prontos button{display:flex;gap:12px;align-items:center;padding:8px 10px;border-radius:12px;min-height:56px}.prontos button:hover{background:var(--fundo)}.prontos b,.prontos small{display:block}.prontos b{font-weight:500}
+.pre2{display:grid;margin-top:4px}.pre2>div{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:center;gap:0 12px;padding:6px 0}.pre2>div>:is(span,label):first-child{color:var(--cinza)}.pre2>div>.tgs,.pre2 #na-aj{grid-column:2}.pre2 .tgs{margin-top:8px}.pre2 .err{margin-top:6px}.nm{display:flex;gap:4px}.nm input{flex:1;min-width:0;min-height:44px;border:0;border-radius:10px;padding:8px 14px;background:#fff;box-shadow:inset 0 0 0 1px #C9CCD4;font:inherit;font-weight:500}.nm input:focus{outline:0;box-shadow:inset 0 0 0 2px var(--azul)}.nm .ib{width:44px;height:44px}.lgs{display:flex;gap:4px}.lgs:empty{display:none}.cb>.lgs{flex:none!important}.cb>.lgs+span{flex:1}
+.inic.rap .perg{border:0}.inic.rap .li{flex-wrap:wrap}.inic.rap .li>div{flex:1 1 240px}
+@media(max-width:760px){.pre2>div{grid-template-columns:minmax(0,1fr);gap:4px}.pre2>div>.tgs,.pre2 #na-aj{grid-column:1}body:has(.cri) #tw{display:none}.jcr{width:100%;height:100dvh;border-radius:0;grid-template:auto 132px minmax(0,1fr) auto/minmax(0,1fr);gap:16px;padding:16px}.vp{order:0}.esq{order:1}.jcr>footer{order:2;flex-wrap:wrap}.jcr>header{order:-1}#prv{flex-direction:row;padding:12px 16px;gap:12px;justify-content:flex-start;text-align:left}.bal{display:none}.gde svg{width:72px;height:83px}.placa{min-width:0}.placa .lg{display:none}.jcr>footer .bt:not(.gh){flex:1;min-height:44px}.jcr>footer .gh{flex:1 0 100%;order:-1;margin:0}.jcr>footer span{display:none}.ap3{top:auto;bottom:10px}.vp:has(.ap3):not(:has([hidden])) .placa{align-self:flex-start;margin-top:-4px;padding:8px 14px}.vp:has(.look){overflow:visible;z-index:2}.look{right:-4px}.jcr .dois{gap:12px}}
 .nota{font-size:12px;color:var(--cinza);margin-top:40px}
 .nb{white-space:nowrap}
 .main.det .ch [data-a=det]{display:none}
@@ -341,6 +344,13 @@ const DOLODI={Atendimento:'Nina',Vendas:'Leo',Marketing:'Mila','Finanças':'Otto
 const CORES=['#1F4FCC','#5B3FC4','#A3275F','#8A5A00','#0F7A50','#0B6B78','#15161C'];
 const IAS=['Claude','ChatGPT','Gemini','Grok','Cursor','Devin','OpenCode','GLM Coding','Kimi Code','MiniMax','OpenCode Go'];
 const APPS=['Gmail','Google Drive','Google Calendar','Notion'],FALA=['todos no Demo','algumas pessoas','só você'];
+const USA={Ada:['Notion'],Atlas:['Notion'],Iris:['Notion'],Theo:['Notion','Google Calendar'],Nina:['Gmail','Notion'],Leo:['Gmail'],Mila:['Google Drive'],Bento:['Google Drive'],Dora:['Google Drive'],Otto:['Gmail','Google Drive'],Clara:['Google Calendar','Google Drive'],Hugo:['Notion'],Eva:['Gmail','Google Calendar']};
+const APV=['antes de agir','a cada passo','nunca'];
+const nomeLivre=n=>[n,...S.nomes,'Sol','Lia','Gael','Noa','Ravi','Maia'].find(x=>x&&!Object.values(G).some(g=>arroba(g.n)==arroba(x)));
+/* Criação rápida: a pessoa diz o que o agente faz; nome, função, IA, apps e aprovação chegam preenchidos.
+   O que ela mudar na mão (d.mao) não é mais trocado enquanto escreve. */
+const rapido=(tp)=>{const d={...novoAg(),rap:1,mao:{},apv:APV[0],ia:S.contas[0]||'Claude',de:S.contas[0]?'':'de Fabi'};if(tp)d.tx=TP[tp][2];deduz(d,tp);return d};
+const deduz=(d,tp)=>{const k=tp||Object.keys(TP).find(k=>TP[k][3].test(d.tx)||TP[k][2]==d.tx)||'',m=TP[k];d.tp=k;if(!d.mao.n)d.n=nomeLivre(k);if(!d.mao.apps)d.apps=[...USA[k]||[]];d.f=m?.[0]||'Assistente';if(!d.mao.cor)d.cor=m?.[1]||CORES[0]};
 const novoAg=(tp)=>{const m=TP[tp];return{et:1,tp:tp||'',tx:m?.[2]||'',n:tp||'',f:m?.[0]||'',cor:m?.[1]||CORES[0],olho:'Retos',ia:S.contas[0]||null,mo:'Automático',es:'Automático',apps:[]}};
 const sorteia=l=>l[Math.random()*l.length|0];
 const arroba=n=>n.trim().toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g,'');
@@ -451,7 +461,7 @@ const T={
    O que a pessoa digita atualiza só a prévia e os botões, sem redesenhar a janela. */
 const lg=n=>`<span class="lg">${marca(n)}</span>`;
 function previa(tp){
- const d=S.na,p1=d.et==1,x=p1?(tp??d.tp):0,m=x&&TP[x],lodi=p1&&!x;
+ const d=S.na,p1=d.et==1&&(!d.rap||!d.tx.trim()),x=p1?(tp??d.tp):0,m=x&&TP[x],lodi=p1&&!x;
  const c=lodi?G.lodi.cor:m?m[1]:d.cor,olho=lodi||m?'Retos':d.ia?d.olho:'Dormindo',n=lodi?'Lodi':m?x:esc(d.n.trim()),f=lodi?'Seu braço direito':m?m[0]:esc(d.f.trim());
  const fala=lodi?['Uma dica','Um agente por função funciona melhor do que um que faz tudo.']:m?[`Oi, eu sou ${x}.`,m[2]]:!d.ia?['Dormindo','Acordo quando tiver uma IA para pensar.']:[n?`Oi, eu sou ${n}.`:'Oi, eu sou seu novo agente.',esc(d.tx.trim().length>90?d.tx.trim().slice(0,90)+'…':d.tx.trim())];
  return `<canvas data-dit="${p1||d.ia?c:'#62656F'}"></canvas><div class="bal"><b>${fala[0]}</b>${fala[1]?`<span>${fala[1]}</span>`:''}</div><span class="gde">${pixel(c,1,olho)}</span><div class="placa"><b>${n||'Novo agente'}</b>${f||n?`<small>${[f,n&&'@'+arroba(n)].filter(Boolean).join(' · ')}</small>`:''}${!lodi&&d.ia?lg(d.ia):''}</div>`}
@@ -463,14 +473,24 @@ const tgs=(l,alvo)=>`<div class="tgs">${APPS.map(a=>`<button type="button" class
 const ajudaNome=()=>{const d=S.na,n=d.n.trim();return repetido()?`<p class="err">${ic('info')}Já existe alguém com esse nome.</p>`:n?`<small>No chat: @${arroba(n)}</small>`:`<small>O @ para chamar no chat vem do nome.</small><div class="sug"><small>Que tal</small>${S.nomes.map(x=>`<button data-nome="${x}">${x}</button>`).join('')}<button class="ib" data-a="nomes" aria-label="Sugerir outros nomes" title="Outros nomes">${ic('sortear')}</button></div>`};
 const pareceCom=()=>{const d=S.na,k=!d.tp&&Object.keys(TP).find(k=>TP[k][3].test(d.tx));return k?`<div class="pare"><span class="av ag"><span>${pixel(TP[k][1])}</span></span><span>Parece com ${k}, que já vem pronto.</span><button class="lk" data-tp="${k}" data-usa="1">Começar com ${k}</button></div>`:''};
 const podeCriar=()=>S.na.n.trim()&&S.na.tx.trim()&&!repetido();
+const contaIA=()=>{const d=S.na,contas=S.contas.map(c=>['Suas contas',c,'Você']).concat([['Contas do time','Claude','De Fabi'],['Contas do time','ChatGPT','De Fabi']]);return `<div class="combo"><button class="cb" data-a="conta" aria-expanded="${!!d.cb}" aria-labelledby="l-conta">${lg(d.ia)}<span>${d.ia}, ${d.de||'sua conta'}</span>${ic('chevron-baixo')}</button>${d.cb?`<div class="pnl">${['Suas contas','Contas do time'].map(g=>contas.filter(c=>c[0]==g).length?`<h4>${g}</h4>${contas.filter(c=>c[0]==g).map(c=>`<button data-ct="${c[1]}" data-de="${c[2]=='Você'?'':'de Fabi'}">${lg(c[1])}<span><b>${c[1]}</b><small>${c[2]}</small></span>${d.ia==c[1]&&(d.de||'')==(c[2]=='Você'?'':'de Fabi')?ic('check'):''}</button>`).join('')}`:'').join('')}<hr><button data-a="addia">${ic('mais')}<span><b>Adicionar conta</b><small>Claude, ChatGPT, Gemini e outras, ou uma chave de API</small></span></button></div>`:''}</div>`};
+const linhaNome=()=>repetido()?`<p class="err">${ic('info')}Já existe alguém com esse nome.</p>`:'';
+const corpoRap=()=>{const d=S.na;return d.tx.trim()?`<h3>Já preenchido</h3><div class="pre2"><div><label for="na-n">Nome</label><span class="nm"><input id="na-n" data-na="n" maxlength="24" autocomplete="off" value="${esc(d.n)}"><button class="ib" data-a="nome1" aria-label="Sugerir outro nome" title="Outro nome">${ic('sortear')}</button></span><div id="na-aj" aria-live="polite">${linhaNome()}</div></div>
+ <div><span id="l-conta">Pensa com</span>${contaIA()}</div>
+ <div><span>Usa</span><button class="cb" data-a="apps" aria-expanded="${!!d.ap}"><span class="lgs">${d.apps.map(lg).join('')}</span><span>${d.apps.join(', ')||'Nenhum app'}</span>${ic('chevron-baixo')}</button>${d.ap?tgs(d.apps,'na'):''}</div>
+ <div><label for="na-apv">Pede aprovação</label><span class="se"><select id="na-apv" data-na="apv">${APV.map(o=>`<option ${d.apv==o?'selected':''}>${o}</option>`).join('')}</select>${ic('chevron-baixo')}</span></div></div>`
+ :`<h3>Ou escolha um pronto</h3><div class="prontos">${['Nina','Leo','Mila','Eva','Otto','Bento','Dora','Clara','Hugo','Theo','Ada','Atlas','Iris'].map(k=>[k,TP[k]]).map(([k,m])=>`<button data-pr="${k}"><span class="av ag"><span>${pixel(m[1])}</span></span><span><b>${m[0]}</b><small>${m[2]}</small></span></button>`).join('')}</div>`};
+const criarRap=()=>{const d=S.na;return `<div class="veu cri"><div class="jcr" role="dialog" aria-modal="true" aria-labelledby="cri-t"><header><div><h2 id="cri-t">Criar agente</h2><small>Diga o que ele faz. O resto já vem preenchido.</small></div><button class="ib" data-a="cfecha" aria-label="Fechar">${ic('fechar')}</button></header>
+ <div class="esq"><div class="campo"><label for="na-tx">O que ele vai fazer?</label><textarea id="na-tx" data-na="tx" rows="3" placeholder="Ex.: responder às dúvidas dos clientes e me chamar quando for urgente">${esc(d.tx)}</textarea></div><div id="rap">${corpoRap()}</div></div><aside class="vp" aria-label="Prévia"><div id="prv">${previa()}</div><div id="vis" ${d.tx.trim()?'':'hidden'}>${visual()}</div></aside>
+ <footer>${d.tx.trim()?'<button class="bt gh" data-a="tudo">Ajustar tudo</button>':'<button class="bt gh" data-a="trz">Trazer agentes de outro app</button>'}<span></span><button class="bt" data-a="ccanc">Cancelar</button><button class="bt esc" data-a="cont" ${podeCriar()?'':'disabled'}>Criar ${d.tx.trim()?esc(d.n.trim())||'agente':'agente'}</button></footer></div></div>`};
 function criar(){
- const d=S.na,e=d.et,contas=S.contas.map(c=>['Suas contas',c,'Você']).concat([['Contas do time','Claude','De Fabi'],['Contas do time','ChatGPT','De Fabi']]);
+ const d=S.na,e=d.et;if(d.rap)return criarRap();
  const p1=()=>`<div class="lista" role="radiogroup" aria-label="Como começar"><button class="op1 ${d.tp?'':'on'}" role="radio" aria-checked="${!d.tp}" data-tp=""><span class="mk">${ic('mais')}</span><span><b>Novo agente</b><small>Do zero: você diz o que ele faz</small></span></button><p>Ou comece por um modelo</p>${Object.entries(TPL).map(([g,l])=>`<h3>${g}</h3>${Object.entries(l).map(([k,m])=>`<button class="op1 ${d.tp==k?'on':''}" role="radio" aria-checked="${d.tp==k}" data-tp="${k}"><span class="av ag"><span>${pixel(m[1])}</span></span><span><b>${k}</b><small>${m[0]}</small></span></button>`).join('')}`).join('')}</div>`;
- const p2=()=>`<h3>Quem pensa</h3>${d.ia?`<div class="campo"><span id="l-conta">Conta</span><div class="combo"><button class="cb" data-a="conta" aria-expanded="${!!d.cb}" aria-labelledby="l-conta">${lg(d.ia)}<span>${d.ia}, ${d.de||'sua conta'}</span>${ic('chevron-baixo')}</button>${d.cb?`<div class="pnl">${['Suas contas','Contas do time'].map(g=>contas.filter(c=>c[0]==g).length?`<h4>${g}</h4>${contas.filter(c=>c[0]==g).map(c=>`<button data-ct="${c[1]}" data-de="${c[2]=='Você'?'':'de Fabi'}">${lg(c[1])}<span><b>${c[1]}</b><small>${c[2]}</small></span>${d.ia==c[1]&&(d.de||'')==(c[2]=='Você'?'':'de Fabi')?ic('check'):''}</button>`).join('')}`:'').join('')}<hr><button data-a="addia">${ic('mais')}<span><b>Adicionar conta</b><small>Claude, ChatGPT, Gemini e outras, ou uma chave de API</small></span></button></div>`:''}</div></div><div class="dois">${sel('mo','Modelo',['Automático','Mais capaz','Equilibrado','Mais rápido'])}${sel('es','Esforço',['Automático','Baixo','Médio','Alto','Extra alto','Máximo'],d.mo=='Automático')}</div>`:`<div class="sem"><p>Dormindo até ter uma IA.</p><button class="bt esc" data-a="addia">Conectar uma IA</button></div>`}
+ const p2=()=>`<h3>Quem pensa</h3>${d.ia?`<div class="campo"><span id="l-conta">Conta</span>${contaIA()}</div><div class="dois">${sel('mo','Modelo',['Automático','Mais capaz','Equilibrado','Mais rápido'])}${sel('es','Esforço',['Automático','Baixo','Médio','Alto','Extra alto','Máximo'],d.mo=='Automático')}</div>`:`<div class="sem"><p>Dormindo até ter uma IA.</p><button class="bt esc" data-a="addia">Conectar uma IA</button></div>`}
   <div class="usa"><h3>Vai usar</h3><button class="bt gh" data-a="apps" aria-expanded="${!!d.ap}">${ic('mais')}Escolher apps</button></div>${d.ap?tgs(d.apps,'na'):d.apps.length?`<div class="usados">${d.apps.map(a=>`<span>${lg(a)}${a}</span>`).join('')}</div>`:'<small>Nada ainda.</small>'}`;
  const p3=()=>`<div class="campo"><label for="na-tx">O que faz</label><textarea id="na-tx" data-na="tx" rows="3" placeholder="O que eu vou fazer por você?">${esc(d.tx)}</textarea></div><div class="dois"><div class="campo"><label for="na-n">Nome</label><input id="na-n" data-na="n" maxlength="24" autocomplete="off" aria-describedby="na-aj" value="${esc(d.n)}"></div><div class="campo"><label for="na-f">Função</label><input id="na-f" data-na="f" maxlength="32" autocomplete="off" placeholder="Ex.: assistente pessoal" value="${esc(d.f)}"></div></div><div id="na-aj" aria-live="polite">${ajudaNome()}</div><div id="na-pa">${pareceCom()}</div>
   <details class="como"><summary>Como ${esc(d.n.trim())||'funciona'}${d.n.trim()?' funciona':''}${ic('chevron-baixo')}</summary><dl class="res"><dt>Pensa com</dt><dd>${d.ia||'Nenhuma IA ainda'}</dd><dt>Fala com</dt><dd>Todos no Demo</dd><dt>Limite mensal</dt><dd>US$ 50, padrão do espaço</dd></dl></details>`;
- return `<div class="veu cri"><div class="jcr" role="dialog" aria-modal="true" aria-labelledby="cri-t"><header><div><h2 id="cri-t">Criar agente</h2><small>Passo ${e} de 3 · ${['Como começar','IA e apps','Do seu jeito'][e-1]}</small></div><button class="ib" data-a="cfecha" aria-label="Fechar">${ic('fechar')}</button></header>
+ return `<div class="veu cri"><div class="jcr" role="dialog" aria-modal="true" aria-labelledby="cri-t"><header><div><h2 id="cri-t">Criar agente</h2><small>${d.modo?'Ajustar tudo':`Passo ${e} de 3`} · ${['Como começar','IA e apps','Do seu jeito'][e-1]}</small></div><button class="ib" data-a="cfecha" aria-label="Fechar">${ic('fechar')}</button></header>
  <div class="esq">${[p1,p2,p3][e-1]()}</div><aside class="vp" aria-label="Prévia"><div id="prv">${previa()}</div>${e==3?visual():''}</aside>
  <footer>${e==1?`<button class="bt gh" data-a="trz">Trazer agentes de outro app</button>`:''}<span></span><button class="bt" data-a="cvolta">${e==1?'Cancelar':'Voltar'}</button><button class="bt esc" data-a="cont" ${e==3&&!podeCriar()?'disabled':''}>${e<3?'Continuar':`Criar ${esc(d.n.trim())||'agente'}`}</button></footer></div></div>`}
 /* conectar uma IA: serve à criação e à conversa de um agente que já existe */
@@ -484,6 +504,8 @@ const inicio=k=>{const g=G[k],it=[
   [g.ia,g.ia?'Tenho uma IA para pensar':'Preciso de uma IA para pensar',g.ia?'Trocar':'Conectar','iaag',lg(g.ia||'?')],
   [g.apps.length,g.apps.length?`Uso ${g.apps.join(', ').replace(/, ([^,]*)$/,' e $1')}`:'Usar os apps do Demo',g.apps.length?'Mudar':'Escolher','apag',g.apps.length?'':'Os que você já conectou, como Gmail e Drive.'],
   [g.can.length,g.can.length?'Estou no #general':'Entrar no #general',g.can.length?'':'Entrar','entrag','']],ok=it.filter(x=>x[0]).length,prox=it.findIndex(x=>!x[0]);
+ const perg=`<div class="perg"><b>${g.ia?'Já podemos começar. Me pergunte:':'Com uma IA conectada, me pergunte:'}</b>${['O que você pode fazer por mim?','Por onde começamos?'].map(x=>`<button data-chip="${x}" ${g.ia?'':'disabled'}>${x}${ic('seta')}</button>`).join('')}</div>`;
+ if(g.rap)return `<div class="inic rap">${perg.replace('Já podemos começar. Me pergunte:','Primeiro pedido')}<div class="li"><div><small>Penso com ${g.ia}. ${g.apps.length?`Uso ${g.apps.join(', ').replace(/, ([^,]*)$/,' e $1')}.`:'Ainda não uso apps.'} ${g.apv=='nunca'?'Ajo sem pedir aprovação.':`Peço a sua aprovação ${g.apv}.`}${g.can.length?' Estou no #general.':''}</small></div><button class="bt gh" data-a="apag" aria-expanded="${!!g.esc}">Mudar apps</button>${g.can.length?'':'<button class="bt" data-a="entrag">Pôr no #general</button>'}</div>${g.esc?`<div class="esco">${tgs(g.apps,k)}</div>`:''}</div>`;
  return `<div class="inic"><header><b>${ok==3?'Tudo pronto':'Para começar'}</b><small>${ok} de 3</small></header><div class="bar3" aria-hidden="true">${it.map((x,i)=>`<i class="${i<ok?'on':''}"></i>`).join('')}</div>
  ${it.map((x,i)=>`<div class="li ${x[0]?'ok':''}"><span class="mrk">${x[0]?ic('check'):''}</span><div><b>${x[1]}</b>${i==1&&x[4]?`<small>${x[4]}</small>`:''}</div>${x[2]?`<button class="${x[0]?'lk':'bt '+(i==prox?'esc':'')}" data-a="${x[3]}">${x[2]}</button>`:''}</div>${i==1&&g.esc?`<div class="esco">${tgs(g.apps,k)}</div>`:''}`).join('')}
  <div class="li ok"><span class="mrk">${ic('check')}</span><div><label for="fala">Falo com</label> <span class="se mini"><select id="fala" data-fala2="${k}">${FALA.map(f=>`<option ${g.fala==f?'selected':''}>${f}</option>`).join('')}</select>${ic('chevron-baixo')}</span></div></div>
@@ -493,15 +515,15 @@ const naR=s=>{const y=$('.esq')?.scrollTop,f=$('#fx')?.scrollTop;R();if($('#fx')
 function dit(){const c=$('canvas[data-dit]');if(!c)return;const w=c.width=c.clientWidth,h=c.height=c.clientHeight,x=c.getContext('2d'),p=4;x.fillStyle=c.dataset.dit;x.globalAlpha=.05;x.fillRect(0,0,w,h);x.globalAlpha=.13;
  for(let j=0;j*p<h;j++)for(let i=0;i*p<w;i++){const luz=Math.hypot((i*p-w/2)/w,(j*p-h*.55)/h)*1.5;if((BAYER[j%4*4+i%4]+.5)/16<(1-j*p/h)*Math.min(1,luz)*1.15)x.fillRect(i*p,j*p,p,p)}}
 const pinta=(tp)=>{$('#prv').innerHTML=previa(tp);dit()};
-function criaAgente(){const d=S.na;if(!podeCriar())return;const k='ag'+Date.now(),n=esc(d.n.trim()),f=esc(d.f.trim()),tx=esc(d.tx.trim());
- G[k]={n,f:f||'Agente',ag:1,fav:1,st:d.ia?'ok':'',cor:d.cor,olho:d.olho,ia:d.ia,apps:d.apps,can:[],fala:FALA[0]};
- C[k]=[{d:'Hoje'},{q:k,h:'agora',t:`Oi, Johnson. Eu sou ${n}. ${TP[d.tp]?.[2]==d.tx?tx:`Anotei o que você pediu: “${tx}”.`} Para começar, me ajude com umas coisas rápidas:`,ini:k}];
+function criaAgente(){const d=S.na;if(!podeCriar())return;d.n=d.n.trim();const k='ag'+Date.now(),n=esc(d.n.trim()),f=esc(d.f.trim()),tx=esc(d.tx.trim());
+ G[k]={n,f:f||'Agente',ag:1,fav:1,st:d.ia?'ok':'',cor:d.cor,olho:d.olho,ia:d.ia,apps:d.apps,rap:d.rap,apv:d.apv,can:[],fala:FALA[0]};
+ C[k]=[{d:'Hoje'},{q:k,h:'agora',t:`Oi, Johnson. Eu sou ${n}. ${TP[d.tp]?.[2]==d.tx?tx:`Anotei o que você pediu: “${tx}”.`} ${d.rap?'Já posso começar.':'Para começar, me ajude com umas coisas rápidas:'}`,ini:k}];
  S.na=null;S.cri=0;S.scr=k;R(1);$('#msg').focus()}
 function cliqueCriar(D,alvo){ // devolve true quando o clique era da criação
  const d=S.na,i=S.ia,g=G[S.scr];
  if(d?.cb&&!alvo?.closest('.combo')){d.cb=0;if(!D.a&&!D.tp)return naR(),1}
- if(D.a=='novo'){S.na=S.na||novoAg();S.cri=1;S.lado=0;S.ag=null;R();$('.op1.on,.esq input,.esq textarea,.esq button')?.focus();return 1}
- if(D.chip?.startsWith('Revisar ')){S.na={...novoAg(D.chip.slice(8)),et:3};S.cri=1;R();$('#na-n').focus();return 1}
+ if(D.a=='novo'){if(S.na&&S.na.modo!=TW.cr)S.na=null;S.na=S.na||{...(TW.cr?rapido():novoAg()),modo:TW.cr};S.cri=1;S.lado=0;S.ag=null;R();$('.op1.on,#na-tx,.esq input,.esq textarea,.esq button')?.focus();return 1}
+ if(D.chip?.startsWith('Revisar ')){const x=D.chip.slice(8);S.na=TW.cr?{...rapido(x),modo:1}:{...novoAg(x),et:3,modo:0};S.cri=1;R();$('#na-n').focus();return 1}
  if(S.ia){
   if(D.a=='iafecha'){S.ia=null;naR('[data-a=conta],[data-a=addia],[data-a=iaag]');return 1}
   if(D.iab){i.ab=D.iab;naR(`[data-iab=${D.iab}]`);return 1}
@@ -512,20 +534,25 @@ function cliqueCriar(D,alvo){ // devolve true quando o clique era da criação
   return 0}
  if(S.cri){
   if(D.a=='cfecha'){S.cri=0;R(1);return 1}
+  if(D.a=='ccanc'){S.na=null;S.cri=0;R(1);return 1}
+  if(D.pr){S.na={...rapido(D.pr),modo:1};naR('[data-a=cont]');return 1}
+  if(D.a=='nome1'){d.mao.n=1;d.n=sorteia(['Sol','Lia','Gael','Noa','Ravi','Maia','Caio','Luna','Zoe'].filter(n=>n!=d.n&&nomeLivre(n)==n));naR('[data-a=nome1]');return 1}
+  if(D.a=='tudo'){Object.assign(d,{rap:0,et:2,cb:0,ap:0,look:0});R();$('.esq button').focus();return 1}
+  if(D.a=='cvolta'&&d.modo&&d.et==2){d.rap=1;d.cb=d.look=0;naR('#na-tx');return 1}
   if(D.a=='cvolta'){if(d.et==1){S.na=null;S.cri=0;R(1)}else{d.et--;d.cb=d.look=0;naR('[data-a=cont]')}return 1}
-  if(D.a=='cont'){if(d.et==3)criaAgente();else{d.et++;R();$(d.et==3?'#na-tx':'.esq button').focus()}return 1}
+  if(D.a=='cont'){if(d.rap||d.et==3)criaAgente();else{d.et++;R();$(d.et==3?'#na-tx':'.esq button').focus()}return 1}
   if(D.tp!==undefined){const m=novoAg(D.tp);Object.assign(d,{tp:D.tp,tx:m.tx,n:m.n,f:m.f,cor:m.cor});naR(D.usa?'#na-n':`[data-tp="${D.tp}"]`);return 1}
   if(D.a=='conta'){d.cb=!d.cb;naR('[data-a=conta]');return 1}
   if(D.ct){Object.assign(d,{ia:D.ct,de:D.de,cb:0});naR('[data-a=conta]');return 1}
   if(D.a=='addia'){d.cb=0;S.ia={p:'Claude',ab:'plano'};naR('[data-a=entra]');return 1}
   if(D.a=='apps'){d.ap=!d.ap;naR('[data-a=apps]');return 1}
   if(D.a=='look'){d.look=!d.look;naR('[data-a=look]');return 1}
-  if(D.a=='sorte'){d.cor=sorteia(CORES.filter(c=>c!=d.cor));d.olho=sorteia(OLHOS);naR('[data-a=sorte]');return 1}
-  if(D.nac){d.cor=D.nac;naR(`[data-nac="${D.nac}"]`);return 1}
+  if(D.a=='sorte'){if(d.mao)d.mao.cor=1;d.cor=sorteia(CORES.filter(c=>c!=d.cor));d.olho=sorteia(OLHOS);naR('[data-a=sorte]');return 1}
+  if(D.nac){if(d.mao)d.mao.cor=1;d.cor=D.nac;naR(`[data-nac="${D.nac}"]`);return 1}
   if(D.nao){d.olho=D.nao;naR(`[data-nao="${D.nao}"]`);return 1}
   if(D.nome){d.n=D.nome;naR('#na-n');return 1}
   if(D.a=='nomes'){const l=['Sol','Lia','Gael','Noa','Ravi','Maia','Caio','Luna','Davi','Zoe'].filter(n=>!S.nomes.includes(n));S.nomes=l.sort(()=>Math.random()-.5).slice(0,3);naR('[data-a=nomes]');return 1}}
- if(D.app){const l=D.alvo=='na'?d.apps:G[D.alvo].apps,x=l.indexOf(D.app);x<0?l.push(D.app):l.splice(x,1);naR(`[data-app="${D.app}"]`);return 1}
+ if(D.app){if(D.alvo=='na'&&d.mao)d.mao.apps=1;const l=D.alvo=='na'?d.apps:G[D.alvo].apps,x=l.indexOf(D.app);x<0?l.push(D.app):l.splice(x,1);naR(`[data-app="${D.app}"]`);return 1}
  if(D.a=='iaag'){S.ia={p:g.ia||'Claude',ab:'plano',k:S.scr};naR('[data-a=entra]');return 1}
  if(D.a=='apag'){g.esc=!g.esc;naR('[data-a=apag]');return 1}
  if(D.a=='entrag'){g.can=['general'];C.general.push({s:`Você adicionou ${g.n} ao canal`});naR('#msg');return 1}
@@ -550,8 +577,8 @@ function pixels(){const c=$('canvas[data-px]'),w=c.width=c.clientWidth,h=c.heigh
  for(let j=0;j*p<h;j++)for(let i=0;i*p<w;i++){const a=Math.abs(Math.sin(i*127.1+j*311.7)*43758.5)%1,f=Math.max(0,i*p/w-.45)*(1-j*p/h);if(a<f){x.fillStyle=`rgba(27,28,34,${.02+f*.09})`;x.fillRect(i*p,j*p,p-1,p-1)}}}
 const PAINEL={lado:1,min:1,det:1};
 // [chave, nome, opção anterior, opção nova, outras em teste]; a nova é o padrão
-const TWEAKS=[['ap','Pedido de aprovação','Branco','Laranja claro'],['bl','Blocos e cartões','Sem contorno','Com contorno'],['is','Desenho dos ícones','Detalhado','Simples'],['ic','Ícones','Só linha','Ativo sólido','Sólidos','Preenchidos'],['cz','Cinza dos ícones','Escuro','Claro'],['mn','Item ativo do menu','Neutro','Laranja'],['cp','Campos de texto','Cinza','Branco'],['dk','Pedido na conversa','No meio','Preso embaixo'],['px','Agentes','Lisos','Pixelados']];
-const SOLTOS=['px','dk','is','cz']; // não fazem parte da troca de versão
+const TWEAKS=[['ap','Pedido de aprovação','Branco','Laranja claro'],['bl','Blocos e cartões','Sem contorno','Com contorno'],['is','Desenho dos ícones','Detalhado','Simples'],['ic','Ícones','Só linha','Ativo sólido','Sólidos','Preenchidos'],['cz','Cinza dos ícones','Escuro','Claro'],['mn','Item ativo do menu','Neutro','Laranja'],['cp','Campos de texto','Cinza','Branco'],['dk','Pedido na conversa','No meio','Preso embaixo'],['cr','Criar agente','3 passos','Rápido'],['px','Agentes','Lisos','Pixelados']];
+const SOLTOS=['cr','px','dk','is','cz']; // não fazem parte da troca de versão
 const TW=Object.fromEntries(TWEAKS.map(t=>[t[0],1]));let twAb=0;
 try{Object.assign(TW,JSON.parse(localStorage.tweaks||'{}'))}catch{}if(TW.v!=2){TW.ic=TW.is=TW.cz=1;TW.v=2} // escolha dos ícones feita em 26/12: refaz o que ficou salvo dos testes
 function tweaks(){
@@ -612,12 +639,15 @@ addEventListener('input',e=>{const el=e.target,k=el.dataset?.na;
  if(el.dataset?.iaq!==undefined){S.ia.q=el.value;$('#ial').innerHTML=listaIA();return}
  if(el.dataset?.fala2){G[el.dataset.fala2].fala=el.value;return}
  if(!k||!S.na)return;S.na[k]=el.value;if(k=='mo'){if(el.value=='Automático')S.na.es='Automático';return naR('#na-mo')}if(k=='es')return;
+ const d=S.na;if(k=='apv')return;
+ if(d.rap){if(k=='n'){d.mao.n=1;$('#na-aj').innerHTML=linhaNome()}else{deduz(d);$('#rap').innerHTML=corpoRap();$('#vis').hidden=!d.tx.trim();$('.jcr>footer .gh').outerHTML=d.tx.trim()?'<button class="bt gh" data-a="tudo">Ajustar tudo</button>':'<button class="bt gh" data-a="trz">Trazer agentes de outro app</button>'}
+  pinta();const b=$('[data-a=cont]');b.disabled=!podeCriar();b.textContent='Criar '+(d.tx.trim()&&d.n.trim()||'agente');return}
  pinta();$('#na-aj').innerHTML=ajudaNome();$('#na-pa').innerHTML=pareceCom();const c=$('[data-a=cont]');c.disabled=!podeCriar();c.textContent='Criar '+(S.na.n.trim()||'agente')});
 /* passar o mouse por um modelo mostra a prévia dele; sair volta para o escolhido */
 addEventListener('mouseover',e=>{if(!S.cri||S.na.et!=1)return;const o=e.target.closest?.('.op1'),tp=o?o.dataset.tp:undefined;if(tp!==S.na.vi){S.na.vi=tp;pinta(tp)}});
 addEventListener('keydown',e=>{if(!S.cri&&!S.ia)return;
  if(e.key=='Escape'){e.stopImmediatePropagation();const i=S.ia,d=S.na;if(i?.cb)i.cb=0;else if(i)S.ia=null;else if(d.cb)d.cb=0;else if(d.look)d.look=0;else S.cri=0;return naR('[data-a=prov],[data-a=conta],[data-a=addia],[data-a=look],[data-a=novo]')}
- if(e.key=='Enter'&&e.target.matches('.esq input')){e.preventDefault();$('[data-a=cont]').click()}});
+ if(e.key=='Enter'&&!e.shiftKey&&!e.isComposing&&(e.target.matches('.esq input')||S.na?.rap&&e.target.id=='na-tx')){e.preventDefault();$('[data-a=cont]').click()}});
 addEventListener('submit',e=>{e.preventDefault();const i=e.target.querySelector('input'),t=i.value.trim();if(!t)return i.focus();if(e.target.dataset.f=='aj')return decide(e.target.dataset.p,'aj',esc(t));const k=e.target.dataset.f=='home'?'lodi':S.scr;C[k].push({q:'eu',h:'agora',t:esc(t)});S.scr=k;R(1);$('#msg').focus()});
 addEventListener('keydown',e=>{if(e.key=='Escape'&&(S.ag||S.app||S.mais||S.lado)){S.ag=S.app=null;S.mais=S.lado=0;R()}});
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(pixels,150)});

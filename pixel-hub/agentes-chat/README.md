@@ -36,6 +36,14 @@ Estrutura do original (vídeo de 26/12): janela de 3 passos com a prévia ao lad
 - **Prévia:** fundo pixelado na cor do agente, sem cenário nem acessórios.
 - **Exemplo ou proposta:** falas dos modelos (menos Atlas, Nina e Mila), nomes genéricos na lista de modelos de IA, conteúdo de "Como funciona", "Aparência" e "Escolher apps", que não aparecem abertos no vídeo. Fechar guarda o rascunho; Cancelar descarta.
 
+### Versão rápida (tweak "Criar agente", padrão)
+Proposta de UX, validar com o dev. Meta: até 1 minuto entre abrir a janela e o primeiro pedido.
+- **Uma pergunta só:** o que ele vai fazer. Nome, função, IA, apps e aprovação chegam preenchidos e se ajustam ali mesmo; o que a pessoa muda na mão não é trocado depois.
+- **Ou um pronto:** cada modelo mostra a tarefa, não o nome próprio. Áreas de negócio antes das técnicas.
+- **Sem espera:** usa a conta de IA do time quando a pessoa não tem a sua. Enter cria.
+- **Conversa:** primeiro pedido no topo; apps e canal viram ajuste, não lista de tarefas.
+- "Ajustar tudo" abre os passos do original com o que já foi preenchido.
+
 ## Versões (tweaks)
 O botão escuro no canto inferior direito abre os tweaks, só do protótipo. Padrão: "Hub mais sério" (mesma linguagem do Hub, um pouco mais séria, 26/12). "Anterior" volta à versão minimalista sem contornos. Cada item também liga e desliga sozinho: pedido de aprovação, pedido na conversa (preso embaixo ou no meio), desenho dos ícones (simples ou detalhado), acabamento dos ícones (ativo sólido, só linha, sólidos ou preenchidos; o sólido usa sempre o desenho simples), cinza dos ícones (claro, com o ícone mais claro que o rótulo, ou escuro), blocos, ícones, item ativo do menu, campos, agentes pixelados ou lisos, e o nome no topo.
 Mudança visual nova que tenha alternativa entra como tweak: classe `t-…` no CSS e uma linha em `TWEAKS`.
