@@ -14,7 +14,7 @@
 - **Espaço:** múltiplos de 4; 48 entre seções, 12 entre título e conteúdo.
 - **Raios:** 16 folha e cartão, 10 controles.
 - **Cor:** laranja `#C9420C` preenchido só no botão da decisão; pedido pendente é ponto laranja e texto. Outras ações principais em `#1B1C22`. Blocos sem contorno: espaço e linha fina separam.
-- **Identificação:** agente é quadrado com o símbolo da função; pessoa é círculo.
+- **Identificação:** agente é o Pixel do Hub (antena, cabeça e olhos) na cor dele, com a retícula pixelada e sem acessórios; pessoa é círculo. Cor e olhos se ajustam em Configurar.
 - **Conversa:** agente escreve direto na página; pessoa fala em balão cinza. "Agente" aparece no cabeçalho e na primeira mensagem de cada agente no canal.
 - **Painéis:** menu fora da folha, em cinza quase branco; lista e conversa na mesma folha branca. Menu recolhe para ícones, lista para faixa de avatares, Detalhes começa fechado. O navegador lembra a escolha.
 - **Início:** Aguardando você, Pedir a um agente, Continue de onde parou, Trabalhando agora.

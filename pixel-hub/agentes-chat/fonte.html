@@ -76,15 +76,16 @@ body.min .cx{left:56px;top:280px}
 .grp{display:flex;align-items:center;padding:16px 0 4px 8px;font-size:12px;color:var(--cinza);min-height:44px}.grp>span{flex:1}
 .mais{width:32px;height:32px;border-radius:10px;background:var(--sobe);display:grid;place-items:center;flex:none}.mais svg{width:16px;height:16px}
 
-/* pessoa é círculo; agente é quadrado com o símbolo da função */
+/* pessoa é círculo; agente é o Pixel, solto, na cor dele */
 .av{position:relative;width:32px;height:32px;flex:none;display:grid;place-items:center;font-size:12px;font-weight:500}
 .av>span{width:100%;height:100%;display:grid;place-items:center;border-radius:50%;background:var(--fundo);color:var(--medio)}
-.av.ag>span{border-radius:10px;background:color-mix(in srgb,var(--c) 11%,#fff);color:var(--c)}
+.av.ag>span{background:none;border-radius:0}.av.ag svg{width:100%;height:100%}
 .it.on .av:not(.ag)>span,.it:hover .av:not(.ag)>span{background:#fff}
 .av svg{width:56%;height:56%}
 .av i{position:absolute;right:-2px;bottom:-2px;width:10px;height:10px;border-radius:50%;border:2px solid #fff;background:var(--ok)}
+.av.ag i{right:-5px;bottom:-5px}
 .av i.ped{background:var(--acao)}
-.av.g{width:56px;height:56px;font-size:16px}.av.g>span{border-radius:16px}
+.av.g{width:56px;height:56px;font-size:16px}
 .selo{font-size:12px;line-height:16px;font-weight:400;color:var(--cinza);white-space:nowrap}
 .pt{display:inline-flex;align-items:center;gap:6px}.pt::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c,var(--acao))}
 
@@ -159,7 +160,7 @@ button.lin:hover b{color:var(--azul)}
 .quad .nd{padding:4px 8px;color:var(--cinza)}
 .tk{background:#fff;border-radius:10px;padding:12px;box-shadow:0 0 0 1px rgba(27,28,34,.06),0 1px 2px rgba(27,28,34,.05);display:grid;gap:12px}
 .tk h3{line-height:1.4}.tk>div{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--cinza)}.tk>div span:last-child{margin-left:auto}
-.tk .av{width:24px;height:24px;font-size:10px}.tk .av.ag>span{border-radius:7px}.tk.ok h3{color:var(--cinza)}
+.tk .av{width:24px;height:24px;font-size:10px}.tk.ok h3{color:var(--cinza)}
 .scroll{overflow-x:auto}table{width:100%;border-collapse:collapse}th{text-align:left;font-weight:400;font-size:12px;color:var(--cinza)}th,td{padding:12px 16px 12px 0;border-bottom:1px solid var(--linha);white-space:nowrap;color:var(--medio)}
 td>div{display:flex;gap:12px;align-items:center;color:var(--tinta)}
 .org{display:grid;justify-items:center;padding:16px 0}.org .no{display:flex;gap:12px;align-items:center;border-radius:16px;padding:12px 16px;background:var(--fundo);min-width:220px}.org .v{height:24px;border-left:1px solid #C9CCD4}
@@ -174,7 +175,7 @@ td>div{display:flex;gap:12px;align-items:center;color:var(--tinta)}
 .apps{display:grid;grid-template-columns:160px 1fr;gap:24px;margin-top:20px}.apps nav{display:grid;gap:2px;align-content:start}.apps nav .it.on{background:var(--fundo)}.apps nav .it:hover{background:var(--fundo)}
 .gr2{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;align-content:start}
 .ap{display:flex;gap:12px;align-items:center;padding:10px 0}.ap>span{width:36px;height:36px;border-radius:10px;background:var(--fundo);display:grid;place-items:center;font-weight:500;color:var(--medio);flex:none}.ap small,.ap b{display:block}.ap small{font-size:12px}
-.cor{display:flex;gap:8px;flex-wrap:wrap}.cor button{width:40px;height:40px;border-radius:10px;background:var(--c);display:grid;place-items:center}.cor button.on{box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--tinta)}.cor .sb{background:var(--fundo);color:var(--medio)}
+.cor{display:flex;gap:8px;flex-wrap:wrap}.cor button{width:40px;height:40px;border-radius:10px;background:var(--c);display:grid;place-items:center}.cor button.on{box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--tinta)}.cor .sb svg{width:24px;height:28px}.cor .sb{background:var(--fundo);color:var(--medio)}
 .bl2{padding-bottom:32px;display:grid;gap:12px}
 .ops{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.ops button{border-radius:10px;padding:12px;background:var(--fundo);align-self:stretch}.ops b{display:block}.ops small{font-size:12px;display:block}.ops .on{box-shadow:inset 0 0 0 1.5px var(--tinta);background:#fff}
 .prog{height:4px;background:var(--fundo);border-radius:2px}
@@ -208,11 +209,11 @@ let uid=0; // máscara com id próprio: se a primeira cópia estiver escondida, 
 const ic=n=>{const u='x'+(++uid)+'-';return `<svg viewBox="0 0 24 24" aria-hidden="true">${IC[n].replace(/m-(?=[\w-]+["')])/g,u)}</svg>`};
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const $=s=>document.querySelector(s);
-const S={scr:'home',det:0,mais:0,lado:0,app:null,ag:null,agAba:'Visão geral',eq:'Lista',pes:0,apr:null,cat:'Destaques',cor:'#1F4FCC',sim:'calendario',fala:'Todos no espaço'};
+const S={scr:'home',det:0,mais:0,lado:0,app:null,ag:null,agAba:'Visão geral',eq:'Lista',pes:0,apr:null,cat:'Destaques',cor:'#1F4FCC',olho:'Retos',fala:'Todos no espaço'};
 
 // Conteúdo como aparece no Demo gravado em 26/12; o que é ilustrativo está marcado como exemplo na tela.
 const G={
- lodi:{n:'Lodi',f:'Seu braço direito',ag:1,cor:'#3D404A',sim:'area-orquestrador',st:'ok'},
+ lodi:{n:'Lodi',f:'Seu braço direito',ag:1,cor:'#4A4D5A',st:'ok'},
  victor:{n:'Victor Barreto',i:'VB',f:'Offline'},
  clara:{n:'Clara',f:'O seu dia',ag:1,st:'ok'},
  fabi:{n:'Fabi Furtado',i:'FF',f:'Offline'},
@@ -227,8 +228,15 @@ const RAIL=[['buscar','Buscar','busca'],0,['inicio','Início','home'],['conversa
 const MAIS=[['documento','Wiki'],['calendario','Calendário'],['skill','Skills'],['grafico','Painéis'],['repositorio','Código'],['relogio','Gerenciador de tarefas']];
 
 const cor=k=>k=='clara'?S.cor:G[k].cor,ped=()=>S.apr===null;
+/* O Pixel do Hub (antena, cabeça e olhos, 40 x 46) com a retícula pixelada: claro em cima, escuro embaixo.
+   Blocos maiores nos tamanhos pequenos, para a textura não virar ruído. */
+const BAYER=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+const blocos=c=>{let a='',b='';for(let y=0;y*c<34;y++)for(let x=0;x*c<40;x++){const t=(BAYER[y%4*4+x%4]+.5)/16,v=(y+.5)*c/34,q=`M${x*c} ${12+y*c}h${c}v${c}h-${c}z`;if(t<.95-v*2)a+=q;else if(t<v*2-1.05)b+=q}return[a,b]};
+const RET={p:blocos(5),g:blocos(2.5)};
+const OLHO={Retos:[10.5,21.5,6,13,3],Pontos:[10.5,25,6,6,3],Largos:[8.5,24,10,8,3]};
+const pixel=(cor,g,olho)=>{const id='px'+(++uid),[a,b]=RET[g?'g':'p'],[x,y,w,t,q]=OLHO[olho||'Retos'];return `<svg viewBox="0 0 40 46" aria-hidden="true" style="color:${cor}"><clipPath id="${id}"><rect y="12" width="40" height="34" rx="12"/></clipPath><rect x="15" width="10" height="10" rx="3" fill="currentColor"/><g clip-path="url(#${id})"><rect y="12" width="40" height="34" fill="currentColor"/><path d="${a}" fill="#fff" fill-opacity=".2"/><path d="${b}" fill="#000" fill-opacity=".2"/></g><rect x="${x}" y="${y}" width="${w}" height="${t}" rx="${q}" fill="#fff"/><rect x="${40-x-w}" y="${y}" width="${w}" height="${t}" rx="${q}" fill="#fff"/></svg>`};
 // st: ponto de status. Offline não leva ponto; só o que muda o que a pessoa faz
-const av=(k,c='',st=1)=>{const g=G[k],s=k=='clara'&&ped()?'ped':g.st;return `<span class="av ${g.ag?'ag':''} ${c}" ${g.ag?`style="--c:${cor(k)}"`:''}><span>${g.ag?ic(k=='clara'?S.sim:g.sim):g.i}</span>${st&&s?`<i class="${s}"></i>`:''}</span>`};
+const av=(k,c='',st=1)=>{const g=G[k],s=k=='clara'&&ped()?'ped':g.st;return `<span class="av ${g.ag?'ag':''} ${c}" ><span>${g.ag?pixel(cor(k),c=='g',k=='clara'&&S.olho):g.i}</span>${st&&s?`<i class="${s}"></i>`:''}</span>`};
 const selo=k=>G[k].ag?'<span class="selo">Agente</span>':'';
 const vz=(i,t,p,b='')=>`<div class="vz">${ic(i)}<h2>${t}</h2><small>${p}</small>${b?`<div class="bts">${b}</div>`:''}</div>`;
 const pop=(rot,corpo,itens,c='')=>`<details class="pop ${c}"><summary class="${c=='sobe'?'it':'ib'}" aria-label="${rot}">${corpo}</summary><div>${itens.map(x=>`<button class="it" data-a="${x[1]}">${x[0]}</button>`).join('')}</div></details>`;
@@ -300,7 +308,7 @@ function perfil(){
  const a=S.agAba,l=(r,v)=>`<div class="lin"><div style="color:var(--cinza)">${r}</div>${v}</div>`;
  const corpo=a=='Visão geral'?`<section class="bl2"><h2>O que a Clara faz</h2><p>Você cuida do dia de quem te pediu: toda manhã, junta os e-mails que pedem resposta, as reuniões e as tarefas de hoje num resumo curto.</p></section><section class="bl2" style="gap:0"><h2>Com quem trabalha</h2>${l('Dona','Fabi Furtado')}${l('Quem pode conversar',S.fala)}${l('Quem pode editar','Só quem cuida dela')}${l('Canais','#general, #o-seu-dia')}</section>`
  :a=='Instruções'?`<section class="bl2"><h2>Como a Clara trabalha</h2><p>Você cuida do dia de quem te pediu: toda manhã, junta os e-mails que pedem resposta, as reuniões e as tarefas de hoje num resumo curto.</p></section>`
- :a=='Ajustes'?`<section class="bl2"><h2>Identidade</h2><small>Cor</small><div class="cor">${['#15161C','#1F4FCC','#5B3FC4','#A3275F','#8A5A00','#0F7A50','#0B6B78'].map((c,i)=>`<button data-cor="${c}" style="--c:${c}" class="${S.cor==c?'on':''}" aria-label="Cor ${i+1}" aria-pressed="${S.cor==c}"></button>`).join('')}</div><small>Símbolo</small><div class="cor">${[['calendario','Agenda'],['email','E-mail'],['grafico','Dados'],['documento','Documentos'],['area-vendas','Vendas'],['area-atendimento','Atendimento'],['area-financeiro','Finanças']].map(x=>`<button class="sb ${S.sim==x[0]?'on':''}" data-sim="${x[0]}" aria-label="${x[1]}" title="${x[1]}" aria-pressed="${S.sim==x[0]}">${ic(x[0])}</button>`).join('')}</div></section>
+ :a=='Ajustes'?`<section class="bl2"><h2>Identidade</h2><small>Cor</small><div class="cor">${['#15161C','#1F4FCC','#5B3FC4','#A3275F','#8A5A00','#0F7A50','#0B6B78'].map((c,i)=>`<button data-cor="${c}" style="--c:${c}" class="${S.cor==c?'on':''}" aria-label="Cor ${i+1}" aria-pressed="${S.cor==c}"></button>`).join('')}</div><small>Olhos</small><div class="cor">${Object.keys(OLHO).map(o=>`<button class="sb ${S.olho==o?'on':''}" data-olho="${o}" aria-label="${o}" title="${o}" aria-pressed="${S.olho==o}">${pixel(S.cor,0,o)}</button>`).join('')}</div></section>
  <section class="bl2"><h2>Orçamento</h2><p><b>0%</b> <small>do orçamento padrão do espaço usado em dezembro</small></p><div class="prog"></div><small>Limite mensal: padrão do espaço, US$ 50</small></section>
  <section class="bl2"><h2>Quem pode conversar com a Clara</h2><div class="ops">${[['Todos no espaço','Qualquer pessoa pode chamar a Clara.'],['Algumas pessoas','Escolha pessoas ou cargos.'],['Só a dona','Só Fabi Furtado conversa com ela.']].map(o=>`<button data-fala="${o[0]}" class="${S.fala==o[0]?'on':''}"><b>${o[0]}</b><small>${o[1]}</small></button>`).join('')}</div></section>`
  :vz(...VZ[a]);
@@ -337,7 +345,7 @@ addEventListener('click',e=>{
  if(D.eq){S.eq=D.eq;return R()}if(D.pes){S.pes=+D.pes;return R()}
  if(D.cat){S.cat=D.cat;return R()}if(D.ab){S.agAba=D.ab;return R()}
  const g=$('.gav'),y=g?g.scrollTop:0;
- if(D.cor||D.sim||D.fala){if(D.cor)S.cor=D.cor;if(D.sim)S.sim=D.sim;if(D.fala)S.fala=D.fala;R();$('.gav').scrollTop=y;return}
+ if(D.cor||D.olho||D.fala){if(D.cor)S.cor=D.cor;if(D.olho)S.olho=D.olho;if(D.fala)S.fala=D.fala;R();$('.gav').scrollTop=y;return}
  if(D.chip){C.lodi.push({q:'eu',h:'agora',t:D.chip});return R(1)}
  const f={lado:()=>innerWidth>900?S.rec=!S.rec:S.lado=!S.lado,min:()=>S.min=!S.min,det:()=>S.det=!S.det,perfil:()=>{S.ag=1;S.agAba='Visão geral'},fecha:()=>S.ag=S.app=null,sim:()=>S.apr=1,nao:()=>S.apr=0,desf:()=>S.apr=null,ver:()=>$('#pedido').scrollIntoView({block:'center'})}[D.a];
  if(f){f();if(D.a!='ver')R(1);if(PAINEL[D.a]){try{localStorage.paineis=JSON.stringify({rec:S.rec,min:S.min,det:S.det})}catch{}
