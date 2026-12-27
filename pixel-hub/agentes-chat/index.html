@@ -163,7 +163,7 @@ body:has(.cv,.cri) #tst{bottom:auto;top:88px}#tst button{min-height:40px;padding
 .tela{border-radius:16px;overflow:hidden;margin-top:4px;box-shadow:0 0 0 1px var(--lcx)}.vis{position:relative;aspect-ratio:16/10}.tela>p{padding:10px 12px 0;font-size:12px;color:var(--cinza)}
 .dck{position:absolute;left:50%;bottom:8px;translate:-50% 0;display:flex;align-items:center;gap:8px;padding:4px 10px;border-radius:9px;background:rgba(255,255,255,.92);color:var(--medio);box-shadow:0 1px 3px rgba(28,28,26,.12)}.dck svg{width:14px;height:14px}.dck .av{width:14px;height:14px}
 .jan2{position:absolute;inset:14px 16px 42px;border-radius:10px;background:#fff;box-shadow:0 6px 18px -8px rgba(28,28,26,.35);padding:10px 12px;font-size:12px;line-height:16px;overflow:hidden}.jan2 b,.jan2 .trb{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.jan2 .trb{color:var(--cinza)}.lz{display:block;height:4px;border-radius:2px;background:var(--sobe);margin-top:8px}.lz+.lz{width:82%}.lz+.lz+.lz{width:56%}
-.tbt{display:grid;grid-template-columns:1fr 1fr;margin-top:10px;border-top:1px solid var(--linha)}.vis+.tbt{margin-top:0}.tbt button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;font-weight:500;color:var(--medio)}.tbt button+button{border-left:1px solid var(--linha)}.tbt button:hover{background:var(--fundo);color:var(--tinta)}.tbt svg{width:16px;height:16px}
+.tbt{display:grid;grid-template-columns:1fr 1fr;margin-top:10px;border-top:1px solid var(--linha)}.vis+.tbt{margin-top:0}.rot{display:flex;align-items:center;gap:12px;min-height:56px}.rot>div{flex:1}.rot b,.rot small{display:block}.chv{width:44px;height:26px;border-radius:13px;background:#8E8A87;padding:3px;flex:none}.chv i{display:block;width:20px;height:20px;border-radius:50%;background:#fff;transition:translate .15s ease-out}.chv[aria-checked=true]{background:var(--tinta)}.chv[aria-checked=true] i{translate:18px 0}.tbt button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;font-weight:500;color:var(--medio)}.tbt button+button{border-left:1px solid var(--linha)}.tbt button:hover{background:var(--fundo);color:var(--tinta)}.tbt svg{width:16px;height:16px}
 .ch .t small{display:block;font-size:12px;line-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ch .t h2{line-height:20px}
 .liga{position:relative;height:104px;border-radius:16px 16px 0 0;overflow:hidden;border-bottom:1px solid var(--linha)}.liga canvas{position:absolute;inset:0;width:100%;height:100%}.liga>div{position:relative;height:100%;display:flex;align-items:center;gap:12px;padding:8px 20px 0}.liga .av.ag{flex:none}.liga .pts{width:112px;height:4px;background:radial-gradient(circle,var(--ag) 0 2px,transparent 2.5px) 0 0/14px 4px}.liga .ial2{position:relative;width:48px;height:48px;border-radius:14px;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 1px var(--lcx),0 2px 6px -2px rgba(28,28,26,.16)}.liga .ial2>.mrk{position:absolute;right:-6px;top:-6px;background:var(--ok);box-shadow:0 0 0 2px #fff}
 
@@ -270,6 +270,10 @@ body:not(.t-px) .ret{display:none}
 .t-su .lado{background:none;border-radius:0;margin:0;padding-bottom:16px}.t-su .main{margin:0;border-radius:0;border-left:1px solid var(--linha)}.t-su .lado{border-right:0;border-left:1px solid var(--linha)}
 .t-su .lado .it:hover{background:#F3F1EF}.t-su .lado .it.on{background:#EEECEA}.t-su .cmp:focus-within{box-shadow:inset 0 0 0 1px #C4C0BC,0 2px 6px -2px rgba(28,28,26,.1)}
 .t-su .cmp{box-shadow:inset 0 0 0 1px var(--lcp),0 2px 4px -2px rgba(28,28,26,.1)}
+/* Conversa de ponta a ponta: acompanha os painéis abrindo e recolhendo. Só o texto corrido tem limite, para a linha não ficar longa demais */
+.t-lg .fx>*,.t-lg .cmp.co,.t-lg .doca{max-width:none}.t-lg .ms :is(.bl,.inic),.t-lg .ms.meu>div{max-width:720px}.t-lg .ms.meu .bl{max-width:none}
+/* na conversa cheia, o botão do protótipo vira uma aba na margem, para não cobrir o Enviar */
+@media(min-width:901px){body.t-lg:has(.cv) #tw{right:0;bottom:calc(50% - 24px)}body.t-lg:has(.cv) #tw>button{width:22px;height:48px;border-radius:10px 0 0 10px;margin-right:0}body.t-lg:has(.cv) #tw>button svg{width:14px;height:14px}body.t-lg:has(.cv) #tw>div{max-height:calc(50dvh - 60px);margin-right:16px}}
 /* Campo completo: parado mostra uma linha e as ferramentas; ativo abre espaço e a barra de formatação */
 .cmp.ed{display:block;position:relative;padding:0;background:#fff}
 .edt{outline:0;font-size:16px;line-height:24px;padding:12px 16px 4px;min-height:40px;max-height:min(45dvh,440px);overflow-y:auto;overflow-wrap:anywhere;cursor:text}.fio .edt{font-size:14px;line-height:21px}
@@ -361,7 +365,7 @@ const S={fec:{},scr:'home',det:0,mais:0,lado:0,app:null,ag:null,agAba:'Visão ge
 
 // Conteúdo como aparece no Demo gravado em 26/12; o que é ilustrativo está listado no README.
 const G={
- lodi:{n:'Lodi',f:'Seu braço direito',ag:1,cor:'#4A4D5A',st:'ok'},
+ lodi:{n:'Lodi',rot:[{n:'Sugestões',q:'A cada hora, desde 0h',on:1}],f:'Seu braço direito',ag:1,cor:'#4A4D5A',st:'ok'},
  victor:{n:'Victor Barreto',i:'VB',f:'Offline'},
  clara:{n:'Clara',ia:'Claude',f:'O seu dia',ag:1,st:'ok',cor:'#1F4FCC',olho:'Retos',fala:'Todos no espaço',dono:'Fabi Furtado',can:['general','o-seu-dia'],tx:'Você cuida do dia de quem te pediu: toda manhã, junta os e-mails que pedem resposta, as reuniões e as tarefas de hoje num resumo curto.'},
  fabi:{n:'Fabi Furtado',i:'FF',f:'Offline'},
@@ -483,7 +487,7 @@ function detalhe(k){
  const g=G[k],p=(x,s)=>`<div class="lin">${av(x)}<div><b>${G[x].n}</b>${s?`<small>${s}</small>`:''}</div></div>`;
  const cab=`<header><h2>Detalhes</h2><button class="ib vira" data-a="det" aria-label="Recolher detalhes" title="Recolher detalhes">${ic('painel-lateral')}</button></header>`;
  if(!g)return `<aside class="dt">${cab}<section><h3 style="margin:0">${TW.gr?'Pessoas':'Disponível'}</h3>${p('eu','Você')}${TW.gr?p('fabi','Dona do espaço, offline')+p('victor','Offline'):''}<h3>Agentes</h3>${AG().filter(x=>(G[x].can||[k]).includes(k)).map(x=>p(x,pedDe(x)?'Aguardando você':G[x].trab?'Trabalhando':'Disponível')).join('')}${TW.gr?'':`<h3>Offline</h3>${p('fabi','Dona do espaço')}${p('victor')}`}<button class="it" style="padding-left:0" data-a="convite"><span class="mais">${ic('mais')}</span>Adicionar</button></section></aside>`;
- return `<aside class="dt">${cab}<div class="capa"><canvas data-capa="${g.cor||'#8A8783'}"></canvas></div><section class="idt"><span class="mold">${av(k,'g')}</span><h2>${g.n}</h2><small>${g.f}</small>${g.ag?`<h3><button class="gb" data-a="comp" aria-expanded="${!S.semcomp}"><span>Computador</span>${ic('chevron-baixo')}</button></h3>${S.semcomp?'':computador(k)}`:''}</section></aside>`;
+ return `<aside class="dt">${cab}<div class="capa"><canvas data-capa="${g.cor||'#8A8783'}"></canvas></div><section class="idt"><span class="mold">${av(k,'g')}</span><h2>${g.n}</h2><small>${g.f}</small>${g.ag?`<h3><button class="gb" data-a="comp" aria-expanded="${!S.semcomp}"><span>Computador</span>${ic('chevron-baixo')}</button></h3>${S.semcomp?'':computador(k)}`:''}${g.rot?`<h3>Rotinas ${g.rot.length}</h3>${g.rot.map((r,i)=>`<div class="rot"><div><b>${r.n}</b><small>${r.q}</small></div><button class="chv" role="switch" data-rot="${i}" aria-checked="${!!r.on}" aria-label="${r.n}"><i></i></button></div>`).join('')}`:''}</section></aside>`;
 }
 
 const secao=(t,corpo,n=0,acao='',lista=0)=>`<section class="sec"><header><h2>${t}${n?` <span>${n}</span>`:''}</h2>${acao}</header>${lista?`<div class="cx2">${corpo}</div>`:corpo}</section>`;
@@ -664,8 +668,8 @@ function pixels(){const c=$('canvas[data-px]'),w=c.width=c.clientWidth,h=c.heigh
  for(let j=0;j*p<h;j++)for(let i=0;i*p<w;i++){const a=Math.abs(Math.sin(i*127.1+j*311.7)*43758.5)%1,f=Math.max(0,i*p/w-.45)*(1-j*p/h);if(a<f){x.fillStyle=`rgba(27,28,34,${.02+f*.09})`;x.fillRect(i*p,j*p,p-1,p-1)}}}
 const PAINEL={lado:1,min:1,det:1};
 // [chave, nome, opção anterior, opção nova, outras em teste]; a nova é o padrão
-const TWEAKS=[['ap','Pedido de aprovação','Branco','Laranja claro'],['bl','Blocos e cartões','Sem contorno','Com contorno'],['is','Desenho dos ícones','Detalhado','Simples'],['ic','Ícones','Só linha','Ativo sólido','Sólidos','Preenchidos'],['cz','Cinza dos ícones','Escuro','Claro'],['mn','Item ativo do menu','Neutro','Laranja'],['cp','Campos de texto','Cinza','Branco'],['dk','Pedido na conversa','No meio','Preso embaixo'],['cu','Conteúdo','Vazio','Em uso'],['cr','Criar agente','3 passos','Rápido'],['px','Agentes','Lisos','Pixelados'],['sb','Itens do menu “Mais”','No submenu','No menu'],['re','Resposta do agente no canal','Só texto','Na cor do agente'],['gr','Agentes e pessoas na lista','Juntos','Separados'],['su','Superfícies','Folha única','Dois tons'],['ed','Campo de mensagem','Uma linha','Completo']];
-const SOLTOS=['cu','cr','px','dk','is','cz','sb','re','gr','su','ed']; // não fazem parte da troca de versão
+const TWEAKS=[['ap','Pedido de aprovação','Branco','Laranja claro'],['bl','Blocos e cartões','Sem contorno','Com contorno'],['is','Desenho dos ícones','Detalhado','Simples'],['ic','Ícones','Só linha','Ativo sólido','Sólidos','Preenchidos'],['cz','Cinza dos ícones','Escuro','Claro'],['mn','Item ativo do menu','Neutro','Laranja'],['cp','Campos de texto','Cinza','Branco'],['dk','Pedido na conversa','No meio','Preso embaixo'],['cu','Conteúdo','Vazio','Em uso'],['cr','Criar agente','3 passos','Rápido'],['px','Agentes','Lisos','Pixelados'],['sb','Itens do menu “Mais”','No submenu','No menu'],['re','Resposta do agente no canal','Só texto','Na cor do agente'],['gr','Agentes e pessoas na lista','Juntos','Separados'],['su','Superfícies','Folha única','Dois tons'],['ed','Campo de mensagem','Uma linha','Completo'],['lg','Largura da conversa','Centralizada','Cheia']];
+const SOLTOS=['cu','cr','px','dk','is','cz','sb','re','gr','su','ed','lg']; // não fazem parte da troca de versão
 const TW=Object.fromEntries(TWEAKS.map(t=>[t[0],1]));let twAb=0;
 try{Object.assign(TW,JSON.parse(localStorage.tweaks||'{}'))}catch{}if(TW.v!=2){TW.ic=TW.is=TW.cz=1;TW.v=2} // escolha dos ícones feita em 26/12: refaz o que ficou salvo dos testes
 function tweaks(){
@@ -852,6 +856,7 @@ addEventListener('click',e=>{
  if(D.th){const[k,i]=D.th.split(':'),fora=S.scr!=k;S.th={k,m:C[k][i]};S.lado=0;delete S.nl[k];if(fora){S.scr=k;R(1);$(`.thr[data-th="${D.th}"]`)?.scrollIntoView({block:'center'})}else naR();return $('#thm').focus({preventScroll:true})}
  if(D.a=='thx'){S.th=null;return naR('#msg')}
  if(D.gf){S.fec[D.gf]=S.fec[D.gf]?0:1;try{localStorage.paineis=JSON.stringify({rec:S.rec,min:S.min,det:S.det,fec:S.fec,v3:1})}catch{}const y=$('#lado .lst').scrollTop;lado();pixels();$('#lado .lst').scrollTop=y;return $(`[data-gf=${D.gf}]`).focus({preventScroll:true})}
+ if(D.rot){const r=G[S.scr].rot[D.rot];r.on=!r.on;b.setAttribute('aria-checked',r.on);return}
  if(D.a=='comp'){S.semcomp=!S.semcomp;return naR('[data-a=comp]')}
  if(D.cvt){S.cvt=D.cvt;return R()}
  if(D.ir){edAt=null;S.lado=0;S.th=null;delete S.nl[D.ir];S.ab=undefined;S.aj=null;S.scr=NOMES[D.ir]||D.ir;return R(1)}
