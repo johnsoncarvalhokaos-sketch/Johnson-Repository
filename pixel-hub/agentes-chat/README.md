@@ -22,7 +22,9 @@
 - **Superfícies:** menu e lista no mesmo tom claro (`#FAF9F8`), conversa em branco, uma linha `#EBE9E7` entre as três áreas (menu, lista e conversa). Neutros levemente quentes. Sombra só no campo de mensagem e no que flutua. Tokens em `.t-su`.
 - **Campo de mensagem:** parado mostra duas linhas e as ferramentas; ao focar abre seis linhas e a formatação, e cresce até 440 px. Com pedido de aprovação preso ou janela baixa (até 820 px), abre menos, para a conversa não sumir. Negrito, itálico, riscado, link, listas, citação, código, bloco de código, anexo, emoji e menção com @. Enter envia, Shift + Enter pula linha; em lista, citação e bloco, Enter continua o texto. O rascunho fica guardado por conversa. Colar entra como texto simples. Anexo mostra só o nome; ditar é só visual. No produto, usar um editor de texto pronto.
 - **Sem avisos de "exemplo" na tela:** o que é ilustrativo fica listado só aqui.
-- **Painéis:** Menu recolhe para ícones, lista para faixa de avatares, Detalhes começa fechado. O navegador lembra a escolha.
+- **Painéis:** Menu recolhe para ícones, lista para faixa de avatares, Detalhes começa aberto, como no original. O navegador lembra a escolha.
+- **Detalhes:** capa pixelada na cor do agente (neutra para pessoas), avatar em moldura branca com o status, nome e função. "Computador" recolhe e mostra a tela do agente: papel de parede na cor dele e, quando trabalha, a janela com a tarefa. Assistir e Assumir são só visuais: o original não aparece aberto.
+- **Topo da conversa:** nome, função, responsável e a IA que o agente usa.
 - **Início:** Aguardando você, Pedir a um agente, Continue de onde parou, Trabalhando agora.
 - **Tarefas:** raias cinza até o fim da tela, título de etapa com contagem e "+", cartão branco com tarefa, responsável e prazo.
 
