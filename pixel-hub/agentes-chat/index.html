@@ -42,8 +42,8 @@ svg .d{fill:currentColor}
    Na faixa, botão, ícones e avatares não mudam de posição; só o texto some. */
 @media(min-width:901px){
 body.min #app{grid-template-columns:56px 256px minmax(0,1fr)}body.rec #app{grid-template-columns:80px 73px minmax(0,1fr)}body.min.rec #app{grid-template-columns:56px 73px minmax(0,1fr)}
-body.rec .lado .tx,body.rec .grp>span{width:0;flex:none;overflow:hidden;white-space:nowrap}body.rec .lado .it{width:48px;overflow:hidden}
-body.rec .ws>:not(.ib),body.rec .it>.pt{display:none}body.rec .grp :is(.pop,.ib){visibility:hidden}
+body.rec .lado .tx,body.rec .grp>.gb{width:0;flex:none;overflow:hidden;white-space:nowrap}body.rec .lado .it{width:48px;overflow:hidden}
+body.rec .ws>:not(.ib),body.rec .it>.pt{display:none}body.rec .grp :is(.pop,.ib,.gb){visibility:hidden}body.rec .gi.fec .it{display:flex}
 body.rec .lado .ini{display:inline}body.rec .it.nv .cxa::after{display:block}
 body.min .rail button{width:40px;height:40px;padding:0;place-content:center}body.min .rail button>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 body.min .cx{left:56px;top:280px}
@@ -73,7 +73,7 @@ body.min .cx{left:56px;top:280px}
 .it:has(>.ag){min-height:56px}.it .tx{flex:1}.it .tx>*{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .it .tx b{font-weight:400}.it.nv .tx b,.it.on .tx b{font-weight:500;color:var(--tinta)}
 .it small{font-size:12px;line-height:16px;font-weight:400}
-.grp{display:flex;align-items:center;padding:16px 0 4px 8px;font-size:12px;color:var(--cinza);min-height:44px}.grp>span{flex:1}
+.grp{display:flex;align-items:center;padding:16px 0 4px 8px;font-size:12px;color:var(--cinza);min-height:44px}.gb{flex:1;display:flex;align-items:center;gap:4px;min-height:32px;margin-left:-8px;padding:0 8px;border-radius:8px}.gb:hover{color:var(--tinta)}.gb svg{width:16px;height:16px;transition:rotate .15s ease-out}.gb[aria-expanded=false] svg{rotate:-90deg}.gb i{font-style:normal}.gb :is(.pt,.nn){margin-left:auto}.gb .pt+.nn{margin-left:8px}.gi.fec .it:not(.on){display:none}
 .mais{width:32px;height:32px;border-radius:10px;background:var(--sobe);display:grid;place-items:center;flex:none}.mais svg{width:16px;height:16px}
 
 /* pessoa é círculo; agente é o Pixel, solto, na cor dele */
@@ -351,7 +351,7 @@ const fsvg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path class="s" d="${
 const ic=(n,ativo)=>{if(TW.ic==2||TW.ic==1&&TW.is&&ativo)return `<svg class="so" viewBox="0 0 24 24" aria-hidden="true">${solido(n)}</svg>`;const u='x'+(++uid)+'-';return `<svg viewBox="0 0 24 24" aria-hidden="true">${((TW.is||!IC[n])&&SIMPLES[n]||IC[n]).replace(/m-(?=[\w-]+["')])/g,u)}</svg>`};
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const $=s=>document.querySelector(s);
-const S={scr:'home',det:0,mais:0,lado:0,app:null,ag:null,agAba:'Visão geral',eq:'Lista',pes:0,cat:'Destaques',tab:'eu',ab:undefined,aj:null,na:null,cri:0,ia:null,contas:[],nomes:['Sol','Lia','Gael']};
+const S={fec:{},scr:'home',det:0,mais:0,lado:0,app:null,ag:null,agAba:'Visão geral',eq:'Lista',pes:0,cat:'Destaques',tab:'eu',ab:undefined,aj:null,na:null,cri:0,ia:null,contas:[],nomes:['Sol','Lia','Gael']};
 
 // Conteúdo como aparece no Demo gravado em 26/12; o que é ilustrativo está listado no README.
 const G={
@@ -428,13 +428,15 @@ function rail(){
 function lado(){
  const li=(k,b,c='')=>`<button ${S.rec?`title="${k=='inbox'?'Caixa de entrada':G[k]?G[k].n:'#'+k}"`:''} class="it ${S.scr==k?'on':''} ${c}" data-ir="${k}">${b}</button>`;
  const ult=k=>{if(pedDe(k))return 'Aguardando você';const m=C[k].filter(m=>m.t).pop();return m?(m.q=='eu'?'Você: ':'')+soTx(m.t):''};
- const mk=(rot,a,t)=>`<div class="grp"><span>${rot}</span><button class="ib" data-a="${a}" aria-label="${t}" title="${t}">${ic('mais')}</button></div>`;
- const diretas=f=>{const l=TW.cu?['lodi','clara',...AG().filter(k=>k!='clara'&&!G[k].fav),'victor','fabi']:['lodi','victor','clara','fabi'],j=q=>l.filter(k=>!!G[k].ag==q).map(f).join('');
-  return TW.gr?mk('Pessoas','convite','Convidar pessoas')+j(false)+mk('Agentes','novo','Criar agente')+j(true):`<div class="grp"><span>Mensagens diretas</span>${pop('Adicionar',ic('mais'),[['Convidar pessoas','convite'],['Novo agente','novo']])}</div>`+l.map(f).join('')};
+ // grupo recolhível: fechado, mostra só a conversa aberta e o que há de novo lá dentro
+ const grupo=(id,rot,l,item,extra='')=>{const f=S.fec[id],ped=l.filter(pedDe).length,n=l.reduce((a,k)=>a+(+S.nl[k]||0),0);return `<div class="grp"><button class="gb" data-gf="${id}" aria-expanded="${!f}"><span>${rot}</span>${ic('chevron-baixo')}${f&&ped?`<i class="pt" aria-label="${ped} aguardando você">${ped}</i>`:''}${f&&n?`<i class="nn" aria-label="${n} novas">${n}</i>`:''}</button>${extra}</div><div class="gi ${f?'fec':''}">${l.map(item).join('')}</div>`};
+ const mk=(a,t)=>`<button class="ib" data-a="${a}" aria-label="${t}" title="${t}">${ic('mais')}</button>`;
+ const diretas=f=>{const l=TW.cu?['lodi','clara',...AG().filter(k=>k!='clara'&&!G[k].fav),'victor','fabi']:['lodi','victor','clara','fabi'],q=x=>l.filter(k=>!!G[k].ag==x);
+  return TW.gr?grupo('pessoas','Pessoas',q(false),f,mk('convite','Convidar pessoas'))+grupo('agentes','Agentes',q(true),f,mk('novo','Criar agente')):grupo('diretas','Mensagens diretas',l,f,pop('Adicionar',ic('mais'),[['Convidar pessoas','convite'],['Novo agente','novo']]))};
  $('#lado').className='lado'+(S.lado?' ab':'');
  $('#lado').innerHTML=`<div class="ws"><canvas data-px></canvas><button class="ib" data-a="lado" aria-label="${S.rec?'Expandir':'Recolher'} lista de conversas" title="${S.rec?'Expandir':'Recolher'} lista" aria-expanded="${!S.rec}">${ic('painel-lateral')}</button><span class="mark"><i></i><i></i><i></i><i></i></span>${TW.nome||PRODUTO?`<b>${esc(TW.nome||PRODUTO)}<small>Demo</small></b>`:'<b>Demo</b>'}</div>
  <div class="lst">${li('inbox',`<span class="cxa" aria-hidden="true">${ic('caixa',S.scr=='inbox')}</span><span class="tx"><b>Caixa de entrada</b></span>${pend().length?`<span class="pt" aria-label="${pend().length} pedidos esperam por você">${pend().length}</span>`:''}`,pend().length?'nv':'')}
- ${AG().some(k=>G[k].fav)?`<div class="grp"><span>Favoritos</span></div>${AG().filter(k=>G[k].fav).map(k=>li(k,`${av(k)}<span class="tx"><b>${G[k].n}</b><small>${pedDe(k)?'Aguardando você':G[k].trab?'Trabalhando':G[k].f}</small></span>`,pedDe(k)?'nv':'')).join('')}`:''}<div class="grp"><span>Canais</span></div>${CN.map(k=>li(k,`<span aria-hidden="true">#<i class="ini">${k[0]}</i></span><span class="tx">${S.nl[k]?`<b>${k}</b>`:k}</span>${S.nl[k]?`<span class="nn" aria-label="${S.nl[k]} novas">${S.nl[k]}</span>`:''}`,S.nl[k]?'nv':'')).join('')}
+ ${AG().some(k=>G[k].fav)?`${grupo('fav','Favoritos',AG().filter(k=>G[k].fav),k=>li(k,`${av(k)}<span class="tx"><b>${G[k].n}</b><small>${pedDe(k)?'Aguardando você':G[k].trab?'Trabalhando':G[k].f}</small></span>`,pedDe(k)?'nv':''))}`:''}${grupo('canais','Canais',CN,k=>li(k,`<span aria-hidden="true">#<i class="ini">${k[0]}</i></span><span class="tx">${S.nl[k]?`<b>${k}</b>`:k}</span>${S.nl[k]?`<span class="nn" aria-label="${S.nl[k]} novas">${S.nl[k]}</span>`:''}`,S.nl[k]?'nv':''))}
  ${diretas(k=>li(k,`${av(k)}<span class="tx"><b>${G[k].n}</b>${G[k].trab&&!pedDe(k)?`<small>Trabalhando</small>`:ult(k)?`<small>${ult(k)}</small>`:''}</span>`,pedDe(k)?'nv':''))}</div>
  ${pop('Seu perfil',`${av('eu')}<span class="tx">${G.eu.n}</span>`,[['Enviar feedback (beta)','fb']],'sobe')}`;
 }
@@ -585,7 +587,7 @@ function nasce(k,de){
 function criaAgente(){const d=S.na;if(!podeCriar())return;d.n=d.n.trim();const k='ag'+Date.now(),n=esc(d.n.trim()),f=esc(d.f.trim()),tx=esc(d.tx.trim());
  G[k]={n,f:f||'Agente',tx,tp:d.tp,ag:1,fav:1,st:d.ia?'ok':'',cor:d.cor,olho:d.olho,ia:d.ia,apps:d.apps,rap:d.modo,apv:d.apv,can:[],fala:FALA[0]};
  C[k]=[{d:'Hoje'},{q:k,h:'agora',t:`Oi, Johnson. Eu sou ${n}. ${TP[d.tp]?.[2]==d.tx?tx:`Anotei o que você pediu: “${tx.length>140?esc(d.tx.trim().slice(0,140))+'…':tx}”.`} ${d.modo?'Já posso começar.':'Para começar, me ajude com umas coisas rápidas:'}`,ini:k}];
- const de=$('.gde svg').getBoundingClientRect();S.na=null;S.cri=0;S.scr=k;R(1);$('#msg').focus();nasce(k,de)}
+ const de=$('.gde svg').getBoundingClientRect();S.na=null;S.cri=0;S.scr=k;S.fec.fav=S.fec.agentes=S.fec.diretas=0;R(1);$('#msg').focus();nasce(k,de)}
 function cliqueCriar(D,alvo){ // devolve true quando o clique era da criação
  const d=S.na,i=S.ia,g=G[S.scr];
  if(d?.cb&&!alvo?.closest('.combo')){d.cb=0;if(!D.a&&!D.tp)return naR(),1}
@@ -835,6 +837,7 @@ addEventListener('click',e=>{
  if(D.ir=='apps'){S.app=1;return R()}
  if(D.th){const[k,i]=D.th.split(':'),fora=S.scr!=k;S.th={k,m:C[k][i]};S.lado=0;delete S.nl[k];if(fora){S.scr=k;R(1);$(`.thr[data-th="${D.th}"]`)?.scrollIntoView({block:'center'})}else naR();return $('#thm').focus({preventScroll:true})}
  if(D.a=='thx'){S.th=null;return naR('#msg')}
+ if(D.gf){S.fec[D.gf]=S.fec[D.gf]?0:1;try{localStorage.paineis=JSON.stringify({rec:S.rec,min:S.min,det:S.det,fec:S.fec})}catch{}const y=$('#lado .lst').scrollTop;lado();pixels();$('#lado .lst').scrollTop=y;return $(`[data-gf=${D.gf}]`).focus({preventScroll:true})}
  if(D.cvt){S.cvt=D.cvt;return R()}
  if(D.ir){edAt=null;S.lado=0;S.th=null;delete S.nl[D.ir];S.ab=undefined;S.aj=null;S.scr=NOMES[D.ir]||D.ir;return R(1)}
  if(D.tab){S.tab=D.tab;return R()}
@@ -851,7 +854,7 @@ addEventListener('click',e=>{
  if(D.chip){const k=C[S.scr]?S.scr:'lodi';C[k].push({q:'eu',h:'agora',t:D.chip});if(G[k]?.tp!==undefined){R(1);return responde(k,D.chip)}const m=k=='lodi'&&DOLODI[D.chip];
   if(m)setTimeout(()=>{C.lodi.push({q:'lodi',h:'agora',t:`Para isso, sugiro <b>${m}</b>. ${TP[m][2]} Quer revisar antes de criar?`,lk:'Revisar '+m});if(S.scr=='lodi'&&!S.cri)R(1)},900);return R(1)}
  const f={lado:()=>innerWidth>900?S.rec=!S.rec:S.lado=!S.lado,min:()=>S.min=!S.min,det:()=>{S.th=null;S.det=!S.det},perfil:()=>{S.ag=S.scr;S.agAba='Visão geral'},fecha:()=>S.ag=S.app=null,}[D.a];
- if(f){f();R(1);if(PAINEL[D.a]){try{localStorage.paineis=JSON.stringify({rec:S.rec,min:S.min,det:S.det})}catch{}
+ if(f){f();R(1);if(PAINEL[D.a]){try{localStorage.paineis=JSON.stringify({rec:S.rec,min:S.min,det:S.det,fec:S.fec})}catch{}
   [...document.querySelectorAll(`[data-a="${D.a}"]`)].find(x=>x.offsetParent)?.focus()}}else R();
 });
 addEventListener('input',e=>{const el=e.target,k=el.dataset?.na;
