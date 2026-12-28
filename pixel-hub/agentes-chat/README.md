@@ -26,7 +26,8 @@
 - **Painéis:** Menu recolhe para ícones, lista para faixa de avatares, Detalhes começa aberto, como no original. O navegador lembra a escolha.
 - **Detalhes:** capa pixelada na cor do agente (neutra para pessoas), avatar em moldura branca com o status, nome e função. "Computador" recolhe e mostra a tela do agente: papel de parede na cor dele e, quando trabalha, a janela com a tarefa. Assistir e Assumir são só visuais: o original não aparece aberto.
 - **Topo da conversa:** nome, função, responsável e a IA que o agente usa.
-- **Início:** Aguardando você, Pedir a um agente, Continue de onde parou, Trabalhando agora.
+- **Início em painel (tweak "Início", padrão):** faixa de quatro números neutros (Aguardando você, Agentes trabalhando, Tarefas concluídas, Mensagens novas), cada um abre a tela dele. À esquerda, a coluna larga: pedidos de aprovação e conversas recentes. À direita: quem trabalha, ações dos agentes na semana e tarefas de hoje. "Peça algo a um agente" fica fixo embaixo, com a escolha do agente. Laranja só no pedido; o gráfico é cinza, com hoje em preto. Os números saem dos mesmos dados das outras telas; só os seis dias anteriores do gráfico são exemplo (`SEMANA`). Abaixo de 680 px de conteúdo vira uma coluna.
+- **Início em coluna única:** Aguardando você, Pedir a um agente, Continue de onde parou, Trabalhando agora.
 - **Tarefas:** raias cinza até o fim da tela, título de etapa com contagem e "+", cartão branco com tarefa, responsável e prazo.
 
 ## Conteúdo "Em uso" (tweak, padrão)
@@ -63,7 +64,7 @@ Proposta de UX, validar com o dev. Meta: até 1 minuto entre abrir a janela e o 
 - "Ajustar tudo" abre os passos do original com o que já foi preenchido.
 
 ## Versões (tweaks)
-O botão escuro no canto inferior direito abre os tweaks, só do protótipo. Padrão: "Hub mais sério" (mesma linguagem do Hub, um pouco mais séria, 26/12). "Anterior" volta à versão minimalista sem contornos. Cada item também liga e desliga sozinho: pedido de aprovação, pedido na conversa (preso embaixo ou no meio), desenho dos ícones (simples ou detalhado), acabamento dos ícones (ativo sólido, só linha, sólidos ou preenchidos; o sólido usa sempre o desenho simples), cinza dos ícones (claro, com o ícone mais claro que o rótulo, ou escuro), blocos, ícones, item ativo do menu, campos, agentes pixelados ou lisos, itens do "Mais" (no menu ou no submenu), resposta do agente no canal (na cor dele ou só texto), agentes e pessoas na lista (separados ou juntos), superfícies (dois tons ou folha única), campo de mensagem (completo ou uma linha), largura da conversa (cheia ou centralizada), e o nome no topo.
+O botão escuro no canto inferior direito abre os tweaks, só do protótipo. Padrão: "Hub mais sério" (mesma linguagem do Hub, um pouco mais séria, 26/12). "Anterior" volta à versão minimalista sem contornos. Cada item também liga e desliga sozinho: pedido de aprovação, pedido na conversa (preso embaixo ou no meio), desenho dos ícones (simples ou detalhado), acabamento dos ícones (ativo sólido, só linha, sólidos ou preenchidos; o sólido usa sempre o desenho simples), cinza dos ícones (claro, com o ícone mais claro que o rótulo, ou escuro), blocos, ícones, item ativo do menu, campos, agentes pixelados ou lisos, itens do "Mais" (no menu ou no submenu), resposta do agente no canal (na cor dele ou só texto), agentes e pessoas na lista (separados ou juntos), superfícies (dois tons ou folha única), campo de mensagem (completo ou uma linha), largura da conversa (cheia ou centralizada), Início (painel ou coluna única), e o nome no topo.
 Mudança visual nova que tenha alternativa entra como tweak: classe `t-…` no CSS e uma linha em `TWEAKS`.
 
 ## Arquivos
