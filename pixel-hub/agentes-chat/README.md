@@ -37,6 +37,7 @@
   - Dados de exemplo: `ACOES`, `SEMANA`, `DEZ` e os valores em `METR()`; o dia de hoje sai de `FEITO`, `PED` e `QUADRO`.
 - **Sinal de pendência (tweak):** só a cor no número ou no texto (padrão), pixels em degrau, ícone de relógio com contador preenchido, ou a bolinha. Sem bolinha, o avatar da lista perde o ponto que repetia o texto ao lado.
 - **Início em coluna única ("Sem dashboard"):** Aguardando você, Pedir a um agente, Continue de onde parou, Trabalhando agora.
+- **Mover tarefas:** arrastar entre etapas e dentro da mesma etapa. A vaga mostra onde a tarefa cai, os outros cartões abrem espaço e o quadro rola sozinho perto da borda. Mudou de etapa, aparece o aviso com Desfazer; Esc devolve. No toque, segurar 0,25 s. No teclado: Espaço pega, setas movem, Espaço solta. Os números do Início acompanham.
 - **Tarefas:** raias cinza até o fim da tela, título de etapa com contagem e "+", cartão branco com tarefa, responsável e prazo.
 
 ## Conteúdo "Em uso" (tweak, padrão)
@@ -81,5 +82,5 @@ Mudança visual nova que tenha alternativa entra como tweak: classe `t-…` no C
 - **Nome do produto:** não escrever no repositório. O protótipo publicado é gerado fora dele: `PRODUTO="Nome" python3 agentes-chat/build.py /caminho/fora/index.html`. O nome está no documento privado. Fotos de pessoas seguem a mesma regra: `FOTOS=/pasta/fora` no mesmo comando; no repositório ficam as iniciais.
 - `build.py`: `python3 agentes-chat/build.py` gera `index.html` com os Pixel Icons e os logos usados.
 
-São exemplo: os pedidos de aprovação (menos a conexão de IA e o acesso ao Notion), as mensagens de hoje no #general, as falas da maioria dos modelos de agente, a saudação da Clara e as tarefas 2 a 5. Filtros, buscas, arrastar cartões e os botões de criar são só visuais.
+São exemplo: os pedidos de aprovação (menos a conexão de IA e o acesso ao Notion), as mensagens de hoje no #general, as falas da maioria dos modelos de agente, a saudação da Clara e as tarefas 2 a 5. Filtros, buscas e os botões de criar são só visuais.
 Por desenhar: Buscar, Atividade, Ajustes, itens do "Mais" e as abas Governança, Uso e Arquivos.
