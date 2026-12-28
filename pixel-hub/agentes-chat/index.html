@@ -35,16 +35,18 @@ svg .d{fill:currentColor}
 #app{height:100%;display:grid;grid-template-columns:80px 256px minmax(0,1fr);grid-template-rows:minmax(0,1fr)} /* sem a linha fixa, a lista cheia estica a tela e corta o campo de mensagem */
 .ib.so-m{display:none}
 .vira svg{transform:scaleX(-1)}
-.ini{display:none;font-style:normal}
 .cxa{position:relative}.cxa::after{content:"";display:none;position:absolute;right:2px;top:-2px;width:8px;height:8px;border-radius:50%;background:var(--acao)}
 .pend{position:relative}.pend::after{content:"";position:absolute;right:6px;top:6px;width:8px;height:8px;border-radius:50%;background:var(--acao)}
 /* painéis recolhidos ficam na própria região: min = menu só com ícones, rec = lista em faixa.
    Na faixa, botão, ícones e avatares não mudam de posição; só o texto some. */
 @media(min-width:901px){
 body.min #app{grid-template-columns:56px 256px minmax(0,1fr)}body.rec #app{grid-template-columns:80px 73px minmax(0,1fr)}body.min.rec #app{grid-template-columns:56px 73px minmax(0,1fr)}
-body.rec .lado .tx,body.rec .grp>.gb{width:0;flex:none;overflow:hidden;white-space:nowrap}body.rec .lado .it{width:48px;overflow:hidden}
-body.rec .ws>:not(.ib),body.rec .it>.pt{display:none}body.rec .grp :is(.pop,.ib,.gb){visibility:hidden}body.rec .gi.fec .it{display:flex}
-body.rec .lado .ini{display:inline}body.rec .it.nv .cxa::after{display:block}
+body.rec .lado .tx{width:0;flex:none;overflow:hidden;white-space:nowrap}body.rec .lado .it{width:48px;overflow:hidden}
+body.rec .ws>:not(.ib),body.rec .it>.pt{display:none}body.rec .gi.fec .it{display:flex}
+/* na faixa, cada seção é o seu ícone; canal não tem imagem própria, então fica só o ícone de Canais, com sinal de novidade */
+body.rec .grp>:is(.pop,.ib),body.rec .gi.so-ic{display:none}body.rec .lst .grp{padding:0;margin:12px 0 0;min-height:36px}body.rec .lst .gb{position:relative;flex:none;width:48px;min-height:36px;margin:0;padding:0 8px;overflow:hidden;border-radius:10px}body.rec .lst .gb .gic{display:block;width:32px;padding:0 6px}body.rec .lst .gb>:not(.gic){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+body.rec .lst .gb:hover{background:#F3F1EF}body.rec .lst .gb.at{background:#EEECEA}body.rec .lst .gb.at .gic{color:var(--tinta)}body.rec .lst .gb.nv::after{content:"";position:absolute;right:8px;top:6px;width:8px;height:8px;border-radius:50%;background:var(--tinta);box-shadow:0 0 0 2px var(--base)}
+body.rec .it.nv .cxa::after{display:block}
 body.min .rail button{width:40px;height:40px;padding:0;place-content:center}body.min .rail button>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 body.min .cx{left:56px;top:280px}
 }
@@ -303,10 +305,10 @@ body:not(.t-px) .ret{display:none}
 /* Títulos da lista: do tamanho dos itens, com ícone no eixo da Caixa de entrada; os itens recuam sob o título. A seta só aparece ao apontar ou com o grupo fechado */
 .t-gt:not(.rec) .lado .it{gap:8px}.t-gt:not(.rec) .lst .it>:is(svg,[aria-hidden]){width:28px;padding:0 4px}
 .t-gt .lst .grp{padding:0;margin:16px 0 2px;min-height:32px;font-size:14px;color:var(--medio)}.t-gt .lst .gb{gap:8px;margin:0;padding:0 8px;min-height:32px;border-radius:10px;font-weight:500}.t-gt .lst .grp>:is(.ib,.pop){margin-left:2px}.t-gt .lst .grp .ib{width:32px;height:32px}
-.gic{width:28px;height:20px;padding:0 4px;color:var(--ico,var(--cinza))}.t-gt .gic svg{width:20px;height:20px;rotate:none!important}.t-gt .lst .gb:hover .gic{color:inherit}.t-gt .lst .gb>svg{margin-left:-4px}
+.gic{display:none;width:28px;height:20px;padding:0 4px;color:var(--ico,var(--cinza))}.t-gt .gic{display:block}.gic svg{display:block;width:20px!important;height:20px!important;rotate:none!important}.t-gt .lst .gb:hover .gic{color:inherit}.t-gt .lst .gb>svg{margin-left:-4px}
 .t-gt:not(.rec) .gi .it{padding-left:28px}.t-gt:not(.rec) .gi .it>[aria-hidden]{width:24px;padding:0}.t-gt.t-ls:not(.rec) .lado .gi .av{margin:0}
 @media(hover:hover){.t-gt .lst .gb:hover{background:#F3F1EF}.t-gt .lst .gb[aria-expanded=true]:not(:hover,:focus-visible)>svg{opacity:0}}
-@media(min-width:901px){.t-gt.t-ls:not(.rec) .lado .gi .it,.t-gt.t-ls:not(.rec) .lado .gi .it:has(>.ag){min-height:32px;padding-block:2px}}
+@media(min-width:901px){.t-gt.t-ls:not(.rec) .lado .gi .it,.t-gt.t-ls:not(.rec) .lado .gi .it:has(>.ag){min-height:28px;padding-block:2px}.t-gt.t-ls:not(.rec) .lado .gi .av{width:20px;height:20px;margin:0 2px}.t-gt.t-ls:not(.rec) .lst>.it{min-height:32px}.t-gt.t-ls .lst .grp,.t-gt.t-ls .lst .gb{min-height:28px}.t-gt.t-ls .lst .grp{margin:10px 0 0}.t-gt.t-ls .lst .grp .ib{height:28px}}
 /* Tom suave: rótulo, ícone e linha recuam; título e número seguem escuros. Texto mínimo 4,5:1 e ícone 3:1 nos fundos claros */
 .t-su.t-tm{--medio:#605D5A;--cinza:#716E6B;--linha:#F1EFED;--lcx:#F0EEEC;--lcp:#E9E7E4}.t-su.t-tm.t-cz{--ico:#8C8885}.t-su.t-tm.t-cz.t-ic2{--ico:#918D8A}
 /* Cards com sombra: a área de trabalho fica um cinza quase branco e o card branco se solta dela, nas páginas, na conversa e na gaveta do agente */
@@ -550,14 +552,14 @@ function lado(){
  const gente=(k,sub)=>{const p=pedDe(k);return li(k,TW.ls?`${av(k)}<span class="tx"><b>${G[k].n}</b></span>${p||G[k].trab?`<small class="sit ${p?'ag1':''}">${p?'Aguarda você':'Trabalhando'}</small>`:''}`:`${av(k)}<span class="tx"><b>${G[k].n}</b>${sub}</span>`,p?'nv':'')};
  const ult=k=>{if(pedDe(k))return 'Aguardando você';const m=C[k].filter(m=>m.t).pop();return m?(m.q=='eu'?'Você: ':'')+soTx(m.t):''};
  // grupo recolhível: fechado, mostra só a conversa aberta e o que há de novo lá dentro
- const grupo=(id,rot,l,item,extra='')=>{const f=S.fec[id],ped=l.filter(pedDe).length,n=l.reduce((a,k)=>a+(+S.nl[k]||0),0);return `<div class="grp"><button class="gb" data-gf="${id}" aria-expanded="${!f}">${TW.gt?`<span class="gic">${ic({fav:'favoritos',diretas:'conversa'}[id]||id)}</span>`:''}<span>${rot}</span>${ic('chevron-baixo')}${f&&ped?`<i class="pt" aria-label="${ped} aguardando você">${ped}</i>`:''}${f&&n?`<i class="nn" aria-label="${n} novas">${n}</i>`:''}</button>${extra}</div><div class="gi ${f?'fec':''}">${l.map(item).join('')}</div>`};
+ const grupo=(id,rot,l,item,extra='')=>{const f=S.fec[id],ped=l.filter(pedDe).length,n=l.reduce((a,k)=>a+(+S.nl[k]||0),0);return `<div class="grp"><button class="gb ${id=='canais'&&l.includes(S.scr)?'at':''} ${n?'nv':''}" data-gf="${id}" ${S.rec?`aria-label="${rot}: abrir lista"`:`aria-expanded="${!f}"`}><span class="gic">${ic({fav:'favoritos',diretas:'conversa'}[id]||id)}</span><span>${rot}</span>${ic('chevron-baixo')}${f&&ped?`<i class="pt" aria-label="${ped} aguardando você">${ped}</i>`:''}${f&&n?`<i class="nn" aria-label="${n} novas">${n}</i>`:''}</button>${extra}</div><div class="gi ${f?'fec':''} ${id=='canais'?'so-ic':''}">${l.map(item).join('')}</div>`};
  const mk=(a,t)=>`<button class="ib" data-a="${a}" aria-label="${t}" title="${t}">${ic('mais')}</button>`;
  const diretas=f=>{const l=TW.cu?['lodi','clara',...AG().filter(k=>k!='clara'&&!G[k].fav),'victor','fabi']:['lodi','victor','clara','fabi'],q=x=>l.filter(k=>!!G[k].ag==x);
   return TW.gr?grupo('pessoas','Pessoas',q(false),f,mk('convite','Convidar pessoas'))+grupo('agentes','Agentes',q(true),f,mk('novo','Criar agente')):grupo('diretas','Mensagens diretas',l,f,pop('Adicionar',ic('mais'),[['Convidar pessoas','convite'],['Novo agente','novo']]))};
  $('#lado').className='lado'+(S.lado?' ab':'');
  $('#lado').innerHTML=`<div class="ws"><canvas data-px></canvas><button class="ib" data-a="lado" aria-label="${S.rec?'Expandir':'Recolher'} lista de conversas" title="${S.rec?'Expandir':'Recolher'} lista" aria-expanded="${!S.rec}">${ic('painel-lateral')}</button><span class="mark"><i></i><i></i><i></i><i></i></span>${TW.nome||PRODUTO?`<b>${esc(TW.nome||PRODUTO)}<small>Demo</small></b>`:'<b>Demo</b>'}</div>
  <div class="lst">${li('inbox',`<span class="cxa" aria-hidden="true">${ic('caixa',S.scr=='inbox')}</span><span class="tx"><b>Caixa de entrada</b></span>${pend().length?`<span class="pt" aria-label="${pend().length} pedidos esperam por você">${pend().length}</span>`:''}`,pend().length?'nv':'')}
- ${AG().some(k=>G[k].fav)?grupo('fav','Favoritos',AG().filter(k=>G[k].fav),k=>gente(k,`<small>${pedDe(k)?'Aguardando você':G[k].trab?'Trabalhando':G[k].f}</small>`)):''}${grupo('canais','Canais',CN,k=>li(k,`<span aria-hidden="true">#<i class="ini">${k[0]}</i></span><span class="tx">${S.nl[k]?`<b>${k}</b>`:k}</span>${S.nl[k]?`<span class="nn" aria-label="${S.nl[k]} novas">${S.nl[k]}</span>`:''}`,S.nl[k]?'nv':''))}
+ ${AG().some(k=>G[k].fav)?grupo('fav','Favoritos',AG().filter(k=>G[k].fav),k=>gente(k,`<small>${pedDe(k)?'Aguardando você':G[k].trab?'Trabalhando':G[k].f}</small>`)):''}${grupo('canais','Canais',CN,k=>li(k,`<span aria-hidden="true">#</span><span class="tx">${S.nl[k]?`<b>${k}</b>`:k}</span>${S.nl[k]?`<span class="nn" aria-label="${S.nl[k]} novas">${S.nl[k]}</span>`:''}`,S.nl[k]?'nv':''))}
  ${diretas(k=>gente(k,G[k].trab&&!pedDe(k)?`<small>Trabalhando</small>`:ult(k)?`<small>${ult(k)}</small>`:''))}</div>
  ${pop('Seu perfil',`${av('eu')}<span class="tx"><span>${G.eu.n}</span><small>${G.eu.f}</small></span>`,[['Enviar feedback (beta)','fb']],'sobe')}`;
 }
@@ -1026,7 +1028,7 @@ addEventListener('click',e=>{
  if(D.ir=='apps'){S.app=1;return R()}
  if(D.th){const[k,i]=D.th.split(':'),fora=S.scr!=k;S.th={k,m:C[k][i]};S.lado=0;delete S.nl[k];if(fora){S.scr=k;R(1);$(`.thr[data-th="${D.th}"]`)?.scrollIntoView({block:'center'})}else naR();return $('#thm').focus({preventScroll:true})}
  if(D.a=='thx'){S.th=null;return naR('#msg')}
- if(D.gf){S.fec[D.gf]=S.fec[D.gf]?0:1;try{localStorage.paineis=JSON.stringify({rec:S.rec,min:S.min,det:S.det,fec:S.fec,v3:1})}catch{}const y=$('#lado .lst').scrollTop;lado();pixels();$('#lado .lst').scrollTop=y;return $(`[data-gf=${D.gf}]`).focus({preventScroll:true})}
+ if(D.gf){const abre=S.rec&&innerWidth>900;if(abre)S.rec=!1;S.fec[D.gf]=abre||S.fec[D.gf]?0:1;try{localStorage.paineis=JSON.stringify({rec:S.rec,min:S.min,det:S.det,fec:S.fec,v3:1})}catch{}if(abre){R(1);return $(`[data-gf=${D.gf}]`).focus()}const y=$('#lado .lst').scrollTop;lado();pixels();$('#lado .lst').scrollTop=y;return $(`[data-gf=${D.gf}]`).focus({preventScroll:true})}
  if(D.rot){const r=G[S.scr].rot[D.rot];r.on=!r.on;b.setAttribute('aria-checked',r.on);return}
  if(D.a=='comp'){S.semcomp=!S.semcomp;return naR('[data-a=comp]')}
  if(D.met){S.met=D.met;return fica(`[data-met=${D.met}]`)}
@@ -1096,7 +1098,7 @@ function textoDica0(b){const D=b.dataset,rot=(b.getAttribute('aria-label')||b.da
    const p=pedDe(k),u=[...C[k]].reverse().find(m=>m.t&&!/class="trb"/.test(m.t));if(p)return `${g.n} pergunta: ${p.t}`;if(g.trab)return `${g.n}: ${g.trab[0].toLowerCase()+g.trab.slice(1)}`;
    const t=u&&soTx(u.t);return `${g.n}, ${g.ag?g.f:g.f.toLowerCase()}${t?`. Última mensagem: ${t.length>70?t.slice(0,70).replace(/\s\S*$/,'')+'…':t}`:''}`}
   if(b.matches('.kpi'))return `Abrir ${NPAG[k]}`;return g?`Abrir a conversa com ${g.n}`:C[k]?`Abrir #${k}`:`Abrir ${NPAG[k]||rot}`}
- if(D.gf)return ab?'Recolher este grupo':'Mostrar este grupo';
+ if(D.gf)return S.rec&&innerWidth>900?{canais:'Canais',pessoas:'Pessoas',agentes:'Agentes',fav:'Favoritos',diretas:'Mensagens diretas'}[D.gf]:ab?'Recolher este grupo':'Mostrar este grupo';
  if(D.ped)return ab?'Fechar o pedido':'Ver o que será aprovado';
  if(D.th!==undefined)return b.matches('.rsp')?'Responder em uma conversa à parte':'Abrir a conversa ao lado';
  if(D.a=='dec')return D.st=='ok'?'Aprovar. Dá para desfazer por 8 segundos':'Recusar. Dá para desfazer por 8 segundos';
