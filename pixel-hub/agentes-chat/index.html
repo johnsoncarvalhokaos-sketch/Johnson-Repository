@@ -92,7 +92,7 @@ body.min .cx{left:56px;top:280px}
 .main{margin:8px 8px 8px 0;background:#fff;border-radius:0 16px 16px 0;display:grid;grid-template-columns:minmax(0,1fr);overflow:hidden;position:relative}
 .main.det{grid-template-columns:minmax(0,1fr) 280px}
 .pg{overflow-y:auto;padding:32px 40px 40px}
-.col{max-width:760px;margin:0 auto}
+.col{max-width:860px}
 .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:24px;min-height:40px}.top>:first-child{flex:1 1 200px}
 .bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:8px 14px;border-radius:10px;font-weight:500;color:var(--medio);background:var(--fundo);white-space:nowrap}
 .bt:hover{background:var(--sobe);color:var(--tinta)}.bt svg{width:16px;height:16px}
@@ -252,8 +252,10 @@ td>div{display:flex;gap:12px;align-items:center;color:var(--tinta)}
 .t-mn .rail button.on svg{color:var(--acao)}
 /* ícone inativo mais claro que o rótulo; o sólido clareia mais, porque a área cheia pesa. Mínimo 3:1 no fundo do menu */
 .t-cz{--ico:#757984}.t-cz.t-ic2{--ico:#8A8E9A}.t-cz :is(.rail button,.it,.ib):not(.on,:hover)>:is(svg,[aria-hidden]){color:var(--ico)}
-.t-ap .peds{background:#FFF1E9;box-shadow:inset 0 0 0 1px #F8D3C2}.t-ap .pd:not(.ab)+.pd:not(.ab){border-color:#F8D3C2}.t-ap .pd.ab{box-shadow:0 0 0 1px #F8D3C2,0 1px 2px rgba(122,44,12,.06),0 12px 24px -16px rgba(122,44,12,.2)}
-.t-ap .pd:not(.ab) .bt:not(.pri){background:#fff;box-shadow:inset 0 0 0 1px #F0CDBD}
+.t-ap .peds{padding:0;background:#fff;overflow:hidden;box-shadow:none;border:1px solid var(--lcx)}.t-ap .pd+.pd{border-top:1px solid var(--linha)}.t-ap .pd.ab{border-radius:0;box-shadow:none}.t-ap .pdh{padding:14px 16px}
+.t-ap #pedido{border-color:var(--lcp);box-shadow:0 14px 32px -20px rgba(28,28,26,.35)}.t-ap .fxa{padding:10px 16px;font-size:14px;line-height:20px;border-bottom:1px solid var(--linha)}.t-ap .fxa .pz{font-size:12px}.t-ap .doca .acs{bottom:0;border-radius:0 0 20px 20px}
+.t-ap2 .peds{background:#FFF1E9;box-shadow:inset 0 0 0 1px #F8D3C2}.t-ap2 .pd:not(.ab)+.pd:not(.ab){border-color:#F8D3C2}.t-ap2 .pd.ab{box-shadow:0 0 0 1px #F8D3C2,0 1px 2px rgba(122,44,12,.06),0 12px 24px -16px rgba(122,44,12,.2)}
+.t-ap2 .pd:not(.ab) .bt:not(.pri){background:#fff;box-shadow:inset 0 0 0 1px #F0CDBD}
 .t-cp .cmp{background:#fff;box-shadow:inset 0 0 0 1px var(--lcp),0 1px 2px rgba(21,22,28,.04)}.t-cp .cmp:focus-within{box-shadow:inset 0 0 0 1px #8E92A0}.t-cp .bus{background:#fff;box-shadow:inset 0 0 0 1px var(--lcp)}
 .t-bl .cx2{border:1px solid var(--lcx);border-radius:20px;padding:4px 20px;margin-top:8px}.t-bl .cx2>small{display:block;padding:14px 0}
 .t-bl .ch{border-bottom:1px solid var(--lcx)}.t-bl .quad>section{border-radius:20px}.t-bl .tk{border-radius:12px;box-shadow:0 0 0 1px var(--lcx)}
@@ -272,14 +274,17 @@ body:not(.t-px) .ret{display:none}
 .t-su .cmp{box-shadow:inset 0 0 0 1px var(--lcp),0 2px 4px -2px rgba(28,28,26,.1)}
 /* Conversa de ponta a ponta: acompanha os painéis abrindo e recolhendo. Só o texto corrido tem limite, para a linha não ficar longa demais */
 .t-lg .fx>*,.t-lg .cmp.co,.t-lg .doca{max-width:none}.t-lg .ms :is(.bl,.inic),.t-lg .ms.meu>div{max-width:720px}.t-lg .ms.meu .bl{max-width:none}
-/* na conversa cheia, o botão do protótipo vira uma aba na margem, para não cobrir o Enviar */
-@media(min-width:901px){body.t-lg:has(.cv) #tw{right:0;bottom:calc(50% - 24px)}body.t-lg:has(.cv) #tw>button{width:22px;height:48px;border-radius:10px 0 0 10px;margin-right:0}body.t-lg:has(.cv) #tw>button svg{width:14px;height:14px}body.t-lg:has(.cv) #tw>div{max-height:calc(50dvh - 60px);margin-right:16px}}
+/* o botão do protótipo vira uma aba na margem, para não cobrir o Enviar nem as listas */
+@media(min-width:901px){body:not(:has(.cri)) #tw{right:0;bottom:calc(50% - 24px)}body:not(:has(.cri)) #tw>button{width:22px;height:48px;border-radius:10px 0 0 10px;margin-right:0}body:not(:has(.cri)) #tw>button svg{width:14px;height:14px}body:not(:has(.cri)) #tw>div{max-height:calc(50dvh - 60px);margin-right:16px}}
+.t-ls .lado .it,.t-ls .lado .it:has(>.ag){min-height:36px;padding-block:4px}.t-ls .lado .gi .av{width:24px;height:24px;margin:0 4px;font-size:10px}.t-ls .lado .gi .av i{width:9px;height:9px}.sit{flex:none}.sit.ag1{color:var(--tinta)}body.rec .sit{display:none}.t-ls .grp{padding-top:12px}
+/* a última aba some aos poucos: há mais para o lado */
+.gav .abas{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);padding-right:40px}
 /* Início em painel */
-.pnl2{container-type:inline-size;padding-bottom:0;display:flex;flex-direction:column}.pnl2 .col{max-width:1200px;width:100%;flex:1 0 auto}.pnl2 .top{margin-bottom:20px}
+.pnl2{container-type:inline-size;padding-bottom:0;display:flex;flex-direction:column}.pnl2 .col{max-width:1440px;width:100%;flex:1 0 auto}.pnl2 .top{margin-bottom:20px}
 .nums{display:grid;grid-template-columns:repeat(4,1fr);border-radius:20px;box-shadow:inset 0 0 0 1px var(--lcx);overflow:hidden}.num{padding:16px 20px;display:grid;gap:2px;align-content:start}.num+.num{border-left:1px solid var(--linha)}.num:hover{background:var(--fundo)}.num:focus-visible{outline-offset:-2px;border-radius:20px}.num>span{color:var(--medio)}.num b{font:600 30px/36px var(--fd);letter-spacing:-.02em}.num small{font-size:12px;line-height:16px}.num.ped>span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acao);margin-right:6px}
-.duas{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:0 24px;padding-bottom:32px}.blc{margin-top:28px}.blc>header{display:flex;align-items:center;min-height:32px;margin-bottom:8px}.blc h2{flex:1;font:600 16px/1.4 var(--fd)}
+.duas{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:0 24px;padding-bottom:32px}.blc{margin-top:28px}.blc>header{display:flex;align-items:center;min-height:32px;margin-bottom:8px}.blc .lk{color:var(--cinza)}.blc .lk:hover{color:var(--tinta)}.blc h2{flex:1;font:600 16px/1.4 var(--fd)}
 .cx3{border-radius:20px;box-shadow:inset 0 0 0 1px var(--lcx);padding:4px 16px}.cx3>small{display:block;padding:14px 0}.cx3 .lin{min-height:60px;padding:10px 0}.cx3 .lin>div{flex:1}.cx3 .lin b,.cx3 .lin div>small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cx3 .lin b{font-weight:500}.cx3 .lin small{font-size:12px;line-height:16px}.cx3 .prg{display:block;margin-top:8px}.trz{align-items:flex-start!important}
-.gsm{padding:16px}.gsm p b{font:600 20px/1.2 var(--fd)}.gsm ul{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,1fr);align-items:end}.gsm li{display:grid;justify-items:center;gap:4px;padding-top:4px;border-radius:8px}.gsm li i{width:min(24px,70%);border-radius:4px 4px 0 0;background:#8E8A87}.gsm li b{font-size:12px;line-height:16px;opacity:0}.gsm li:is(.v,:hover,:focus-visible) b{opacity:1}.gsm li:hover i{background:#6F6B68}.gsm .hj i{background:var(--tinta)}.gsm li small{font-size:12px;line-height:16px}.gsm .hj small{color:var(--tinta);font-weight:500}
+.gsm{padding:16px}.gsm p b{font:600 16px/1.2 var(--fd)}.gsm ul{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,1fr);align-items:end}.gsm li{display:grid;justify-items:center;gap:4px;padding-top:4px;border-radius:8px}.gsm li i{width:min(24px,70%);border-radius:4px 4px 0 0;background:#8E8A87}.gsm li b{font-size:12px;line-height:16px;opacity:0}.gsm li:is(.v,:hover,:focus-visible) b{opacity:1}.gsm li:hover i{background:#6F6B68}.gsm .hj i{background:var(--tinta)}.gsm li small{font-size:12px;line-height:16px}.gsm .hj small{color:var(--tinta);font-weight:500}
 .rdp{position:sticky;bottom:0;z-index:4;margin:0 -40px;padding:32px 40px 20px;background:linear-gradient(rgba(255,255,255,0),#fff 44%);pointer-events:none}.pnl2 .pde{max-width:720px;margin:0 auto;pointer-events:auto;background:#fff;box-shadow:inset 0 0 0 1px var(--lcp),0 10px 28px -14px rgba(28,28,26,.3)}.pnl2 .pde:focus-within{box-shadow:inset 0 0 0 1px #C4C0BC,0 10px 28px -14px rgba(28,28,26,.3)}.pde .se{flex:none}.pde .se select{min-height:40px;padding:8px 32px 8px 14px;border-radius:12px;background:var(--fundo);box-shadow:none;color:var(--tinta);font-size:14px;font-weight:500}
 @container (max-width:680px){.duas{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:1fr 1fr}.num:nth-child(3){border-left:0}.num:nth-child(n+3){border-top:1px solid var(--linha)}}
 /* Campo completo: parado mostra uma linha e as ferramentas; ativo abre espaço e a barra de formatação */
@@ -445,6 +450,8 @@ function rail(){
 }
 function lado(){
  const li=(k,b,c='')=>`<button ${S.rec?`title="${k=='inbox'?'Caixa de entrada':G[k]?G[k].n:'#'+k}"`:''} class="it ${S.scr==k?'on':''} ${c}" data-ir="${k}">${b}</button>`;
+ // uma linha: o nome e, à direita, só o que muda o que a pessoa faz agora
+ const gente=(k,sub)=>{const p=pedDe(k);return li(k,TW.ls?`${av(k)}<span class="tx"><b>${G[k].n}</b></span>${p||G[k].trab?`<small class="sit ${p?'ag1':''}">${p?'Aguarda você':'Trabalhando'}</small>`:''}`:`${av(k)}<span class="tx"><b>${G[k].n}</b>${sub}</span>`,p?'nv':'')};
  const ult=k=>{if(pedDe(k))return 'Aguardando você';const m=C[k].filter(m=>m.t).pop();return m?(m.q=='eu'?'Você: ':'')+soTx(m.t):''};
  // grupo recolhível: fechado, mostra só a conversa aberta e o que há de novo lá dentro
  const grupo=(id,rot,l,item,extra='')=>{const f=S.fec[id],ped=l.filter(pedDe).length,n=l.reduce((a,k)=>a+(+S.nl[k]||0),0);return `<div class="grp"><button class="gb" data-gf="${id}" aria-expanded="${!f}"><span>${rot}</span>${ic('chevron-baixo')}${f&&ped?`<i class="pt" aria-label="${ped} aguardando você">${ped}</i>`:''}${f&&n?`<i class="nn" aria-label="${n} novas">${n}</i>`:''}</button>${extra}</div><div class="gi ${f?'fec':''}">${l.map(item).join('')}</div>`};
@@ -454,8 +461,8 @@ function lado(){
  $('#lado').className='lado'+(S.lado?' ab':'');
  $('#lado').innerHTML=`<div class="ws"><canvas data-px></canvas><button class="ib" data-a="lado" aria-label="${S.rec?'Expandir':'Recolher'} lista de conversas" title="${S.rec?'Expandir':'Recolher'} lista" aria-expanded="${!S.rec}">${ic('painel-lateral')}</button><span class="mark"><i></i><i></i><i></i><i></i></span>${TW.nome||PRODUTO?`<b>${esc(TW.nome||PRODUTO)}<small>Demo</small></b>`:'<b>Demo</b>'}</div>
  <div class="lst">${li('inbox',`<span class="cxa" aria-hidden="true">${ic('caixa',S.scr=='inbox')}</span><span class="tx"><b>Caixa de entrada</b></span>${pend().length?`<span class="pt" aria-label="${pend().length} pedidos esperam por você">${pend().length}</span>`:''}`,pend().length?'nv':'')}
- ${AG().some(k=>G[k].fav)?`${grupo('fav','Favoritos',AG().filter(k=>G[k].fav),k=>li(k,`${av(k)}<span class="tx"><b>${G[k].n}</b><small>${pedDe(k)?'Aguardando você':G[k].trab?'Trabalhando':G[k].f}</small></span>`,pedDe(k)?'nv':''))}`:''}${grupo('canais','Canais',CN,k=>li(k,`<span aria-hidden="true">#<i class="ini">${k[0]}</i></span><span class="tx">${S.nl[k]?`<b>${k}</b>`:k}</span>${S.nl[k]?`<span class="nn" aria-label="${S.nl[k]} novas">${S.nl[k]}</span>`:''}`,S.nl[k]?'nv':''))}
- ${diretas(k=>li(k,`${av(k)}<span class="tx"><b>${G[k].n}</b>${G[k].trab&&!pedDe(k)?`<small>Trabalhando</small>`:ult(k)?`<small>${ult(k)}</small>`:''}</span>`,pedDe(k)?'nv':''))}</div>
+ ${AG().some(k=>G[k].fav)?grupo('fav','Favoritos',AG().filter(k=>G[k].fav),k=>gente(k,`<small>${pedDe(k)?'Aguardando você':G[k].trab?'Trabalhando':G[k].f}</small>`)):''}${grupo('canais','Canais',CN,k=>li(k,`<span aria-hidden="true">#<i class="ini">${k[0]}</i></span><span class="tx">${S.nl[k]?`<b>${k}</b>`:k}</span>${S.nl[k]?`<span class="nn" aria-label="${S.nl[k]} novas">${S.nl[k]}</span>`:''}`,S.nl[k]?'nv':''))}
+ ${diretas(k=>gente(k,G[k].trab&&!pedDe(k)?`<small>Trabalhando</small>`:ult(k)?`<small>${ult(k)}</small>`:''))}</div>
  ${pop('Seu perfil',`${av('eu')}<span class="tx"><span>${G.eu.n}</span><small>${G.eu.f}</small></span>`,[['Enviar feedback (beta)','fb']],'sobe')}`;
 }
 /* Pedido de aprovação: cabeçalho (quem pede e o quê), a peça que será aprovada e a barra de decisão.
@@ -512,7 +519,7 @@ function painel(){
   ult=k=>[...C[k]].reverse().find(m=>m.t),hora=m=>m.th?.length?m.th[m.th.length-1].h:m.h,
   conv=CN.map(k=>[k,ult(k)]).filter(x=>x[1]&&x[1].h).sort((a,b)=>hora(b[1]).localeCompare(hora(a[1]))).slice(0,4);
  return `<div class="pg pnl2"><div class="col"><div class="top"><div style="display:flex;gap:8px;align-items:center">${mob()}<div><h1>Boa tarde, Johnson</h1><small>Sábado, 26 de dezembro</small></div></div>${pop('Opções do início',ic('opcoes'),[['Organizar','org'],['Adicionar widget','wid']])}</div>
- <div class="nums">${num('inbox',p.length,'Aguardando você',hs.length?`O primeiro expira às ${Math.min(...hs)}h`:p.length?'Sem prazo hoje':'Tudo em dia',p.length?'ped':'')}${num('atividade',tr.length,'Agentes trabalhando',`de ${AG().length+1} no time`)}${num('tarefas',fim,fim==1?'Tarefa concluída':'Tarefas concluídas',`${ab.length} em aberto`)}${num('conversas',nov,'Mensagens novas',cn?`em ${cn} ${cn>1?'canais':'canal'}`:'Tudo lido')}</div>
+ <div class="nums">${num('inbox',p.length,'Aguardando você',hs.length?`O primeiro expira às ${Math.min(...hs)}h`:p.length?'Sem prazo hoje':'Tudo em dia',p.length?'ped':'')}${num('atividade',tr.length,'Agentes trabalhando',`de ${AG().length} no time`)}${num('tarefas',fim,fim==1?'Tarefa concluída':'Tarefas concluídas',`${ab.length} em aberto`)}${num('conversas',nov,'Mensagens novas',cn?`em ${cn} ${cn>1?'canais':'canal'}`:'Tudo lido')}</div>
  <div class="duas"><div>
  ${bl('Aguardando você',p.length?pedidos(p):`<div class="cx3"><small>Nenhuma decisão pendente.</small></div>`,p.length?'inbox':'','Ver todos')}
  ${bl('Conversas recentes',`<div class="cx3">${conv.map(([k,m])=>`<button class="lin" data-ir="${k}"><span class="av"><span>#</span></span><div><b>${k}</b><small>${m.th?.length?(q=>`${q.q=='eu'?'Você':G[q.q].n}: ${soTx(q.t)}`)(m.th[m.th.length-1]):`${m.q=='eu'?'Você':G[m.q].n}: ${soTx(m.t)}`}</small></div>${S.nl[k]?`<span class="nn" aria-label="${S.nl[k]} novas">${S.nl[k]}</span>`:''}<small>${hora(m)}</small></button>`).join('')}</div>`,'conversas','Ver todas')}
@@ -603,7 +610,7 @@ const inicio=k=>{const g=G[k],it=[
 const naR=s=>{const y=$('.esq')?.scrollTop,f=$('#fx')?.scrollTop;R();if($('#fx'))$('#fx').scrollTop=f;if($('.esq'))$('.esq').scrollTop=y;$(s)?.focus({preventScroll:true})};
 /* capa pixelada, na cor do agente: forte atrás dele e sumindo para o fundo branco. data-ceu = papel de parede do computador */
 function capas(){for(const c of document.querySelectorAll('canvas[data-capa]')){const w=c.width=c.clientWidth,h=c.height=c.clientHeight,x=c.getContext('2d'),p=3,ceu='ceu' in c.dataset;x.fillStyle=c.dataset.capa;if(ceu){x.globalAlpha=.14;x.fillRect(0,0,w,h)}
- for(let j=0;j*p<h;j++)for(let i=0;i*p<w;i++){const u=i*p/w,y=j*p/h,b=(BAYER[j%4*4+i%4]+.5)/16,v=ceu?.95-y*1.25+.16*Math.sin(u*7+1)+.1*Math.sin(u*15):.95-y*1.05-u*.3+.45*Math.exp(-((u-.16)**2*14+(y-.3)**2*3));if(v>b){x.globalAlpha=ceu?.34:.5;x.fillRect(i*p,j*p,p,p)}else if(v+.4>b){x.globalAlpha=.16;x.fillRect(i*p,j*p,p,p)}}}}
+ for(let j=0;j*p<h;j++)for(let i=0;i*p<w;i++){const u=i*p/w,y=j*p/h,b=(BAYER[j%4*4+i%4]+.5)/16,v=ceu?.95-y*1.25+.16*Math.sin(u*7+1)+.1*Math.sin(u*15):.95-y*1.05-u*.3+.45*Math.exp(-((u-.16)**2*14+(y-.3)**2*3));if(v>b){x.globalAlpha=ceu?.28:.36;x.fillRect(i*p,j*p,p,p)}else if(v+.4>b){x.globalAlpha=.12;x.fillRect(i*p,j*p,p,p)}}}}
 /* fundo pixelado da prévia, na cor do agente */
 function dit(){const c=$('canvas[data-dit]');if(!c)return;const w=c.width=c.clientWidth,h=c.height=c.clientHeight,x=c.getContext('2d'),p=4;x.fillStyle=c.dataset.dit;x.globalAlpha=.05;x.fillRect(0,0,w,h);x.globalAlpha=.13;
  for(let j=0;j*p<h;j++)for(let i=0;i*p<w;i++){const luz=Math.hypot((i*p-w/2)/w,(j*p-h*.55)/h)*1.5;if((BAYER[j%4*4+i%4]+.5)/16<(1-j*p/h)*Math.min(1,luz)*1.15)x.fillRect(i*p,j*p,p,p)}}
@@ -698,8 +705,8 @@ function pixels(){const c=$('canvas[data-px]'),w=c.width=c.clientWidth,h=c.heigh
  for(let j=0;j*p<h;j++)for(let i=0;i*p<w;i++){const a=Math.abs(Math.sin(i*127.1+j*311.7)*43758.5)%1,f=Math.max(0,i*p/w-.45)*(1-j*p/h);if(a<f){x.fillStyle=`rgba(27,28,34,${.02+f*.09})`;x.fillRect(i*p,j*p,p-1,p-1)}}}
 const PAINEL={lado:1,min:1,det:1};
 // [chave, nome, opção anterior, opção nova, outras em teste]; a nova é o padrão
-const TWEAKS=[['ap','Pedido de aprovação','Branco','Laranja claro'],['bl','Blocos e cartões','Sem contorno','Com contorno'],['is','Desenho dos ícones','Detalhado','Simples'],['ic','Ícones','Só linha','Ativo sólido','Sólidos','Preenchidos'],['cz','Cinza dos ícones','Escuro','Claro'],['mn','Item ativo do menu','Neutro','Laranja'],['cp','Campos de texto','Cinza','Branco'],['dk','Pedido na conversa','No meio','Preso embaixo'],['cu','Conteúdo','Vazio','Em uso'],['cr','Criar agente','3 passos','Rápido'],['px','Agentes','Lisos','Pixelados'],['sb','Itens do menu “Mais”','No submenu','No menu'],['re','Resposta do agente no canal','Só texto','Na cor do agente'],['gr','Agentes e pessoas na lista','Juntos','Separados'],['su','Superfícies','Folha única','Dois tons'],['ed','Campo de mensagem','Uma linha','Completo'],['lg','Largura da conversa','Centralizada','Cheia'],['da','Início','Coluna única','Painel']];
-const SOLTOS=['cu','cr','px','dk','is','cz','sb','re','gr','su','ed','lg','da']; // não fazem parte da troca de versão
+const TWEAKS=[['ap','Pedido de aprovação','Branco','Sinal laranja','Fundo laranja'],['bl','Blocos e cartões','Sem contorno','Com contorno'],['is','Desenho dos ícones','Detalhado','Simples'],['ic','Ícones','Só linha','Ativo sólido','Sólidos','Preenchidos'],['cz','Cinza dos ícones','Escuro','Claro'],['mn','Item ativo do menu','Neutro','Laranja'],['cp','Campos de texto','Cinza','Branco'],['dk','Pedido na conversa','No meio','Preso embaixo'],['cu','Conteúdo','Vazio','Em uso'],['cr','Criar agente','3 passos','Rápido'],['px','Agentes','Lisos','Pixelados'],['sb','Itens do menu “Mais”','No submenu','No menu'],['re','Resposta do agente no canal','Só texto','Na cor do agente'],['gr','Agentes e pessoas na lista','Juntos','Separados'],['su','Superfícies','Folha única','Dois tons'],['ed','Campo de mensagem','Uma linha','Completo'],['lg','Largura da conversa','Centralizada','Cheia'],['da','Início','Coluna única','Painel'],['ls','Pessoas e agentes na lista','Duas linhas','Uma linha']];
+const SOLTOS=['cu','cr','px','dk','is','cz','sb','re','gr','su','ed','lg','da','ls']; // não fazem parte da troca de versão
 const TW=Object.fromEntries(TWEAKS.map(t=>[t[0],1]));let twAb=0;
 try{Object.assign(TW,JSON.parse(localStorage.tweaks||'{}'))}catch{}if(TW.v!=2){TW.ic=TW.is=TW.cz=1;TW.v=2} // escolha dos ícones feita em 26/12: refaz o que ficou salvo dos testes
 function tweaks(){
@@ -791,7 +798,7 @@ const FAZ={Nina:['Lendo as mensagens dos clientes','o resumo das dúvidas','3 d�
    shortcut: execCommand é antigo, mas todo navegador ainda aceita; no produto, usar um editor de texto pronto. */
 const RASC={},EMO=[...'👍👏🙌🙏💪🎉✅👀🚀💡🔥📌😀😅😂😉😊🤔😎🥳😬❤️⭐☕'.matchAll(/\p{Extended_Pictographic}\uFE0F?/gu)].map(x=>x[0]);let edAt=null,edFmt=1,edSel=null,edPt=0;
 const chv=id=>id=='thm'?`th:${S.th.k}:${C[S.th.k].indexOf(S.th.m)}`:S.scr,rasc=id=>RASC[chv(id)]??={h:'',an:[]};
-const soTx=t=>t.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim(); // texto corrido de uma mensagem formatada
+const soTx=t=>t.replace(/<\/?(b|i|s|a|span|code|strong|em)\b[^>]*>/gi,'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim(); // texto corrido de uma mensagem formatada
 const anx=(l,x)=>l.map((n,i)=>`<span class="anq">${ic('documento')}<span>${esc(n)}</span>${x?`<button type="button" data-e="tira" data-i="${i}" aria-label="Tirar ${esc(n)}">${ic('fechar')}</button>`:''}</span>`).join('');
 const fb=(k,x='')=>`<button type="button" class="fb" data-e="${k}" aria-label="${FERR[k][0]}" title="${FERR[k][0]}" ${x}>${fsvg(k)}</button>`;
 const campo=(f,id,ph,rot)=>{const r=rasc(id),ch=r.h||r.an.length;return `<form class="cmp ed ${f=='msg'?'co':''} ${edAt==id?'ativo':''} ${edFmt?'cfmt':''} ${ch?'cheio':''}" data-f="${f}"><div class="men" role="listbox" aria-label="Mencionar" hidden></div><div class="emo" role="group" aria-label="Emoji" hidden>${EMO.map(x=>`<button type="button" data-e="em">${x}</button>`).join('')}</div>
