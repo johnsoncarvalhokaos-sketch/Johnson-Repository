@@ -390,17 +390,43 @@ const SIMPLES={
  'seta':'<path class="pl" d="M5 12h14M13 6l6 6-6 6"/>',
  'copiar':'<rect class="s" x="8" y="8" width="12" height="12" rx="3"/><path class="pl" d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
  'ajustes':'<path class="pl" d="M4 8h16M4 16h16"/><circle class="d" cx="15" cy="8" r="2.4"/><circle class="d" cx="9" cy="16" r="2.4"/>'};
+/* Boleados: as mesmas formas do desenho simples, com cantos em curva. O que não está aqui já é redondo e usa o simples */
+const BOLEADOS={
+ 'inicio':'<path class="s" d="M4 11.4Q4 9.6 5.44 8.52L10.4 4.8Q12 3.6 13.58 4.83L18.58 8.7Q20 9.8 20 11.6L20 16Q20 20 16 20L8 20Q4 20 4 16z"/>',
+ 'conversa':'<path class="s" d="M4 8.8Q4 4.8 8 4.8L16 4.8Q20 4.8 20 8.8L20 13Q20 17 16.3 17L13.4 17Q12.6 17 11.98 17.51L8.77 20.16Q8 20.8 8 19.8L8 17.4Q8 17 7.6 17L6 17Q4 17 4 13z"/>',
+ 'pasta':'<path class="s" d="M4 8.6Q4 5 7 5L8.6 5Q10 5 10.93 6.05L11.64 6.85Q12.3 7.6 13.3 7.6L16.4 7.6Q20 7.6 20 11.2L20 15.4Q20 19 16.4 19L7.6 19Q4 19 4 15.4z"/>',
+ 'skill':'<path class="s" d="M13.44 4.49Q13.6 3 12.69 4.19L6.43 12.35Q5.4 13.7 7.1 13.7L10.4 13.7Q11.2 13.7 11.11 14.5L10.56 19.51Q10.4 21 11.31 19.81L17.57 11.65Q18.6 10.3 16.9 10.3L13.6 10.3Q12.8 10.3 12.89 9.5z"/>',
+ 'cerebro':'<path class="s" d="M6.5 8Q6.5 4 10.5 4L13.5 4Q17.5 4 17.5 8L17.5 19.3Q17.5 20.6 16.45 19.84L13.13 17.42Q12 16.6 10.87 17.42L7.55 19.84Q6.5 20.6 6.5 19.3z"/>',
+ 'editar':'<path class="s" d="M14.4 5.2Q15.6 4 16.8 5.2L18.8 7.2Q20 8.4 18.8 9.6L9.29 19.11Q8.8 19.6 8.1 19.63L5.2 19.76Q4.2 19.8 4.24 18.8L4.37 15.9Q4.4 15.2 4.89 14.71z"/>',
+ 'enviar':'<path class="s" d="M4.45 5.68Q3.8 4 5.43 4.76L19.19 11.16Q21 12 19.19 12.84L5.43 19.24Q3.8 20 4.45 18.32L6.54 12.93Q6.9 12 6.54 11.07z"/>',
+ 'tarefa':'<rect class="s" x="4" y="4" width="16" height="16" rx="5"/><path class="pl" d="M8.6 12.3l1.8 1.8q.6.6 1.2 0l3.900-4.300"/>',
+ 'agentes':'<rect class="s" x="4" y="5" width="16" height="14" rx="6"/><path class="pl" d="M9.5 11v2M14.5 11v2"/>',
+ 'documento':'<path class="s" d="M6 7.6Q6 4 9.6 4L12.3 4Q13.4 4 14.18 4.78L17.22 7.82Q18 8.6 18 9.7L18 16.4Q18 20 14.4 20L9.6 20Q6 20 6 16.4z"/>',
+ 'calendario':'<rect class="s" x="4" y="5" width="16" height="15" rx="4.2"/><path class="pl" d="M4 10.2h16"/>',
+ 'empresa':'<rect class="s" x="5" y="4" width="14" height="16" rx="4"/><path class="pl" d="M12 20v-4"/>',
+ 'painel-lateral':'<rect class="s" x="4" y="5" width="16" height="14" rx="4.4"/><path class="pl" d="M10 5v14"/>',
+ 'caixa':'<rect class="s" x="4" y="5" width="16" height="14" rx="4.4"/><path class="pl" d="M4 13h3.600q.9 0 1.200.8a3.400 3.400 0 0 0 6.400 0q.3-.8 1.200-.8H20"/>',
+ 'kit':'<path class="s" d="M10.52 4.24Q12 3.4 13.48 4.24L18.12 6.86Q19.6 7.7 19.6 9.4L19.6 14.6Q19.6 16.3 18.12 17.14L13.48 19.76Q12 20.6 10.52 19.76L5.88 17.14Q4.4 16.3 4.4 14.6L4.4 9.4Q4.4 7.7 5.88 6.86z"/><path class="pl" d="M5.200 8.200l5.600 3.200q1.200.7 2.400 0l5.600-3.200"/>',
+ 'repositorio':'<path class="pl" d="M8.5 7L5.2 10.66Q4 12 5.2 13.34L8.5 17M15.5 7L18.8 10.66Q20 12 18.8 13.34L15.5 17"/>',
+ 'ao-vivo':'<path class="pl" d="M3.5 12L5.7 12Q7.5 12 8.21 10.35L9.79 6.65Q10.5 5 10.99 6.73L14.01 17.27Q14.5 19 15.11 17.3L16.39 13.7Q17 12 18.75 12L20.5 12"/>',
+ 'seta':'<path class="pl" d="M5 12h13.500M13 6.5L17.49 10.76Q18.8 12 17.49 13.24L13 17.5"/>',
+ 'copiar':'<rect class="s" x="8" y="8" width="12" height="12" rx="4"/><path class="pl" d="M16 8V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v6a3 3 0 0 0 3 3h1"/>',
+ 'sucesso':'<circle class="s" cx="12" cy="12" r="8"/><path class="pl" d="M8.800 12.400l1.600 1.600q.6.6 1.200 0l3.600-4"/>',
+ 'check':'<path class="pl" d="M6 12.600l3.300 3.300q.7.7 1.400 0L18.200 8.200"/>',
+ 'chevron-baixo':'<path class="pl" d="M7 10l4.100 4q.9.9 1.800 0L17 10"/>',
+ 'email':'<rect class="s" x="4" y="5.5" width="16" height="13" rx="4"/><path class="pl" d="M4.800 8.600l5.800 4.200q1.400 1 2.800 0l5.800-4.200"/>'};
+const simples=n=>TW.is==1&&BOLEADOS[n]||SIMPLES[n];
 let uid=0; // máscara com id próprio: se a primeira cópia estiver escondida, as outras não quebram
 /* Sólido: parte sempre do desenho simples; a forma enche e o detalhe vira recorte, para funcionar em qualquer fundo.
    Em FORA o detalhe está fora da forma e continua traço; a lupa fica em traço grosso, porque cheia vira borrão. */
-const FORA=['entrevista'];
-const solido=n=>{if(n=='buscar')return SIMPLES[n].replace('"s"','"pl"');const x=SIMPLES[n]||IC[n],d=x.match(/^(<\w+ class="s".*?\/>)<path class="pl" d="([^"]+)"\/>$/);if(!d||FORA.includes(n))return x;const u='o'+(++uid);
+const FORA=['entrevista','copiar'];
+const solido=n=>{if(n=='buscar')return SIMPLES[n].replace('"s"','"pl"');const x=simples(n)||IC[n],d=x.match(/^(<\w+ class="s".*?\/>)<path class="pl" d="([^"]+)"\/>$/);if(!d||FORA.includes(n))return x;const u='o'+(++uid);
  return `<mask id="${u}"><path fill="#fff" d="M0 0h24v24H0z"/><path fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="${d[2]}"/></mask><g mask="url(#${u})">${d[1]}</g>`};
 // ativo: o item aberto fica sólido mesmo com os outros em linha
 const FERR={b:['Negrito','M8 5h5a3.25 3.25 0 0 1 0 6.5H8zM8 11.5h6a3.5 3.5 0 0 1 0 7H8z'],i:['Itálico','M10.5 5H17M7 19h6.5M14 5l-4 14'],s:['Riscado','M5 12h14M16.5 8c-.4-1.8-2-3-4.3-3C9.700 5 8 6.300 8 8.200c0 .8.3 1.500.9 2M7.500 16c.5 1.800 2.200 3 4.700 3 2.600 0 4.300-1.200 4.300-3.200'],a:['Link','M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.300l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.700 5.700l1-1'],ul:['Lista','M9.500 6.500H20M9.500 12H20M9.500 17.500H20M4.500 6.500h.01M4.500 12h.01M4.500 17.500h.01'],ol:['Lista numerada','M10.500 6.500H20M10.500 12H20M10.500 17.500H20M4 5l1.500-.8v4.600M4 15.500c.4-.7 2.300-.8 2.300.5 0 1-2.300 2-2.300 3.200h2.500'],q:['Citação','M5 6v12M10 7.500h10M10 12h10M10 16.500h6'],c:['Código','m8.500 7.500-4.500 4.500 4.500 4.500M15.500 7.500 20 12l-4.500 4.500'],pre:['Bloco de código','M6 4.500h12A1.500 1.500 0 0 1 19.500 6v12a1.500 1.500 0 0 1-1.500 1.500H6A1.500 1.500 0 0 1 4.500 18V6A1.500 1.500 0 0 1 6 4.500zM10 9.500 7.500 12l2.500 2.500M14 9.500l2.500 2.500-2.500 2.500'],
  mais:['Anexar arquivo','M12 5v14M5 12h14'],fmt:['Formatação','m3 18 4.500-12L12 18M4.500 14h6M20.500 11.500V18M20.500 14.700a3 3 0 1 1-6 0 3 3 0 0 1 6 0z'],emo:['Emoji','M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM8.800 14c.7 1.200 1.900 1.900 3.200 1.900s2.500-.7 3.200-1.900M9.500 9.700h.01M14.500 9.700h.01'],men:['Mencionar','M15.500 12a3.500 3.500 0 1 1-7 0 3.500 3.500 0 0 1 7 0zM15.500 8.500V13a2.300 2.300 0 0 0 4.500 0v-1a8 8 0 1 0-3.200 6.400']};
 const fsvg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path class="s" d="${FERR[k][1]}"/></svg>`;
-const ic=(n,ativo)=>{if(TW.ic==2||TW.ic==1&&TW.is&&ativo)return `<svg class="so" viewBox="0 0 24 24" aria-hidden="true">${solido(n)}</svg>`;const u='x'+(++uid)+'-';return `<svg viewBox="0 0 24 24" aria-hidden="true">${((TW.is||!IC[n])&&SIMPLES[n]||IC[n]).replace(/m-(?=[\w-]+["')])/g,u)}</svg>`};
+const ic=(n,ativo)=>{if(TW.ic==2||TW.ic==1&&TW.is&&ativo)return `<svg class="so" viewBox="0 0 24 24" aria-hidden="true">${solido(n)}</svg>`;const u='x'+(++uid)+'-';return `<svg viewBox="0 0 24 24" aria-hidden="true">${((TW.is||!IC[n])&&simples(n)||IC[n]).replace(/m-(?=[\w-]+["')])/g,u)}</svg>`};
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const $=s=>document.querySelector(s);
 const S={fec:{},scr:'home',det:0,mais:0,lado:0,app:null,ag:null,agAba:'Visão geral',eq:'Lista',pes:0,cat:'Destaques',tab:'eu',ab:undefined,aj:null,na:null,cri:0,ia:null,contas:[],nomes:['Sol','Lia','Gael']};
@@ -770,7 +796,7 @@ function pixels(){const c=$('canvas[data-px]'),w=c.width=c.clientWidth,h=c.heigh
  for(let j=0;j*p<h;j++)for(let i=0;i*p<w;i++){const a=Math.abs(Math.sin(i*127.1+j*311.7)*43758.5)%1,f=Math.max(0,i*p/w-.45)*(1-j*p/h);if(a<f){x.fillStyle=`rgba(27,28,34,${.02+f*.09})`;x.fillRect(i*p,j*p,p-1,p-1)}}}
 const PAINEL={lado:1,min:1,det:1};
 // [chave, nome, opção anterior, opção nova, outras em teste]; a nova é o padrão
-const TWEAKS=[['ap','Pedido de aprovação','Branco','Sinal laranja','Fundo laranja'],['bl','Blocos e cartões','Sem contorno','Com contorno'],['is','Desenho dos ícones','Detalhado','Simples'],['ic','Ícones','Só linha','Ativo sólido','Sólidos','Preenchidos'],['cz','Cinza dos ícones','Escuro','Claro'],['mn','Item ativo do menu','Neutro','Laranja'],['cp','Campos de texto','Cinza','Branco'],['dk','Pedido na conversa','No meio','Preso embaixo'],['cu','Conteúdo','Vazio','Em uso'],['cr','Criar agente','3 passos','Rápido'],['px','Agentes','Lisos','Pixelados'],['sb','Itens do menu “Mais”','No submenu','No menu'],['re','Resposta do agente no canal','Só texto','Na cor do agente'],['gr','Agentes e pessoas na lista','Juntos','Separados'],['su','Superfícies','Folha única','Dois tons'],['ed','Campo de mensagem','Uma linha','Completo'],['lg','Largura da conversa','Centralizada','Cheia'],['da','Início','Sem dashboard','Painel','Métricas','Blocos','Mosaico'],['ls','Pessoas e agentes na lista','Duas linhas','Uma linha'],['si','Sinal de pendência','Bolinha','Só a cor','Pixels','Ícone']];
+const TWEAKS=[['ap','Pedido de aprovação','Branco','Sinal laranja','Fundo laranja'],['bl','Blocos e cartões','Sem contorno','Com contorno'],['is','Desenho dos ícones','Detalhado','Boleado','Simples'],['ic','Ícones','Só linha','Ativo sólido','Sólidos','Preenchidos'],['cz','Cinza dos ícones','Escuro','Claro'],['mn','Item ativo do menu','Neutro','Laranja'],['cp','Campos de texto','Cinza','Branco'],['dk','Pedido na conversa','No meio','Preso embaixo'],['cu','Conteúdo','Vazio','Em uso'],['cr','Criar agente','3 passos','Rápido'],['px','Agentes','Lisos','Pixelados'],['sb','Itens do menu “Mais”','No submenu','No menu'],['re','Resposta do agente no canal','Só texto','Na cor do agente'],['gr','Agentes e pessoas na lista','Juntos','Separados'],['su','Superfícies','Folha única','Dois tons'],['ed','Campo de mensagem','Uma linha','Completo'],['lg','Largura da conversa','Centralizada','Cheia'],['da','Início','Sem dashboard','Painel','Métricas','Blocos','Mosaico'],['ls','Pessoas e agentes na lista','Duas linhas','Uma linha'],['si','Sinal de pendência','Bolinha','Só a cor','Pixels','Ícone']];
 const SOLTOS=['cu','cr','px','dk','is','cz','sb','re','gr','su','ed','lg','da','ls','si']; // não fazem parte da troca de versão
 const TW=Object.fromEntries(TWEAKS.map(t=>[t[0],1]));let twAb=0;
 try{Object.assign(TW,JSON.parse(localStorage.tweaks||'{}'))}catch{}if(TW.v!=2){TW.ic=TW.is=TW.cz=1;TW.v=2} // escolha dos ícones feita em 26/12: refaz o que ficou salvo dos testes
