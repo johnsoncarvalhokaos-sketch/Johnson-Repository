@@ -279,6 +279,7 @@ body:not(.t-px) .ret{display:none}
 .t-ls .lado .it,.t-ls .lado .it:has(>.ag){min-height:36px;padding-block:4px}.t-ls .lado .gi .av{width:24px;height:24px;margin:0 4px;font-size:10px}.t-ls .lado .gi .av i{width:9px;height:9px}.sit{flex:none}.sit.ag1{color:var(--tinta)}body.rec .sit{display:none}.t-ls .grp{padding-top:12px}
 /* a última aba some aos poucos: há mais para o lado */
 .gav .abas{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);padding-right:40px}
+#dica{position:fixed;left:0;top:0;z-index:60;max-width:264px;padding:6px 10px;border-radius:8px;background:var(--tinta);color:#fff;font-size:12px;line-height:16px;box-shadow:0 6px 18px -8px rgba(28,28,26,.5);pointer-events:none;opacity:0;visibility:hidden;transition:opacity .12s ease-out,visibility 0s .12s;text-wrap:pretty}#dica.v{opacity:1;visibility:visible;transition:opacity .12s ease-out}#dica.ja{transition:none}#dica kbd{font:inherit;margin-left:8px;padding:1px 5px;border-radius:4px;background:rgba(255,255,255,.18);white-space:nowrap}
 /* Início em painel */
 .pnl2{container-type:inline-size;padding-bottom:0;display:flex;flex-direction:column}.pnl2 .col{max-width:1440px;width:100%;flex:1 0 auto}.pnl2 .top{margin-bottom:20px}
 .nums{display:grid;grid-template-columns:repeat(4,1fr);border-radius:20px;box-shadow:inset 0 0 0 1px var(--lcx);overflow:hidden}.num{padding:16px 20px;display:grid;gap:2px;align-content:start}.num+.num{border-left:1px solid var(--linha)}.num:hover{background:var(--fundo)}.num:focus-visible{outline-offset:-2px;border-radius:20px}.num>span{color:var(--medio)}.num b{font:600 30px/36px var(--fd);letter-spacing:-.02em}.num small{font-size:12px;line-height:16px}.num.ped>span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acao);margin-right:6px}
@@ -776,6 +777,7 @@ let vivoT;function acompanha(k){clearTimeout(vivoT);const g=G[k];if(k!='leo'||!g
   PED.unshift({id:'r5',de:k,para:'eu',t:'Enviar os retornos à Casa Norte e ao Café Serra?',h:'agora',hr:'agora',prazo:'',acao:'Aprovar e enviar',ok:'Aprovado. Leo envia em alguns segundos.',feito:'Enviei os 2 retornos. Aviso quando responderem.',msg:{para:'Casa Norte, por e-mail',ve:'1 de 2 retornos',tx:'Olá! Conseguimos a entrega em janeiro, como o Victor combinou com vocês. A proposta atualizada está em anexo. Podemos confirmar?'},f:['Feito com','Gmail e a proposta aberta']});
   C[k].push({q:k,h:'agora',t:'Os 2 retornos estão prontos.'},{apr:'r5'});atualiza(k)},2200)},4200)}
 function R(fim){
+ somDica();
  document.body.className=(S.rec?'rec ':'')+(S.min?'min ':'')+TWEAKS.filter(t=>TW[t[0]]).map(t=>'t-'+t[0]+(TW[t[0]]>1?TW[t[0]]:'')).join(' ');
  const yl=$('#lado .lst')?.scrollTop;rail();lado();if(yl)$('#lado .lst').scrollTop=yl;if(fim)$('#lado .lst .on')?.scrollIntoView({block:'nearest'});const m=$('#main'),k=S.scr;m.className='main'+(C[k]&&S.th?.k==k?' det comfio':C[k]&&S.det?' det':'');
  m.innerHTML=C[k]?conversa(k):T[k]?T[k]():k=='Atividade'&&FEITO.length?`<div class="pg"><div class="col">${topo('Atividade')}${secao('Trabalhando agora',AG().filter(k=>G[k].trab).map(linhaTrab).join('')||'<small>Nenhum agente trabalhando.</small>',AG().filter(k=>G[k].trab).length,'',1)}${secao('Hoje',FEITO.map(f=>`<button class="lin" data-ir="${f[3]}">${av(f[1],'',0)}<div><b>${G[f[1]].n}</b><small>${f[2]}</small></div><small class="ond">${G[f[3]]?'Mensagem direta':'# '+f[3]}</small><small>${f[0]}</small></button>`).join(''),0,'',1)}</div></div>`:`<div class="pg">${topo(k)}${vz('info',k,'Esta tela não aparece aberta nos vídeos, então ainda não foi redesenhada.',TW.sb&&k=='Ajustes'?`<button class="bt" data-a="cust">Personalizar menu</button>`:'')}</div>`;
@@ -930,6 +932,70 @@ addEventListener('keydown',e=>{if(!S.cri&&!S.ia)return;
  if(e.key=='Enter'&&!e.shiftKey&&!e.isComposing&&(e.target.matches('.esq input')||S.na?.rap&&!S.na.trz&&e.target.id=='na-tx')){e.preventDefault();$('[data-a=cont]').click()}});
 addEventListener('submit',e=>{e.preventDefault();const c=e.target.matches('.ed')&&edCx(e.target),i=c||e.target.querySelector('input'),rs=c&&rasc(c.id),t=c?soTx(limpa(c))||rs.an.join(', '):i.value.trim();if(!t)return i.focus();const tx=c?`<div class="txr">${soTx(limpa(c))?limpa(c):''}${anx(rs.an)}</div>`:esc(t);if(c){delete RASC[chv(c.id)];edSel=null}if(e.target.dataset.f=='th'){const{k,m}=S.th;(m.th=m.th||[]).push({q:'eu',h:'agora',t:tx});naR('#thm');const a=[...m.th].reverse().find(x=>G[x.q].ag)?.q||(G[m.q].ag&&m.q);if(a&&!m.resp){m.resp=1;setTimeout(()=>{m.th.push({q:a,h:'agora',t:'Anotado. Atualizo esta conversa quando terminar.'});atualiza(k)},1400)}return}if(e.target.dataset.f=='aj')return decide(e.target.dataset.p,'aj',esc(t));const k=e.target.dataset.f=='home'?$('#paraq')?.value||'lodi':S.scr;C[k].push({q:'eu',h:'agora',t:tx});S.scr=k;R(1);$('#msg').focus();if(G[k]?.tp!==undefined)responde(k,t)});
 addEventListener('keydown',e=>{if(e.key=='Escape'&&S.th&&!S.ag&&!S.cri&&!S.ia){S.th=null;return naR('#msg')}if(e.key=='Escape'&&(S.ag||S.app||S.mais||S.lado)){S.ag=S.app=null;S.mais=S.lado=0;R()}});
+/* Dicas: uma só caixa para a tela toda. O texto diz o que acontece ao clicar ou o que a linha compacta não mostra; não repete o rótulo.
+   Espera meio segundo na primeira; passando de um botão a outro, aparece na hora. No teclado, aparece com o foco. */
+const MAC=/Mac|iPhone|iPad/.test(navigator.platform),AT=k=>MAC?'⌘'+k:'Ctrl+'+k;
+const PAG={busca:'Achar conversas, arquivos e pessoas',home:'O resumo do seu dia',conversas:'As conversas de todos os canais',tarefas:'O quadro de tarefas do time',Calendário:'Reuniões e prazos',drive:'Os arquivos que o time e os agentes criaram',Wiki:'As páginas de consulta do time',Painéis:'Os números do espaço em gráficos',equipe:'Ver, criar e configurar agentes',Skills:'O que os agentes sabem fazer',apps:'Conectar apps ao espaço',Código:'Os repositórios ligados ao espaço',atividade:'O que os agentes fizeram e fazem agora','Gerenciador de tarefas':'Acompanhar o trabalho em andamento',ajustes:'Preferências do espaço e do menu',inbox:'O que espera pela sua decisão'};
+const NPAG={home:'Início',conversas:'Conversas',tarefas:'Tarefas',atividade:'Atividade',inbox:'Caixa de entrada'};
+const DIC={
+ a:{convite:'Chamar alguém para o espaço',novo:'Criar um agente para o time',fb:'Contar o que achou do produto',org:'Mudar a ordem dos blocos',wid:'Pôr outro bloco no início',ajx:'Voltar sem pedir ajuste',aj:'Dizer o que mudar antes de aprovar',lemb:'Avisar quem precisa decidir',mis:'Juntar agentes em um objetivo',cust:'Escolher o que aparece no menu',trz:'Colar as instruções de um agente que você já usa',bus:'Buscar nesta conversa',thx:'Fechar esta conversa',ass:'Ver a tela do agente ao vivo',ctl:'Usar o computador no lugar do agente',ia:'Trocar a IA que o Lodi usa',sil:'Parar de receber avisos daqui',iafecha:'Fechar',entra:'Abre a página da IA para você entrar',copia:'Copiar o endereço de entrada',prov:'Escolher outra IA',cfecha:'Fechar e guardar o rascunho',ccanc:'Sair e descartar',nome1:'Sugerir outro nome',conta:'Escolher a conta de IA',apps:'Escolher os apps que ele pode usar',apag:'Escolher os apps que ele pode usar',look:'Mudar cor e olhos',sorte:'Sortear uma aparência',tudo:'Ver todas as opções, passo a passo',cvolta:'Voltar ao passo anterior',entrag:'Ele passa a ler e responder no canal',addia:'Conectar outra conta de IA'},
+ e:{mais:'Anexar arquivo',emo:'Pôr um emoji',men:['Mencionar pessoa ou agente','@'],voz:'Ditar a mensagem',b:['Negrito',AT('B')],i:['Itálico',AT('I')],s:'Riscado',a:'Link',ul:'Lista com marcadores',ol:'Lista numerada',q:'Citação',c:'Código na linha',pre:'Bloco de código',lkok:'Aplicar o link'},
+ tab:{eu:'Pedidos que só você pode decidir',time:'Pedidos que esperam outra pessoa',fim:'O que já foi aprovado, recusado ou ajustado'},
+ cvt:{Todas:'Todas as conversas abertas','Com trabalho':'Só onde um agente está trabalhando',Missões:'Agentes juntos em um objetivo',Encerradas:'Conversas concluídas',Arquivadas:'Conversas guardadas'},
+ eq:{Lista:'Todos em uma tabela',Organograma:'Quem responde a quem',Mapa:'Como agentes, canais e apps se ligam',Departamentos:'Pessoas e agentes por área','Governança e uso':'Regras, limites e consumo'},
+ pes:{0:'Mostrar só os agentes',1:'Mostrar só as pessoas'},
+ ab:{'Visão geral':'O que ele faz e com quem trabalha',Apps:'O que ele pode acessar',Instruções:'Como ele deve agir',Skills:'O que ele sabe fazer',Memória:'O que ele guardou das conversas',Atividade:'O que ele já fez',Uso:'Quanto ele consumiu',Arquivos:'O que ele criou',Ajustes:'Nome, aparência e permissões'},
+ iab:{plano:'Usar a assinatura que você já tem',chave:'Pagar pelo uso, com uma chave'},
+ olho:{Retos:'Olhos retos',Pontos:'Olhos redondos',Largos:'Olhos largos'},
+ fala:{'Todos no espaço':'Qualquer pessoa do espaço pode chamar','Algumas pessoas':'Você escolhe quem pode chamar','Só quem cuida':'Ninguém mais consegue chamar'}};
+const DSEL={paraq:'Escolher quem recebe o pedido',apv:'Quando ele pede a sua aprovação',mo:'O modelo de IA que ele usa',es:'Quanto ele pensa antes de responder',fala2:'Quem pode falar com ele'};
+const DSUM={'Seu perfil':'Abrir o menu do seu perfil','Mais opções':'Mais opções desta conversa','Opções do início':'Mudar os blocos do início',Adicionar:'Convidar pessoa ou criar agente'};
+function textoDica(b){const D=b.dataset,rot=(b.getAttribute('aria-label')||b.dataset.tt||b.textContent).trim().replace(/\s+/g,' '),ab=b.getAttribute('aria-expanded')=='true';
+ if(b.matches('summary'))return b.parentNode.open?'':DSUM[rot]||rot;
+ if(b.matches('select'))return DSEL[b.id]||DSEL[D.na]||(D.fala2&&DSEL.fala2)||rot;
+ if(b.matches('.env')){const f=b.closest('form');return (f.matches('.ed')?f.matches('.cheio'):f.querySelector('input')?.value.trim())?['Enviar','Enter']:'Escreva algo para enviar'}
+ if(D.ir){const k=D.ir,g=G[k];
+  if(b.closest('#rail'))return S.min?`${rot}: ${PAG[k][0].toLowerCase()+PAG[k].slice(1)}`:PAG[k]||rot;
+  if(b.closest('#cam'))return PAG[k];
+  if(b.closest('#lado')){if(k=='inbox')return pend().length?`${pend().length} ${pend().length>1?'pedidos esperam':'pedido espera'} por você`:PAG.inbox;
+   if(!g){const n=S.nl[k];return `#${k}: ${n?`${n} ${n>1?'mensagens novas':'mensagem nova'}`:'tudo lido'}`}
+   const p=pedDe(k),u=[...C[k]].reverse().find(m=>m.t&&!/class="trb"/.test(m.t));if(p)return `${g.n} pergunta: ${p.t}`;if(g.trab)return `${g.n}: ${g.trab[0].toLowerCase()+g.trab.slice(1)}`;
+   const t=u&&soTx(u.t);return `${g.n}, ${g.ag?g.f:g.f.toLowerCase()}${t?`. Última mensagem: ${t.length>70?t.slice(0,70).replace(/\s\S*$/,'')+'…':t}`:''}`}
+  return g?`Abrir a conversa com ${g.n}`:C[k]?`Abrir #${k}`:`Abrir ${NPAG[k]||rot}`}
+ if(D.gf)return ab?'Recolher este grupo':'Mostrar este grupo';
+ if(D.ped)return ab?'Fechar o pedido':'Ver o que será aprovado';
+ if(D.th!==undefined)return b.matches('.rsp')?'Responder em uma conversa à parte':'Abrir a conversa ao lado';
+ if(D.a=='dec')return D.st=='ok'?'Aprovar. Dá para desfazer por 8 segundos':'Recusar. Dá para desfazer por 8 segundos';
+ if(D.a=='min')return S.min?'Mostrar os nomes do menu':'Deixar só os ícones';
+ if(D.a=='lado')return S.rec?'Mostrar a lista inteira':'Recolher a lista';
+ if(D.a=='det')return S.det?'Recolher os detalhes':'Mostrar os detalhes';
+ if(D.a=='comp')return ab?'Esconder a tela do agente':'Mostrar a tela do agente';
+ if(D.a=='iaag')return G[S.scr]?.ia?`Trocar a IA que ${G[S.scr].n} usa`:'Escolher a IA dele';
+ if(D.a=='perfil')return 'Instruções, apps e permissões';
+ if(D.a=='tar')return rot=='Nova tarefa'?'Criar uma tarefa':`Criar já em “${rot.replace('Nova tarefa em ','')}”`;
+ if(D.a=='fil')return {Projeto:'Ver as tarefas de um projeto',Filtrar:'Mostrar só uma parte','Quadro por etapa':'Mudar o jeito de ver as tarefas','Grade por data':'Mudar o jeito de ver os arquivos','Agrupar por responsável':'Mudar o agrupamento'}[rot]||rot;
+ if(D.a=='cont')return b.disabled?'Diga primeiro o que ele vai fazer':rot=='Continuar'?'Ir para o próximo passo':['Criar e abrir a conversa','Enter'];
+ if(D.a=='fecha')return ['Fechar','Esc'];
+ if(D.e=='fmt')return edFmt?'Esconder a formatação':'Mostrar a formatação';if(D.e=='em')return '';if(D.e=='mk')return `Mencionar ${G[D.k].n}`;if(D.e=='tira')return rot;
+ if(D.rot!==undefined)return b.getAttribute('aria-checked')=='true'?'Pausar esta rotina':'Ligar esta rotina';
+ if(D.chip!==undefined)return 'Enviar como mensagem';if(D.pr)return 'Começar com este modelo';if(D.tp!==undefined)return 'Usar como ponto de partida';if(D.cat)return `Ver apps de ${D.cat}`.replace('apps de Destaques','os apps em destaque');if(D.app)return b.getAttribute('aria-pressed')=='true'?`Tirar o acesso ao ${D.app}`:`Dar acesso ao ${D.app}`;if(D.cor)return 'Usar esta cor';if(D.apv)return 'Usar esta regra';
+ for(const k in DIC)if(D[k]!==undefined&&DIC[k][D[k]])return DIC[k][D[k]];
+ if(b.type=='submit'&&b.closest('.aj'))return ['Enviar o ajuste','Enter'];return rot}
+document.body.insertAdjacentHTML('beforeend','<div id="dica" role="tooltip"></div>');
+const dk=$('#dica'),dAlvo='button,summary,select,a[href]',chaveD=b=>JSON.stringify(b.dataset)+(b.dataset.ir?'':b.getAttribute('aria-label')||b.tagName);let dT,dB=null,dFim=0,dMudo='',dX=0,dPos=null; // dPos: onde foi o clique; a tela redesenha embaixo do cursor parado e isso não é passar o mouse
+
+function somDica(){clearTimeout(dT);if(dB){dB.removeAttribute('aria-describedby');if(dk.classList.contains('v'))dFim=Date.now()}dB=null;dk.classList.remove('v')}
+function pedeDica(b,tecla){somDica();if(b.title){b.dataset.tt=b.title;b.removeAttribute('title')}const quente=Date.now()-dFim<300,r0=b.getBoundingClientRect(),largo=r0.width>240&&r0.height>40;dB=b;
+ dT=setTimeout(()=>{if(!b.isConnected)return dB=null;let t=textoDica(b),k='';if(Array.isArray(t))[t,k]=t;if(!t)return;dk.innerHTML=esc(t)+(k?`<kbd>${k}</kbd>`:'');const r=b.getBoundingClientRect(),w=dk.offsetWidth,h=dk.offsetHeight,W=innerWidth,H=innerHeight;let x,y;
+  if(b.closest('#rail,#lado,.pop>div,.men,#cam .apps nav')&&(r.right+8+w<W||r.left-8-w>0)&&W>900){x=r.right+8+w<W?r.right+8:r.left-8-w;y=r.top+r.height/2-h/2}
+  else{x=(largo&&!tecla?dX:r.left+r.width/2)-w/2;y=b.closest('.cmp,.acs')||r.bottom+8+h>H?r.top-8-h:r.bottom+8}
+  dk.style.translate=`${Math.round(Math.max(8,Math.min(x,W-w-8)))}px ${Math.round(Math.max(8,Math.min(y,H-h-8)))}px`;dk.classList.toggle('ja',quente);dk.classList.add('v');b.setAttribute('aria-describedby','dica')},tecla?0:quente&&!largo?0:largo?900:500)}
+addEventListener('pointerover',e=>{if(e.pointerType!='mouse'||dPos&&Math.hypot(e.clientX-dPos[0],e.clientY-dPos[1])<3)return;dPos=null;const b=e.target.closest?.(dAlvo);if(!b){dMudo='';return somDica()}if(b==dB)return;const c=chaveD(b);if(c==dMudo)return;dMudo='';pedeDica(b)},true);
+addEventListener('pointermove',e=>{dX=e.clientX},{passive:true});
+document.documentElement.addEventListener('pointerleave',somDica);
+addEventListener('pointerdown',e=>{const b=e.target.closest?.(dAlvo);dMudo=b?chaveD(b):'';dPos=[e.clientX,e.clientY];somDica()},true);
+addEventListener('focusin',e=>{const b=e.target;if(b.matches?.(dAlvo)&&b.matches(':focus-visible')&&!edPt)pedeDica(b,1);else if(b!=dB)somDica()});
+addEventListener('focusout',somDica);addEventListener('scroll',somDica,true);addEventListener('keydown',e=>{if(e.key!='Tab')somDica()},true);
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{pixels();capas()},150)});
 try{Object.assign(S,JSON.parse(localStorage.paineis||'{}'))}catch{}if(!S.v3){S.det=1;S.v3=1}if(innerWidth<=1100)S.det=0;
 povoa(TW.cu);R(1);tweaks();
